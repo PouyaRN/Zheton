@@ -1,0 +1,2721 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>پرونده جامع آموزشی مهندسی نرم‌افزار پروژه «ژتون» (Zheton / ChandToman)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+      --surface-code: #181b1f;
+      --on-surface-code: #f2f0ea;
+      --code-muted: #9ea4ad;
+      --code-accent: #f2b705;
+      --code-cyan: #7cc4e8;
+      --code-green: #6dd49b;
+      --code-red: #f28b82;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-subtle: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e6eff2;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fbeae8;
+      --on-error: #ffffff;
+
+      /* Semantic & focus */
+      --positive: #2b6e52;
+      --positive-soft: #e6f2ec;
+      --warning: #b36b00;
+      --warning-soft: #fcf3de;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Vazirmatn', 'Source Serif 4', serif;
+      --font-body: 'Vazirmatn', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Vazirmatn', 'Geist Mono', monospace;
+      --font-mono-ltr: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --btn-border: 1px solid var(--outline-subtle);
+      --heading-tracking: 0;
+      --label-tracking: 0;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-md) var(--space-3xl);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography & BiDi */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: 0;
+    }
+    p { margin: 0 0 var(--space-md); max-width: 72ch; }
+    p:last-child { margin-bottom: 0; }
+    code, .mono-ltr {
+      font-family: var(--font-mono-ltr);
+      direction: ltr;
+      unicode-bidi: embed;
+      font-size: 0.88em;
+      background: var(--surface-container);
+      color: var(--secondary);
+      padding: 0.1rem 0.35rem;
+      border-radius: var(--badge-radius);
+    }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-start {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.28;
+      color: var(--on-surface);
+    }
+    .sub-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+      line-height: 1.55;
+      max-width: 70ch;
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+    .index-num {
+      font-family: var(--font-mono-ltr);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+      direction: ltr;
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    /* Buttons & Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: var(--btn-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn:hover { background: var(--surface-container-high); }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+    .btn-gold:hover {
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+    }
+    .btn-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-active:hover {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+    .btn-sm {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.85rem;
+    }
+
+    /* Tags & Status Pills */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+    }
+    .tag-secondary {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .tag-positive {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+    .tag-error {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+
+    /* Layout Grids */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .equal-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Table of Contents / Chapter Jump Strip */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      min-height: 40px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover { background: var(--surface-container-high); }
+
+    /* Readiness Progress Bar */
+    .readiness-bar-wrap {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+      width: 0%;
+    }
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item:hover { background: var(--surface-container); }
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .check-item.is-checked {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+    }
+
+    /* Interactive Tabs / Pills inside Embedded Labs */
+    .lab-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .lab-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    /* Code Blocks */
+    .code-block {
+      background: var(--surface-code);
+      color: var(--on-surface-code);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      font-family: var(--font-mono-ltr);
+      font-size: 0.85rem;
+      line-height: 1.6;
+      direction: ltr;
+      text-align: left;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 0;
+    }
+    .code-kw { color: var(--code-accent); font-weight: 600; }
+    .code-type { color: var(--code-cyan); }
+    .code-cm { color: var(--code-muted); font-style: italic; }
+    .code-ok { color: var(--code-green); }
+    .code-bad { color: var(--code-red); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 0.92rem;
+    }
+    thead th {
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 700;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--background); }
+
+    /* Inputs & Sliders */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .text-input, .select-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--btn-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      width: 100%;
+    }
+    .select-input { padding-left: var(--space-xl); }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    /* Pipeline Stepper Nodes */
+    .pipeline-flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .pipe-node {
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .pipe-node.is-pass {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+    }
+    .pipe-node.is-reject {
+      background: var(--error-soft);
+      border-color: var(--error);
+    }
+    .pipe-node.is-warn {
+      background: var(--warning-soft);
+      border-color: var(--warning);
+    }
+
+    /* Architecture Layer Stack */
+    .layer-stack {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .layer-band {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-right: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      text-align: right;
+      width: 100%;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .layer-band:hover { background: var(--surface-container); }
+    .layer-band.is-selected {
+      background: var(--secondary-soft);
+      border-right-color: var(--primary-container);
+    }
+
+    /* Defense Q&A Cards */
+    .qa-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .qa-question {
+      font-weight: 700;
+      font-size: 1.03rem;
+      color: var(--on-surface);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .qa-answer {
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+      color: var(--on-surface);
+    }
+    .qa-answer.is-hidden { display: none; }
+
+    /* Timeline Bar */
+    .timeline-bar {
+      display: grid;
+      grid-template-columns: 3.5fr 6fr 4.5fr 3.5fr 2.5fr;
+      gap: 2px;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      min-height: 44px;
+    }
+    .t-seg {
+      padding: var(--space-xs) var(--space-sm);
+      color: var(--on-primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      cursor: pointer;
+      border: none;
+      text-align: right;
+    }
+    .t-seg-1 { background: var(--data-1); }
+    .t-seg-2 { background: var(--data-2); color: var(--on-primary-container); }
+    .t-seg-3 { background: var(--data-3); }
+    .t-seg-4 { background: var(--primary); }
+    .t-seg-5 { background: var(--data-4); }
+
+    /* Details/Collapsible */
+    details.inline-details {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.inline-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--secondary);
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Section spacing & reveal */
+    section.chapter {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .reveal-on-scroll {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    /* SVG chart container */
+    .chart-box {
+      min-height: 220px;
+      width: 100%;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 820px) {
+      .split-grid, .equal-split {
+        grid-template-columns: 1fr;
+      }
+      .timeline-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .figure-card, .lab-panel {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO & DOSSIER OPENING -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">DOSSIER · آزمایشگاه مهندسی نرم‌افزار</span>
+          <span class="dossier-meta">مخزن رسمی: <bdi dir="ltr">github.com/PouyaRN/Zheton</bdi> · مجوز MIT · نسخه v1.3.0</span>
+        </div>
+        <span class="dossier-meta">پویا رئیس‌نسب (<bdi dir="ltr">Pouya RaisiNasab</bdi>)</span>
+      </div>
+
+      <h1 class="title">کالبدشکافی کامل پروژه «ژتون» (<bdi dir="ltr">Zheton</bdi>) برای تسلط و ارائهٔ کلاسی</h1>
+      <p class="standfirst">
+        دستیار هوشمند مالی، دیده‌بان قدرت خرید و جعبه‌ابزار اقتصاد ایران با معماری اول‌محلی (<bdi dir="ltr">Local-First</bdi>)؛ از مسئلهٔ ریشه‌ای و تکامل از هستهٔ «چقدر تومن» (<bdi dir="ltr">ChandToman</bdi>) تا تصمیم‌های اصول اولیه (<bdi dir="ltr">D1–D7</bdi>)، تحلیل <bdi dir="ltr">SOLID</bdi> و ۱۶ پرسش دفاع شفاهی.
+      </p>
+
+      <div class="kpi-grid" style="margin-top: var(--space-lg);">
+        <div class="figure-card">
+          <div class="dossier-meta">کامیت‌های افزایشی</div>
+          <div class="value" style="margin-top: var(--space-xs);">۳۰۳+</div>
+          <div class="dossier-meta" style="margin-top: var(--space-xs);">سیر تکاملی از اسپرینت‌های کوچک و قابل‌ردیابی</div>
+        </div>
+        <div class="figure-card">
+          <div class="dossier-meta">اسناد تصمیم معماری</div>
+          <div class="value" style="margin-top: var(--space-xs);">۱۰ سند ADR</div>
+          <div class="dossier-meta" style="margin-top: var(--space-xs);">مستندسازی چرایی در <bdi dir="ltr">docs/adr/</bdi></div>
+        </div>
+        <div class="figure-card">
+          <div class="dossier-meta">کلاس‌های تست واحد</div>
+          <div class="value" style="margin-top: var(--space-xs);">~۷۰ کلاس</div>
+          <div class="dossier-meta" style="margin-top: var(--space-xs);">اجرا با <bdi dir="ltr">JUnit 4</bdi> روی JVM بدون شبیه‌ساز</div>
+        </div>
+        <div class="figure-card">
+          <div class="dossier-meta">پشتهٔ بومی اندروید</div>
+          <div class="value" style="margin-top: var(--space-xs);">۸۳٫۴٪ Kotlin</div>
+          <div class="dossier-meta" style="margin-top: var(--space-xs);">همراه با ۱۵٫۳٪ TypeScript در PWA و Workers</div>
+        </div>
+        <div class="figure-card">
+          <div class="dossier-meta">بازهٔ دفاع کلاسی</div>
+          <div class="value" style="margin-top: var(--space-xs);">۱۸–۲۰ دقیقه</div>
+          <div class="dossier-meta" style="margin-top: var(--space-xs);">۱۸ اسلاید + ۲:۳۰ دموی زنده</div>
+        </div>
+      </div>
+
+      <!-- Clarification on Zheton & ChandToman Lineage -->
+      <div class="aside-box" style="margin-top: var(--space-lg);">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-xs);">
+          <span class="tag tag-secondary">نسب‌شناسی پروژه: چقدر تومن ← ژتون</span>
+          <span class="dossier-meta">تطبیق اسناد مخزن و پروپوزال</span>
+        </div>
+        <p style="font-size: 0.95rem;">
+          در مطالعهٔ کل مستندات پروژه باید یک نکتهٔ کلیدی را بدانید تا اگر استاد دربارهٔ سابقهٔ معماری پرسید کاملاً مسلط باشید: ریشهٔ مفهومی پروژه با نام <strong>«چقدر تومن» (<bdi dir="ltr">ChandToman / MuchToman</bdi>)</strong> و با پرسش بنیادین «کل دارایی من در این لحظه چند تومان است؟» و سلسله‌مراتب ارث‌بری <bdi dir="ltr">Asset</bdi> شکل گرفت؛ سپس در تکامل فعلی مخزن <bdi dir="ltr">PouyaRN/Zheton</bdi> (منشعب از هستهٔ <bdi dir="ltr">Andis</bdi>) با سیستم دیزاین اختصاصی <strong>Lithe Vitality</strong>، ادغام در ۴ تب (طبق <bdi dir="ltr">ADR-0007</bdi>)، موتور خرج امن (<bdi dir="ltr">SafeSpendEngine</bdi>) و معماری دوپایگاه‌داده‌ای (<bdi dir="ltr">durable.db</bdi> و <bdi dir="ltr">derived.db</bdi>) بازطراحی و یکپارچه شد.
+        </p>
+      </div>
+
+      <!-- Quick Chapter Jump & Persistent Readiness Tracker -->
+      <nav class="toc-strip" aria-label="فهرست بخش‌های آموزشی" style="margin-top: var(--space-lg);">
+        <a class="toc-link" href="#sec-product"><span class="index-num">01</span> مسئله و محصول</a>
+        <a class="toc-link" href="#sec-rederive"><span class="index-num">02</span> اصول اولیه (D1–D7)</a>
+        <a class="toc-link" href="#sec-adr-stack"><span class="index-num">03</span> ۱۰ ADR و معماری لایه‌ای</a>
+        <a class="toc-link" href="#sec-ddd"><span class="index-num">04</span> DDD و ۵ کلاس محوری</a>
+        <a class="toc-link" href="#sec-solid"><span class="index-num">05</span> تحلیل SOLID و Strategy</a>
+        <a class="toc-link" href="#sec-qa-cicd"><span class="index-num">06</span> فرآیند تولید و CI/CD</a>
+        <a class="toc-link" href="#sec-defense"><span class="index-num">07</span> شبیه‌ساز دفاع و ۱۶ پرسش</a>
+      </nav>
+
+      <!-- Persistent Study Progress -->
+      <div class="figure-card" style="margin-top: var(--space-md);">
+        <div class="readiness-bar-wrap">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <div>
+              <strong>ردیاب آمادگی ارائهٔ کلاسی (ذخیرهٔ خودکار وضعیت مطالعه)</strong>
+              <div class="dossier-meta" id="readiness-summary">۰ از ۷ محور تسلط کامل علامت‌گذاری شده است.</div>
+            </div>
+            <button type="button" class="btn btn-sm" id="btn-reset-progress" onclick="handleResetProgress(this)">بازنشانی پیشرفت</button>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="readiness-fill"></div>
+          </div>
+          <div class="checklist-grid" id="checklist-container">
+            <label class="check-item"><input type="checkbox" data-topic="p1" onchange="toggleTopic(this)"><span>۱. ۴ شکاف بازار و ارزش پیشنهادی</span></label>
+            <label class="check-item"><input type="checkbox" data-topic="p2" onchange="toggleTopic(this)"><span>۲. تصمیم‌های D1–D4 (پیامک، ۲ دیتابیس، لینک)</span></label>
+            <label class="check-item"><input type="checkbox" data-topic="p3" onchange="toggleTopic(this)"><span>۳. موتور SafeSpend و رمزنگاری D6–D7</span></label>
+            <label class="check-item"><input type="checkbox" data-topic="p4" onchange="toggleTopic(this)"><span>۴. اسناد ADR و معماری لایه‌ای</span></label>
+            <label class="check-item"><input type="checkbox" data-topic="p5" onchange="toggleTopic(this)"><span>۵. زبان مشترک DDD و ۵ کلاس اصلی</span></label>
+            <label class="check-item"><input type="checkbox" data-topic="p6" onchange="toggleTopic(this)"><span>۶. اصول SOLID و بازآرایی Strategy</span></label>
+            <label class="check-item"><input type="checkbox" data-topic="p7" onchange="toggleTopic(this)"><span>۷. تست‌های JUnit، CI/CD و ۱۶ پرسش دفاع</span></label>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 01: PRODUCT & ROOT PROBLEM -->
+    <section class="chapter" id="sec-product">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">بخش ۰۱ · ایده، مسئله و محصول</span>
+          <span class="dossier-meta">چرا ژتون ساخته شد و چگونه به ۴ شکاف واقعی پاسخ داد</span>
+        </div>
+        <span class="index-num">01</span>
+      </div>
+
+      <h2 class="section-title">چهار شکاف اقتصاد ایران که ابزارهای مالی خارجی و ابری را ناکارآمد می‌کرد</h2>
+      <p>
+        پیش از نوشتن اولین خط کد، تحلیل دامنه نشان داد که کاربر ایرانی با چهار مانع ساختاری روبه‌روست؛ مسائلی که نه‌تنها در اپ‌های خارجی دیده نشده‌اند، بلکه در ابزارهای حسابداری داخلی نیز به بهای نقض حریم خصوصی یا ساده‌انگاری نادیده گرفته شده‌اند.
+      </p>
+
+      <div class="card-grid">
+        <div class="figure-card">
+          <span class="tag tag-error">شکاف ۱ · فرسایش تورمی</span>
+          <h3 class="sub-title" style="margin-top: var(--space-sm);">خونریزی تورمی نقدینگی راکد</h3>
+          <p style="margin-top: var(--space-xs); font-size: 0.94rem;">
+            پولی که بی‌هدف در حساب جاری می‌ماند هر روز قدرت خریدش را از دست می‌دهد. ابزارهای سنتی فقط عدد تومانی را نشان می‌دهند و افت ارزش روزانهٔ ریال راکد را محاسبه نمی‌کنند.
+          </p>
+        </div>
+        <div class="figure-card">
+          <span class="tag tag-error">شکاف ۲ · آشفتگی پیامک‌ها</span>
+          <h3 class="sub-title" style="margin-top: var(--space-sm);">نبود Open Banking API عمومی</h3>
+          <p style="margin-top: var(--space-xs); font-size: 0.94rem;">
+            گردش مالی کاربر میان ده‌ها پیامک بانکی از ۱۵+ بانک با قالب‌های ناهماهنگ، پیامک‌های تبلیغاتی، فیشینگ و رمزهای پویا (<bdi dir="ltr">OTP</bdi>) گم می‌شود.
+          </p>
+        </div>
+        <div class="figure-card">
+          <span class="tag tag-error">شکاف ۳ · تعهدات بومی</span>
+          <h3 class="sub-title" style="margin-top: var(--space-sm);">چک صیادی، BNPL و تقویم شمسی</h3>
+          <p style="margin-top: var(--space-xs); font-size: 0.94rem;">
+            اقساط سرویس‌های اعتباری بومی (اسنپ‌پی، دیجی‌پی، تارا)، سررسید چک صیادی و چرخهٔ حقوق متغیر با اسفند ۲۹ روزه در هیچ اپ بین‌المللی پشتیبانی نمی‌شود.
+          </p>
+        </div>
+        <div class="figure-card">
+          <span class="tag tag-error">شکاف ۴ · بی‌اعتمادی ابری</span>
+          <h3 class="sub-title" style="margin-top: var(--space-sm);">حریم خصوصی در سرورهای متمرکز</h3>
+          <p style="margin-top: var(--space-xs); font-size: 0.94rem;">
+            بسیاری از اپ‌های داخلی برای کارکردن، شماره موبایل و دسترسی به پیامک‌های بانکی و ماندهٔ حساب را به سرورهای مرکزی ارسال و ذخیره می‌کنند.
+          </p>
+        </div>
+      </div>
+
+      <!-- Solution Pillars & Interactive 4-Tab Explorer -->
+      <div class="lab-panel">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <div>
+            <h3 class="sub-title">کاوشگر معماری عملکردی ژتون: ۴ تب متمرکز (<bdi dir="ltr">ADR-0007</bdi>) و ابزارهای بومی</h3>
+            <p class="dossier-meta">برای دیدن جزئیات مهندسی، موتورهای پشت صحنه و قابلیت‌های هر تب روی آن کلیک کنید.</p>
+          </div>
+          <span class="tag tag-positive">Local-First · allowBackup="false"</span>
+        </div>
+
+        <div class="lab-nav" role="tablist" aria-label="تب‌های برنامه ژتون">
+          <button type="button" class="btn btn-sm btn-active" id="tab-btn-1" onclick="selectProductTab(1)">۱. داشبورد (Cockpit)</button>
+          <button type="button" class="btn btn-sm" id="tab-btn-2" onclick="selectProductTab(2)">۲. بازار و رادار حباب</button>
+          <button type="button" class="btn btn-sm" id="tab-btn-3" onclick="selectProductTab(3)">۳. حساب‌ها و تعهدات</button>
+          <button type="button" class="btn btn-sm" id="tab-btn-4" onclick="selectProductTab(4)">۴. دفترکل و ۵۰/۳۰/۲۰</button>
+          <button type="button" class="btn btn-sm" id="tab-btn-5" onclick="selectProductTab(5)">۵. ۷ ماشین‌حساب اقتصاد ایران</button>
+        </div>
+
+        <div id="product-tab-content" class="aside-box" style="border-radius: var(--rounded-lg);">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Mini Interactive Luhn & Sheba Validator + Toman Natural Formatting -->
+      <div class="split-grid">
+        <div class="figure-card">
+          <span class="tag tag-secondary">آزمایشگاه استانداردهای شتاب</span>
+          <h3 class="sub-title" style="margin-top: var(--space-sm);">اعتبارسنجی زنده الگوریتم Luhn و تشخیص بانک شتاب</h3>
+          <p style="font-size: 0.92rem; margin-top: var(--space-xs);">
+            ژتون بدون ذخیرهٔ <bdi dir="ltr">CVV2</bdi>، شماره کارت ۱۶ رقمی را با الگوریتم <bdi dir="ltr">Luhn</bdi> و شبا را با <bdi dir="ltr">ISO-7064</bdi> راستی‌آزمایی کرده و بانک عضو شتاب را از ۶ رقم پیش‌شماره (<bdi dir="ltr">BIN</bdi>) تشخیص می‌دهد. یک شماره ۱۶ رقمی آزمایشی وارد کنید یا از پیش‌فرض استفاده کنید:
+          </p>
+          <div class="field-group" style="margin-top: var(--space-md);">
+            <label class="field-label" for="pan-input">شماره کارت ۱۶ رقمی (بدون فاصله یا با خط تیره)</label>
+            <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+              <input id="pan-input" class="text-input mono-ltr" style="flex:1; min-width:210px;" value="6219-8610-1234-5674" oninput="evaluatePan(this.value)">
+              <button type="button" class="btn btn-sm" onclick="setSamplePan('6219861012345674')">نمونه بلو/سامان</button>
+              <button type="button" class="btn btn-sm" onclick="setSamplePan('5022291000000000')">نمونه پاسارگاد</button>
+            </div>
+          </div>
+          <div id="pan-result" style="margin-top: var(--space-md); padding: var(--space-sm) var(--space-md); border-radius: var(--rounded); background: var(--surface-container);"></div>
+        </div>
+
+        <div class="figure-card">
+          <span class="tag">فلسفه شفافیت مالی در Lithe Vitality</span>
+          <h3 class="sub-title" style="margin-top: var(--space-sm);">قالب اعداد طبیعی و «قطع اعشار» به جای گرد کردن</h3>
+          <p style="font-size: 0.92rem; margin-top: var(--space-xs);">
+            در سیستم طراحی اختصاصی ژتون، مبالغ کلان به زبان گفتاری ایرانیان (مثلاً «۴٫۷ میلیارد تومان») نمایش داده می‌شوند، اما برای جلوگیری از فریب بصری کاربر در بودجه، اعشار به جای <bdi dir="ltr">Round</bdi> همیشه <bdi dir="ltr">Truncate</bdi> (قطع) می‌شوند:
+          </p>
+          <ul style="margin: var(--space-sm) 0 0; padding-right: var(--space-lg); font-size: 0.92rem;">
+            <li><strong>نمایش دوگانه دارایی:</strong> هم به تومان خالص و هم معادل <strong>گرم طلای ۱۸ عیار</strong>.</li>
+            <li><strong>آنبوردینگ استارتر تمیز:</strong> شروع سه‌مرحله‌ای (محرمانگی، سپر تورمی، مدیریت تعهدات) کاملاً پاک و بدون هیچ دادهٔ ساختگی یا ماک.</li>
+            <li><strong>قلک خرده‌خریدها:</strong> گرد کردن خودکار مانده تراکنش‌ها به بالا (تا سقف ۱۰ هزار تومان) برای پس‌انداز نامحسوس در صندوق طلا.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: REDERIVE FROM FIRST PRINCIPLES (D1-D7) -->
+    <section class="chapter" id="sec-rederive">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">بخش ۰۲ · بازمهندسی از اصول اولیه (<bdi dir="ltr">Rederive D1–D7</bdi>)</span>
+          <span class="dossier-meta">چگونه محدودیت‌های واقعی ما را به معماری ژتون مجبور می‌کنند</span>
+        </div>
+        <span class="index-num">02</span>
+      </div>
+
+      <h2 class="section-title">هفت تصمیم بنیادین معماری: از طرح ساده‌لوحانه تا راه‌حل مهندسی ضدشکننده</h2>
+      <p>
+        قلب ارائهٔ دفاع، روایتِ «چرایی» پشت کدهاست. به جای فهرست کردن نام کلاس‌ها، برای هر چالش (<bdi dir="ltr">D1</bdi> تا <bdi dir="ltr">D7</bdi>) نشان می‌دهیم چرا ساده‌ترین طرح شکست می‌خورد و چه محدودیت واقعی ما را به راه‌حل نهایی می‌رساند.
+      </p>
+
+      <!-- Interactive D1-D7 Matrix Explorer -->
+      <div class="lab-panel">
+        <div class="lab-nav" role="tablist" aria-label="انتخاب تصمیم معماری D1 تا D7">
+          <button type="button" class="btn btn-sm btn-active" id="d-btn-1" onclick="selectDecision(1)">D1: پایپ‌لاین پیامک</button>
+          <button type="button" class="btn btn-sm" id="d-btn-2" onclick="selectDecision(2)">D2: دو دیتابیس</button>
+          <button type="button" class="btn btn-sm" id="d-btn-3" onclick="selectDecision(3)">D3: لینک خودی</button>
+          <button type="button" class="btn btn-sm" id="d-btn-4" onclick="selectDecision(4)">D4: کارت و تعهدات</button>
+          <button type="button" class="btn btn-sm" id="d-btn-5" onclick="selectDecision(5)">D5: SafeSpendEngine</button>
+          <button type="button" class="btn btn-sm" id="d-btn-6" onclick="selectDecision(6)">D6: امضای ECDSA نرخ</button>
+          <button type="button" class="btn btn-sm" id="d-btn-7" onclick="selectDecision(7)">D7: همگام‌سازی MTBK</button>
+        </div>
+        <div id="decision-detail-box">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Interactive Lab: D1 & D2 Sender-Gated Pipeline Simulator -->
+      <div class="figure-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <div>
+            <span class="tag tag-secondary">آزمایشگاه عملی D1 + D2 + D3</span>
+            <h3 class="sub-title" style="margin-top: var(--space-xs);">شبیه‌ساز پایپ‌لاین پیامک دروازه‌بان‌دار (<bdi dir="ltr">Sender-Gated</bdi>) و تفکیک دو دیتابیس</h3>
+          </div>
+        </div>
+        <p style="margin-top: var(--space-xs); font-size: 0.93rem;">
+          یک پیامک نمونه انتخاب کنید تا ببینید چگونه در <bdi dir="ltr">Sms.kt</bdi> پالایش می‌شود، در <bdi dir="ltr">durable.db</bdi> لنگر می‌اندازد و با کلید تغییرناپذیر <bdi dir="ltr">s:&lt;srcHash&gt;:&lt;seq&gt;</bdi> در <bdi dir="ltr">derived.db</bdi> بازتولید می‌شود:
+        </p>
+
+        <div class="lab-nav" style="margin-top: var(--space-md);">
+          <button type="button" class="btn btn-sm btn-active" id="sms-btn-1" onclick="runSmsSimulation(1)">پیامک خرید معتبر (بلو)</button>
+          <button type="button" class="btn btn-sm" id="sms-btn-2" onclick="runSmsSimulation(2)">تبلیغاتی با کلمه «واریز»</button>
+          <button type="button" class="btn btn-sm" id="sms-btn-3" onclick="runSmsSimulation(3)">رمز پویا (OTP) بدون مانده</button>
+          <button type="button" class="btn btn-sm" id="sms-btn-4" onclick="runSmsSimulation(4)">جفت انتقال خودی (Links.kt)</button>
+        </div>
+
+        <div id="sms-sim-output">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Interactive Lab: D5 SafeSpendEngine Calculator & Comparison Chart -->
+      <div class="figure-card">
+        <span class="tag">آزمایشگاه زنده D5 · قلب تپنده داشبورد</span>
+        <h3 class="sub-title" style="margin-top: var(--space-xs);">شبیه‌ساز ریاضی موتور خرج امن روزانه (<bdi dir="ltr">SafeSpendEngine.kt</bdi>)</h3>
+        <p style="margin-top: var(--space-xs); font-size: 0.93rem;">
+          چرا تقسیم سادهٔ <bdi dir="ltr">Balance / RemainingDays</bdi> شکست می‌خورد؟ مقادیر زیر را تغییر دهید تا تاثیر ذخیره احتیاطی ۱۰٪ (<bdi dir="ltr">MIN_BUFFER_RATIO = 0.10</bdi>)، کسر تعهدات چرخه (<bdi dir="ltr">CycleLiabilities</bdi>) و ضرایب آخر هفته ایران (پنج‌شنبه <bdi dir="ltr">1.40x</bdi>، جمعه <bdi dir="ltr">1.25x</bdi>) را بر سقف خرج امروز ببینید.
+        </p>
+
+        <div class="split-grid" style="margin-top: var(--space-md);">
+          <div style="display:grid; gap:var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="slider-cash">
+                <span>نقدینگی عملیاتی (<bdi dir="ltr">LiquidCash</bdi>) — میلیون تومان</span>
+                <span class="mono-ltr" id="lbl-cash">25</span>
+              </label>
+              <input type="range" id="slider-cash" min="5" max="100" step="1" value="25" oninput="syncCashFromSlider(this.value)">
+              <input type="number" id="input-cash" class="text-input mono-ltr" min="1" max="500" value="25" oninput="syncCashFromNumber(this.value)" aria-label="مقدار نقدینگی عملیاتی به میلیون تومان">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="slider-liab">
+                <span>تعهدات چرخه جاری (<bdi dir="ltr">CycleLiabilities</bdi> — قسط و چک) — میلیون تومان</span>
+                <span class="mono-ltr" id="lbl-liab">8</span>
+              </label>
+              <input type="range" id="slider-liab" min="0" max="80" step="1" value="8" oninput="syncLiabFromSlider(this.value)">
+              <input type="number" id="input-liab" class="text-input mono-ltr" min="0" max="400" value="8" oninput="syncLiabFromNumber(this.value)" aria-label="مقدار تعهدات چرخه به میلیون تومان">
+            </div>
+
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--space-sm);">
+              <div class="field-group">
+                <label class="field-label" for="select-days">روزهای باقی‌مانده چرخه</label>
+                <select id="select-days" class="select-input" onchange="recalcSafeSpend()">
+                  <option value="7">۷ روز (یک هفته آخر)</option>
+                  <option value="12" selected>۱۲ روز تا حقوق</option>
+                  <option value="20">۲۰ روز تا حقوق</option>
+                  <option value="29">۲۹ روز (اسفند Clamp‌شده)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="select-today">روز هفته امروز (شمسی)</label>
+                <select id="select-today" class="select-input" onchange="recalcSafeSpend()">
+                  <option value="0">شنبه (ضریب 1.00x)</option>
+                  <option value="1">یک‌شنبه (ضریب 1.00x)</option>
+                  <option value="2">دوشنبه (ضریب 1.00x)</option>
+                  <option value="3">سه‌شنبه (ضریب 1.00x)</option>
+                  <option value="4">چهارشنبه (ضریب 1.00x)</option>
+                  <option value="5" selected>پنج‌شنبه (ضریب 1.40x)</option>
+                  <option value="6">جمعه (ضریب 1.25x)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:grid; gap:var(--space-md);">
+            <div class="equal-split" style="gap:var(--space-sm);">
+              <div class="aside-box" style="border-top-color: var(--positive); border-radius: var(--rounded-lg);">
+                <div class="dossier-meta">خرج امن امروز (SafeToday)</div>
+                <div class="value" id="res-safe-today" style="color: var(--positive); margin-top: var(--space-xs); font-size: 1.5rem;">—</div>
+                <div class="dossier-meta" id="res-safe-sub" style="margin-top: var(--space-xs);">—</div>
+              </div>
+              <div class="aside-box" style="border-top-color: var(--error); border-radius: var(--rounded-lg);">
+                <div class="dossier-meta">فرمول ساده‌لوحانه (Balance/Days)</div>
+                <div class="value" id="res-naive-today" style="color: var(--error); margin-top: var(--space-xs); font-size: 1.5rem;">—</div>
+                <div class="dossier-meta" id="res-naive-diff" style="margin-top: var(--space-xs);">—</div>
+              </div>
+            </div>
+
+            <div class="code-block" style="font-size:0.8rem;">SafeToday = ((LiquidCash - CycleLiabilities) * 0.90) * W(today) / Sum(W(d))</div>
+            <div id="safespend-chart-wrap" class="chart-box" style="min-height: 200px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: ADR & LAYERED ARCHITECTURE -->
+    <section class="chapter" id="sec-adr-stack">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">بخش ۰۳ · تصمیم‌های معماری (ADR) و ساختار لایه‌ای</span>
+          <span class="dossier-meta">مستندسازی «چرایی» تصمیم‌ها و ۵ زیرسیستم کدبیس</span>
+        </div>
+        <span class="index-num">03</span>
+      </div>
+
+      <h2 class="section-title">چگونه ۱۰ سند ADR و معماری لایه‌ای مانع بازنویسی سلیقه‌ای در پروژه شدند</h2>
+      <p>
+        در پوشهٔ <bdi dir="ltr">/docs/adr/</bdi> ده سند تصمیم معماری (<bdi dir="ltr">Architecture Decision Records</bdi>) ثبت شده است که زمینه، گزینه‌های جایگزین و پیامدهای هر انتخاب حیاتی را روشن می‌کند. در کنار آن، تفکیک لایه‌ها باعث شده قلب دامنه کاملاً به کاتلین خالص باشد و در چند ثانیه روی JVM تست شود.
+      </p>
+
+      <div class="split-grid">
+        <!-- Interactive Layered Architecture Stack -->
+        <div class="figure-card">
+          <h3 class="sub-title" style="margin-bottom: var(--space-sm);">معماری لایه‌ای اندروید و ۵ زیرسیستم مخزن</h3>
+          <p class="dossier-meta" style="margin-bottom: var(--space-md);">روی هر لایه کلیک کنید تا اجزا و قواعد وابستگی آن را ببینید:</p>
+
+          <div class="layer-stack">
+            <button type="button" class="layer-band is-selected" id="layer-btn-1" onclick="selectLayer(1)">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong>۱. لایهٔ نمایش (Presentation Layer)</strong>
+                <span class="mono-ltr">Jetpack Compose · Material3 · StateFlow</span>
+              </div>
+            </button>
+            <button type="button" class="layer-band" id="layer-btn-2" onclick="selectLayer(2)">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong>۲. لایهٔ دامنه (Domain Layer — Pure Kotlin)</strong>
+                <span class="mono-ltr">SafeSpend · Ledger · SmsParser · Links</span>
+              </div>
+            </button>
+            <button type="button" class="layer-band" id="layer-btn-3" onclick="selectLayer(3)">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong>۳. لایهٔ داده (Data Layer)</strong>
+                <span class="mono-ltr">Room 2.7 (DurableDb &amp; DerivedDb)</span>
+              </div>
+            </button>
+            <button type="button" class="layer-band" id="layer-btn-4" onclick="selectLayer(4)">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong>۴. سرویس‌های پس‌زمینه و سیستم‌عامل</strong>
+                <span class="mono-ltr">WorkManager · Glance · Biometric</span>
+              </div>
+            </button>
+            <button type="button" class="layer-band" id="layer-btn-5" onclick="selectLayer(5)">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong>۵. زیرسیستم‌های چندسکویی و لبه</strong>
+                <span class="mono-ltr">/pwa · /worker · /sync · /rates-pipeline</span>
+              </div>
+            </button>
+          </div>
+
+          <div id="layer-detail" class="aside-box" style="margin-top: var(--space-md);"></div>
+        </div>
+
+        <!-- ADR Table -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>شناسه</th>
+                <th>تصمیم معماری ثبت‌شده</th>
+                <th>چرایی و پیامد مهندسی</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="mono-ltr">ADR-0001</span></td>
+                <td>منابع چندگانهٔ نرخ بازار و سلسله‌مراتب داشبورد</td>
+                <td>کاهش خطای تک‌منبع در قیمت‌گذاری و خلوت‌سازی صفحهٔ نخست.</td>
+              </tr>
+              <tr>
+                <td><span class="mono-ltr">ADR-0002</span></td>
+                <td>موتور بدهی BNPL + مخزن عمومی و امضای APK</td>
+                <td>پوشش تعهدات آتی و تفکیک کلیدهای امضا برای متن‌باز کردن امن مخزن.</td>
+              </tr>
+              <tr>
+                <td><span class="mono-ltr">ADR-0003</span></td>
+                <td>آیکون‌های SVG آفلاین + معیار طلای پرتفوی</td>
+                <td>کارکرد صددرصد بدون اینترنت و سنجش واقعی بازدهی در برابر تورم.</td>
+              </tr>
+              <tr>
+                <td><span class="mono-ltr">ADR-0004</span></td>
+                <td>ادغام مشخصات کارت شتاب روی <bdi dir="ltr">BankAccount</bdi></td>
+                <td>تضمین یک منبع حقیقت (<bdi dir="ltr">SSOT</bdi>) و حذف مطلق <bdi dir="ltr">CVV2</bdi>.</td>
+              </tr>
+              <tr>
+                <td><span class="mono-ltr">ADR-0005</span></td>
+                <td>امضای ارتقای درجا و ویجت‌های <bdi dir="ltr">Glance</bdi></td>
+                <td>به‌روزرسانی نسخه‌ها (از <bdi dir="ltr">v1.2.0</bdi>) بدون پاک شدن دیتابیس محلی + دسترسی سریع.</td>
+              </tr>
+              <tr>
+                <td><span class="mono-ltr">ADR-0006/07</span></td>
+                <td>نمای <bdi dir="ltr">Bento Cockpit</bdi> و تجمیع در ۴ تب اصلی</td>
+                <td>کاهش بار شناختی کاربر و ساده‌سازی ناوبری بین ماژول‌ها.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: DDD & 5 CORE CLASSES -->
+    <section class="chapter" id="sec-ddd">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">بخش ۰۴ · طراحی دامنه‌محور (<bdi dir="ltr">DDD</bdi>) و مدل شیءگرا</span>
+          <span class="dossier-meta">زبان مشترک (<bdi dir="ltr">CONTEXT.md</bdi>) و ۵ کلاس ستون فقرات سیستم</span>
+        </div>
+        <span class="index-num">04</span>
+      </div>
+
+      <h2 class="section-title">زبان مشترک <bdi dir="ltr">CONTEXT.md</bdi> و کالبدشکافی ۵ کلاس اصلی نرم‌افزار</h2>
+      <p>
+        برای جلوگیری از دوگانگی معنایی بین کد کاتلین، جداول <bdi dir="ltr">Room</bdi> و رابط کاربری، تمام اصطلاحات مالی در <bdi dir="ltr">CONTEXT.md</bdi> به‌عنوان زبان مشترک (<bdi dir="ltr">Ubiquitous Language</bdi>) تعریف شده‌اند.
+      </p>
+
+      <!-- Ubiquitous Language Cards -->
+      <div class="card-grid">
+        <div class="figure-card">
+          <div class="dossier-meta mono-ltr">Liquid Balance</div>
+          <h3 class="sub-title" style="margin-top: var(--space-xs);">نقدینگی عملیاتی</h3>
+          <p style="font-size: 0.91rem; margin-top: var(--space-xs);">پول قابل‌خرج موجود در حساب‌های متصل‌شده؛ کاملاً مجزا از سپرده‌های بلندمدت، طلا یا صندوق‌های سرمایه‌گذاری.</p>
+        </div>
+        <div class="figure-card">
+          <div class="dossier-meta mono-ltr">Idle Cash</div>
+          <h3 class="sub-title" style="margin-top: var(--space-xs);">نقدینگی راکد</h3>
+          <p style="font-size: 0.91rem; margin-top: var(--space-xs);">مازاد نقدینگی نسبت به مخارج ۳۰ روزهٔ پیش‌رو که در برابر تورم آسیب‌پذیر است و نیازمند تبدیل به دارایی ضدتورم است.</p>
+        </div>
+        <div class="figure-card">
+          <div class="dossier-meta mono-ltr">CycleSpec</div>
+          <h3 class="sub-title" style="margin-top: var(--space-xs);">چرخهٔ مالی</h3>
+          <p style="font-size: 0.91rem; margin-top: var(--space-xs);">بازهٔ بودجه از روز حقوق تا روز حقوق بعدی (مثلاً ۲۵م تا ۲۵م) با پشتیبانی از طول متغیر ماه‌های شمسی و سال کبیسه.</p>
+        </div>
+        <div class="figure-card">
+          <div class="dossier-meta mono-ltr">Commitment</div>
+          <h3 class="sub-title" style="margin-top: var(--space-xs);">تعهد مالی</h3>
+          <p style="font-size: 0.91rem; margin-top: var(--space-xs);">اقساط وام، خرید اعتباری <bdi dir="ltr">BNPL</bdi> یا چک صیادی با سررسید شمسی؛ متمایز از تراکنش‌های نقدی گذشته.</p>
+        </div>
+        <div class="figure-card">
+          <div class="dossier-meta mono-ltr">Self-Transfer</div>
+          <h3 class="sub-title" style="margin-top: var(--space-xs);">انتقال خودی</h3>
+          <p style="font-size: 0.91rem; margin-top: var(--space-xs);">دو رخداد برداشت و واریز هم‌مبلغ بین حساب‌های متعلق به خود کاربر که نباید به عنوان خرج یا درآمد شمارش شوند.</p>
+        </div>
+        <div class="figure-card">
+          <div class="dossier-meta mono-ltr">50/30/20 Necessity Tags</div>
+          <h3 class="sub-title" style="margin-top: var(--space-xs);">برچسب ضرورت</h3>
+          <p style="font-size: 0.91rem; margin-top: var(--space-xs);">دسته‌بندی سه‌گانهٔ «نیاز اساسی (۵۰٪)»، «خواسته (۳۰٪)» و «پس‌انداز/سرمایه‌گذاری (۲۰٪)» برای پایش سلامت مالی ماهانه.</p>
+        </div>
+      </div>
+
+      <!-- Interactive 5 Core Classes Inspector -->
+      <div class="lab-panel">
+        <h3 class="sub-title" style="margin-bottom: var(--space-xs);">بازرس تعاملی ۵ کلاس بنیادین سیستم (<bdi dir="ltr">exercise-1-solid.pdf</bdi>)</h3>
+        <p class="dossier-meta" style="margin-bottom: var(--space-md);">یک کلاس را انتخاب کنید تا نقش DDD، ویژگی‌ها (<bdi dir="ltr">Attributes</bdi>) و متدهای دقیق (<bdi dir="ltr">Methods</bdi>) آن را بررسی کنید:</p>
+
+        <div class="lab-nav">
+          <button type="button" class="btn btn-sm btn-active" id="cls-btn-1" onclick="selectCoreClass(1)">۱. BankAccount (Entity)</button>
+          <button type="button" class="btn btn-sm" id="cls-btn-2" onclick="selectCoreClass(2)">۲. BankSms (Value Object)</button>
+          <button type="button" class="btn btn-sm" id="cls-btn-3" onclick="selectCoreClass(3)">۳. Commitment (Liability)</button>
+          <button type="button" class="btn btn-sm" id="cls-btn-4" onclick="selectCoreClass(4)">۴. SafeSpendEngine (Service)</button>
+          <button type="button" class="btn btn-sm" id="cls-btn-5" onclick="selectCoreClass(5)">۵. LedgerEngine (Orchestrator)</button>
+        </div>
+
+        <div id="core-class-detail"></div>
+
+        <details class="inline-details" style="margin-top: var(--space-md);">
+          <summary>مقایسه با دیاگرام کلاس پیشین پروژه «چقدر تومن» (<bdi dir="ltr">ChandToman UML</bdi>)</summary>
+          <div style="margin-top: var(--space-sm); font-size: 0.92rem;">
+            <p>
+              در مستندات اولیهٔ «چقدر تومن» (<bdi dir="ltr">CT-PROP-1405-01</bdi>)، ساختار دامنه بر پایهٔ کلاس انتزاعی <bdi dir="ltr">Asset</bdi> (<bdi dir="ltr">calculateValueInToman(), truncateToToman(), getEffectiveLabel()</bdi>) و چهار زیرکلاس ارث‌برندهٔ <bdi dir="ltr">FiatAsset</bdi> (۷ ارز فیات)، <bdi dir="ltr">CryptoAsset</bdi> (۲۵۰ رمزارز با پرمیوم تتر تهران)، <bdi dir="ltr">GoldCoinAsset</bdi> (طلای ۱۸ عیار، سکه بانکی و ۱۵ سایز سکه پارسیان ۱۰۰ تا ۱۵۰۰ سوت با اجرت ثابت) و <bdi dir="ltr">StockAsset</bdi> (بورس تهران با <bdi dir="ltr">tsetmcInsCode</bdi>) طراحی شده بود؛ به همراه <bdi dir="ltr">SmsParser</bdi> (۱۱ بانک با فیلتر بانک آینده)، <bdi dir="ltr">SecureLocalStore</bdi>، <bdi dir="ltr">RateService</bdi>، <bdi dir="ltr">HouseholdLedger</bdi> و <bdi dir="ltr">KeyManager</bdi>. در تکامل «ژتون»، این ساختار با محوریت جریان نقدینگی بانکی و مدیریت تعهدات به ۵ کلاس محوری بالا پالایش شده است.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- SECTION 05: SOLID ANALYSIS & STRATEGY REFACTORING -->
+    <section class="chapter" id="sec-solid">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">بخش ۰۵ · تحلیل اصول ۵‌گانه <bdi dir="ltr">SOLID</bdi> و بازآرایی</span>
+          <span class="dossier-meta">نقاط قوت معماری + شناسایی نقض OCP در <bdi dir="ltr">Sms.kt</bdi> و اصلاح با الگوی <bdi dir="ltr">Strategy</bdi></span>
+        </div>
+        <span class="index-num">05</span>
+      </div>
+
+      <h2 class="section-title">تحلیل انتقادی <bdi dir="ltr">SOLID</bdi>: اصول رعایت‌شده و رفع نقض <bdi dir="ltr">OCP</bdi> با الگوی <bdi dir="ltr">Strategy</bdi></h2>
+      <p>
+        یکی از بخش‌های امتیازآور در ارائهٔ آزمایشگاه مهندسی نرم‌افزار، نگاه صادقانه و انتقادی به کدبیس است: نشان دادن شواهد رعایت اصول <bdi dir="ltr">SRP</bdi>، <bdi dir="ltr">ISP</bdi> و <bdi dir="ltr">DIP</bdi> در معماری فعلی، و هم‌زمان کشف دقیق نقض اصل باز/بسته (<bdi dir="ltr">OCP</bdi>) در پارسر پیامک‌ها به همراه طرح بازآرایی آن.
+      </p>
+
+      <!-- 3 Compliant Principles + OCP Violation -->
+      <div class="card-grid">
+        <div class="figure-card" style="border-top: 3px solid var(--positive);">
+          <span class="tag tag-positive">رعایت‌شده · SRP</span>
+          <h3 class="sub-title" style="margin-top: var(--space-sm);">اصل تک‌مسئولیتی (<bdi dir="ltr">Single Responsibility</bdi>)</h3>
+          <p style="font-size: 0.92rem; margin-top: var(--space-xs);">
+            کلاس <bdi dir="ltr">SafeSpendEngine</bdi> منحصراً ریاضیات بودجه را اجرا می‌کند و هیچ کدی از UI یا دیتابیس ندارد. همچنین پایگاه‌داده به دو فایل مجزای <bdi dir="ltr">DurableDb</bdi> (داده‌های قطعی) و <bdi dir="ltr">DerivedDb</bdi> (محاسبات تجدیدپذیر) شکسته شده است.
+          </p>
+        </div>
+        <div class="figure-card" style="border-top: 3px solid var(--positive);">
+          <span class="tag tag-positive">رعایت‌شده · ISP</span>
+          <h3 class="sub-title" style="margin-top: var(--space-sm);">اصل تفکیک رابط‌ها (<bdi dir="ltr">Interface Segregation</bdi>)</h3>
+          <p style="font-size: 0.92rem; margin-top: var(--space-xs);">
+            در لایه <bdi dir="ltr">Room</bdi> به جای یک اینترفیس غول‌پیکر (<bdi dir="ltr">Fat DAO</bdi>)، رابط‌ها به بخش‌های تک‌منظوره تفکیک شده‌اند: <bdi dir="ltr">SmsSourceDao</bdi>، <bdi dir="ltr">CategoryDao</bdi>، <bdi dir="ltr">RuleDao</bdi> و <bdi dir="ltr">InstallmentObligationDao</bdi>.
+          </p>
+        </div>
+        <div class="figure-card" style="border-top: 3px solid var(--positive);">
+          <span class="tag tag-positive">رعایت‌شده · DIP</span>
+          <h3 class="sub-title" style="margin-top: var(--space-sm);">اصل وارونگی وابستگی (<bdi dir="ltr">Dependency Inversion</bdi>)</h3>
+          <p style="font-size: 0.92rem; margin-top: var(--space-xs);">
+            کلاس سطح بالای <bdi dir="ltr">LedgerEngine</bdi> وابستگی‌هایش را از طریق سازنده (<bdi dir="ltr">Constructor Injection</bdi>) و اینترفیس تابعی مثل <bdi dir="ltr">extraBankNumbersProvider</bdi> دریافت می‌کند؛ پس تست‌های واحد بدون شبیه‌ساز اندروید اجرا می‌شوند.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive OCP Violation vs Strategy Pattern Simulator -->
+      <div class="lab-panel">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <span class="tag tag-error">نقض شناسایی‌شده · OCP در Sms.kt</span>
+            <h3 class="sub-title" style="margin-top: var(--space-xs);">آزمایشگاه مقایسهٔ کد قبل و بعد از بازآرایی با الگوی <bdi dir="ltr">Strategy</bdi></h3>
+          </div>
+          <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-active" id="ocp-btn-before" onclick="setOcpView('before')">کد فعلی (نقض OCP)</button>
+            <button type="button" class="btn btn-sm" id="ocp-btn-after" onclick="setOcpView('after')">کد بازآرایی‌شده (الگوی Strategy)</button>
+            <button type="button" class="btn btn-sm btn-gold" onclick="simulateNewBank()">+ شبیه‌سازی افزودن بانک جدید</button>
+          </div>
+        </div>
+
+        <div id="ocp-interactive-box">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: PROCESS, QA & CI/CD -->
+    <section class="chapter" id="sec-qa-cicd">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">بخش ۰۶ · فرآیند تولید، تضمین کیفیت و <bdi dir="ltr">DevSecOps</bdi></span>
+          <span class="dossier-meta">توسعهٔ تکراری-افزایشی، تست‌های خودکار، امنیت و چالش‌های اجرا</span>
+        </div>
+        <span class="index-num">06</span>
+      </div>
+
+      <h2 class="section-title">فرآیند تکراری-افزایشی، کنترل کیفیت خودکار و خط لولهٔ انتشار بدون سرور</h2>
+
+      <!-- 8-Step Process Timeline -->
+      <div class="figure-card">
+        <h3 class="sub-title" style="margin-bottom: var(--space-sm);">چرخهٔ ۸ مرحله‌ای مهندسی نرم‌افزار در ژتون</h3>
+        <div class="pipeline-flow">
+          <div class="pipe-node">
+            <span class="index-num">01</span>
+            <strong>پژوهش دامنه</strong>
+            <span class="dossier-meta"><bdi dir="ltr">docs/research/</bdi></span>
+          </div>
+          <div class="pipe-node">
+            <span class="index-num">02</span>
+            <strong>زبان مشترک</strong>
+            <span class="dossier-meta"><bdi dir="ltr">CONTEXT.md</bdi></span>
+          </div>
+          <div class="pipe-node">
+            <span class="index-num">03</span>
+            <strong>طراحی UI/UX</strong>
+            <span class="dossier-meta"><bdi dir="ltr">UI_SPECIFICATION</bdi></span>
+          </div>
+          <div class="pipe-node">
+            <span class="index-num">04</span>
+            <strong>ثبت تصمیم معماری</strong>
+            <span class="dossier-meta">۱۰ سند <bdi dir="ltr">ADR</bdi></span>
+          </div>
+          <div class="pipe-node">
+            <span class="index-num">05</span>
+            <strong>توسعه افزایشی</strong>
+            <span class="dossier-meta">۳۰۳+ کامیت کوچک</span>
+          </div>
+          <div class="pipe-node">
+            <span class="index-num">06</span>
+            <strong>CI و تست خودکار</strong>
+            <span class="dossier-meta">اجرا روی هر Push/PR</span>
+          </div>
+          <div class="pipe-node">
+            <span class="index-num">07</span>
+            <strong>انتشار امضاشده</strong>
+            <span class="dossier-meta"><bdi dir="ltr">Signed APK</bdi> روی Tag</span>
+          </div>
+          <div class="pipe-node">
+            <span class="index-num">08</span>
+            <strong>بازبینی و ثبت</strong>
+            <span class="dossier-meta"><bdi dir="ltr">CHANGELOG.md</bdi></span>
+          </div>
+        </div>
+        <p style="margin-top: var(--space-md); font-size: 0.93rem;">
+          علاوه بر <bdi dir="ltr">Gradle Version Catalog</bdi>، قراردادهای مهندسی و محدودیت‌های دامنه برای همکاری ساختاریافته با دستیارهای هوش مصنوعی در فایل <bdi dir="ltr">AGENTS.md</bdi> و <bdi dir="ltr">/docs/agents</bdi> ثبت شده است تا در چرخه‌های تکراری دچار رانش معماری (<bdi dir="ltr">Architecture Drift</bdi>) نشود. از نسخه <bdi dir="ltr">v1.2.0</bdi> به بعد نیز کلید امضای دائمی (<bdi dir="ltr">SHA-256: 73:8A:13:45:...:FF:F0</bdi>) برای ارتقای درجا بدون پاک شدن دیتابیس محلی تثبیت شده است.
+        </p>
+      </div>
+
+      <div class="equal-split">
+        <div class="figure-card">
+          <span class="tag tag-positive">خط لولهٔ CI/CD و DevSecOps</span>
+          <h3 class="sub-title" style="margin-top: var(--space-sm);">تست چندلایه و پایش امنیت در GitHub Actions</h3>
+          <ul style="margin: var(--space-sm) 0 0; padding-right: var(--space-lg); font-size: 0.93rem;">
+            <li><strong>تست واحد کاتلین (<bdi dir="ltr">check.yml</bdi>):</strong> اجرای حدود ۷۰ کلاس تست <bdi dir="ltr">JUnit 4</bdi> روی لایهٔ دامنه (پارسر پیامک، Luhn، ISO-7064، <bdi dir="ltr">SafeSpendEngine</bdi>، <bdi dir="ltr">Links.kt</bdi>) در چند ثانیه و بدون نیاز به شبیه‌ساز اندروید.</li>
+            <li><strong>تست‌های وب و E2E:</strong> تست ماژول‌های TypeScript در <bdi dir="ltr">/pwa</bdi>، <bdi dir="ltr">/sync</bdi> و <bdi dir="ltr">/rates-pipeline</bdi> با <bdi dir="ltr">Vitest</bdi> و سناریوهای سرتاسری با <bdi dir="ltr">Cypress</bdi>.</li>
+            <li><strong>دروازه‌های امنیتی:</strong> تحلیل استاتیک <bdi dir="ltr">CodeQL</bdi>، اسکن تاریخچهٔ گیت برای نشت کلید با <bdi dir="ltr">Gitleaks</bdi> و عدم ذخیرهٔ <bdi dir="ltr">CVV2</bdi>.</li>
+            <li><strong>پایش سلامت نرخ‌ها:</strong> ورک‌فلوهای زمان‌بندی‌شدهٔ <bdi dir="ltr">rates-daily</bdi>، <bdi dir="ltr">rates-live</bdi> و <bdi dir="ltr">rates-health</bdi>، همراه با انتشار خودکار APK امضاشده در <bdi dir="ltr">release.yml</bdi> روی هر Tag.</li>
+          </ul>
+        </div>
+
+        <div class="figure-card">
+          <span class="tag">چالش‌های کلیدی اجرا و نقشه راه آینده</span>
+          <h3 class="sub-title" style="margin-top: var(--space-sm);">درس‌آموخته‌ها از موانع واقعی پروژه</h3>
+          <ul style="margin: var(--space-sm) 0 0; padding-right: var(--space-lg); font-size: 0.93rem;">
+            <li><strong>تنوع ۱۵+ بانک شتاب:</strong> تغییر ناگهانی قالب پیامک بانک‌ها نباید سابقه و دسته‌بندی کاربر را خراب کند (حل با <bdi dir="ltr">DerivedDb</bdi>).</li>
+            <li><strong>تقویم شمسی و منطقه زمانی تهران:</strong> مدیریت اسفند ۲۹ روزه، کبیسه و سررسید دقیق چک صیادی.</li>
+            <li><strong>چیدمان RTL در کنار رشته‌های LTR:</strong> نمایش صحیح کارت ۱۶ رقمی، شبا و فرمول‌ها در رابط فارسی.</li>
+            <li><strong>نقشهٔ راه آینده:</strong> ۱. پیاده‌سازی کامل الگوی <bdi dir="ltr">Strategy</bdi> در <bdi dir="ltr">Sms.kt</bdi> برای پشتیبانی افزونه‌محور از بانک‌های جدید. ۲. بودجهٔ سقفی دسته‌ها بر اساس چرخهٔ حقوق و تکمیل همگام‌سازی خانوادگی بین اندروید و PWA.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 07: ORAL DEFENSE SIMULATOR & 16 Q&As -->
+    <section class="chapter" id="sec-defense">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">بخش ۰۷ · آمادگی دفاع شفاهی و ۱۶ پرسش کلیدی استاد و TA</span>
+          <span class="dossier-meta">زمان‌بندی ۲۰ دقیقه‌ای اسلایدها، آزمون سنجش و برگهٔ تقلب تعاملی</span>
+        </div>
+        <span class="index-num">07</span>
+      </div>
+
+      <h2 class="section-title">نقشهٔ زمان‌بندی ارائه (۱۸ اسلاید در ۲۰ دقیقه) و شبیه‌ساز پرسش و پاسخ</h2>
+
+      <!-- Presentation Pacing Timeline -->
+      <div class="lab-panel">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom: var(--space-sm);">
+          <h3 class="sub-title">زمان‌بندی ۵ بخش ارائهٔ شفاهی (روی هر بخش کلیک کنید تا نکات کلیدی اجرا را ببینید)</h3>
+          <span class="dossier-meta">جمع کل: ۲۰:۰۰ دقیقه</span>
+        </div>
+        <div class="timeline-bar" role="group" aria-label="زمان‌بندی بخش‌های ارائه">
+          <button type="button" class="t-seg t-seg-1" onclick="selectSpeechPhase(1)">
+            <span>۱. معرفی و محصول</span>
+            <span class="mono-ltr" style="font-size:0.7rem;">00:00–03:30 (3:30)</span>
+          </button>
+          <button type="button" class="t-seg t-seg-2" onclick="selectSpeechPhase(2)">
+            <span>۲. اصول اولیه (D1–D7)</span>
+            <span class="mono-ltr" style="font-size:0.7rem;">03:30–09:30 (6:00)</span>
+          </button>
+          <button type="button" class="t-seg t-seg-3" onclick="selectSpeechPhase(3)">
+            <span>۳. طراحی و SOLID</span>
+            <span class="mono-ltr" style="font-size:0.7rem;">09:30–14:00 (4:30)</span>
+          </button>
+          <button type="button" class="t-seg t-seg-4" onclick="selectSpeechPhase(4)">
+            <span>۴. فرآیند و CI/CD</span>
+            <span class="mono-ltr" style="font-size:0.7rem;">14:00–17:30 (3:30)</span>
+          </button>
+          <button type="button" class="t-seg t-seg-5" onclick="selectSpeechPhase(5)">
+            <span>۵. دمو و پرسش</span>
+            <span class="mono-ltr" style="font-size:0.7rem;">17:30–20:00 (2:30)</span>
+          </button>
+        </div>
+        <div id="speech-phase-detail" class="aside-box" style="margin-top: var(--space-md);"></div>
+      </div>
+
+      <!-- Interactive 16 Defense Q&As with Active Recall Mode -->
+      <div class="lab-panel">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <h3 class="sub-title">۱۶ پرسش پرتکرار استاد و دستیاران آموزشی (حالت تمرین یادآوری فعال)</h3>
+            <p class="dossier-meta" id="qa-mastered-count">۰ از ۱۶ پرسش به عنوان «مسلط شدم» ثبت شده است.</p>
+          </div>
+          <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" id="btn-toggle-all-answers" onclick="toggleAllQaAnswers()">نمایش / پنهان‌کردن همهٔ پاسخ‌ها</button>
+          </div>
+        </div>
+
+        <div class="lab-nav" role="tablist" aria-label="فیلتر دسته‌بندی پرسش‌های دفاع">
+          <button type="button" class="btn btn-sm btn-active" id="qa-filter-all" onclick="filterQa('all')">همه (۱۶)</button>
+          <button type="button" class="btn btn-sm" id="qa-filter-rederive" onclick="filterQa('rederive')">اصول اولیه D1–D7 (۸)</button>
+          <button type="button" class="btn btn-sm" id="qa-filter-solid" onclick="filterQa('solid')">طراحی شیءگرا و SOLID (۴)</button>
+          <button type="button" class="btn btn-sm" id="qa-filter-ddd" onclick="filterQa('ddd')">DDD و فرآیند (۲)</button>
+          <button type="button" class="btn btn-sm" id="qa-filter-qa" onclick="filterQa('qa')">تست، Room و امنیت (۲)</button>
+        </div>
+
+        <div id="qa-list" style="display:grid; gap:var(--space-md);"></div>
+      </div>
+
+      <!-- Interactive Self-Test Quiz -->
+      <div class="figure-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <span class="tag tag-secondary">آزمون سریع آمادگی دفاع</span>
+            <h3 class="sub-title" style="margin-top: var(--space-xs);">آزمون ۸ سؤالی تسلط فنی بر جزئیات کد و معماری ژتون</h3>
+          </div>
+          <span class="tag tag-positive" id="quiz-score-badge">امتیاز فعلی: ۰ از ۸</span>
+        </div>
+        <div id="quiz-container" style="display:grid; gap:var(--space-md);"></div>
+      </div>
+    </section>
+
+    <!-- FOOTER / SOURCES CREDIT -->
+    <footer class="aside-box" style="margin-top: var(--space-lg);">
+      <div class="dossier-meta">
+        منابع مستند این راهنمای آموزشی: مخزن رسمی <bdi dir="ltr">PouyaRN/Zheton</bdi> (<bdi dir="ltr">README.md</bdi>، <bdi dir="ltr">CONTEXT.md</bdi>، <bdi dir="ltr">CHANGELOG.md</bdi>، <bdi dir="ltr">docs/adr/</bdi>)، گزارش تمرین <bdi dir="ltr">exercise-1-solid.pdf</bdi>، اسلایدها و راهنمای ارائهٔ شفاهی (<bdi dir="ltr">slides.pdf</bdi> و <bdi dir="ltr">speaker-guide.pdf</bdi>)، برگهٔ آمادگی دفاع ۱۶ سؤالی ژتون، و مستندات معماری پیشین «چقدر تومن» (<bdi dir="ltr">ChandToman / MuchToman — CT-PROP-1405-01</bdi>).
+      </div>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ============================================================
+       DATA DEFINITIONS (All strings use backticks for safety)
+       ============================================================ */
+    const productTabsData = {
+      1: {
+        title: `تب ۱: داشبورد و مرکز فرمان مالی (Bento Cockpit)`,
+        badge: `ADR-0006 / ADR-0007`,
+        summary: `این تب صفحهٔ اول و قلب عملیاتی اپلیکیشن است که به جای شلوغی نمودارهای سنتی، تمام داده‌ها را به یک عدد تصمیم‌ساز تبدیل می‌کند: «امروز دقیقاً چقدر می‌توانم امن خرج کنم؟»`,
+        bullets: [
+          `نمایشگر مرکزی دارایی (Hero Display): پایش همزمان ارزش کل دارایی، تراز نقدینگی عملیاتی (Liquid Balance) و معادل گرم طلای ۱۸ عیار.`,
+          `موتور خرج امن روزانه (SafeSpendEngine): محاسبه هوشمند سقف خرج مجاز امروز با اعمال ضرایب پایان هفته در ایران (پنج‌شنبه 1.40x و جمعه 1.25x) و کسر تعهدات چرخه.`,
+          `دیده‌بان خونریزی تورمی نقدینگی: محاسبه افت روزانه ارزش ریال راکد (Idle Cash) بر اساس نرخ رسمی تورم کشور.`,
+          `ورودی هوشمند پیامک بانک + ویجت صفحهٔ اصلی (Glance Widgets)، قفل بیومتریک و حالت حریم خصوصی (مخفی‌سازی مبالغ).`
+        ]
+      },
+      2: {
+        title: `تب ۲: بازار، مظنهٔ زنده و رادار حباب سکه`,
+        badge: `ECDSA P-256 Signed Rates`,
+        summary: `تابلوی لحظه‌ای دارایی‌های ضدتورم و بازار آزاد ایران بدون اتکا به سرور همیشه-روشن پرهزینه و با تایید امضای کریپتوگرافیک نرخ‌ها.`,
+        bullets: [
+          `رصد نرخ طلای ۱۸ عیار، مثقال، نقره (۹۹۹ و ۹۲۵)، سکه امامی، بهار آزادی، نیم‌سکه، ربع‌سکه، گرمی، تتر (USDT)، دلار، یورو، درهم و صندوق‌های طلای بورس با نمودار خطی (Sparkline).`,
+          `رادار حباب سکه و صندوق‌های طلا: محاسبه ارزش ذاتی طلا در هر قطعه سکه و استخراج درصد حباب اسمی.`,
+          `سبد دارایی و معادل طلایی (ADR-0003): سنجش بازدهی واقعی پرتفوی در برابر تورم نه فقط به تومان، بلکه به گرم طلا.`,
+          `هشدار قیمت هدف (Price Alerts) و بررسی سلامت نرخ‌ها از طریق پایپ‌لاین rates-pipeline و Cloudflare Workers.`
+        ]
+      },
+      3: {
+        title: `تب ۳: حساب‌ها، دسته کارت‌های شتاب و تعهدات آتی`,
+        badge: `ADR-0004 & Commitment.kt`,
+        summary: `مدیریت یکپارچه کارت‌های شبکه شتاب در کنار بدهی‌های بومی اقتصاد ایران، بدون ذخیرهٔ CVV2 و بدون تخریب مانده حساب نقد امروز.`,
+        bullets: [
+          `دسته کارت‌های تعاملی شتاب: پشتیبانی از ۱۵+ بانک (بلو، سامان، رفاه، پاسارگاد، اقتصاد نوین، خاورمیانه، صادرات، رسالت، پارسیان، ملت، ملی، مسکن، سپه، تجارت، شهر)، کپی تک‌لمسی کارت و شبا.`,
+          `اعتبارسنجی استاندارد: چک کردن ساختار کارت با الگوریتم Luhn و شماره شبا با ISO-7064، همراه با تشخیص حساب‌های راکد بالای ۴۵ روز (isDormant).`,
+          `مدیریت اقساط و چک صیادی: ثبت و پایش اقساط سرویس‌های BNPL (اسنپ‌پی، دیجی‌پی، تارا)، وام‌های بانکی و موعد چک صیادی با یادآور هوشمند روز سررسید.`,
+          `محاسبه فرسایش تورمی بدهی: متدهای discountedPresentValueToman و inflationReliefToman نشان می‌دهند تورم چقدر از بار واقعی اقساط آینده کم می‌کند.`
+        ]
+      },
+      4: {
+        title: `تب ۴: دفترکل، تحلیل ۵۰/۳۰/۲۰ و قلک خرده‌خریدها`,
+        badge: `DurableDb + DerivedDb`,
+        summary: `تحلیل رفتاری مخارج ماهانه و جستجوی سریع در تراکنش‌های بازسازی‌شده، با حفظ صددرصدی ویرایش‌ها و یادداشت‌های کاربر.`,
+        bullets: [
+          `تحلیل ۵۰/۳۰/۲۰: تفکیک خودکار و دستی مخارج به سه گروه «نیازهای اساسی (۵۰٪)»، «خواسته‌ها (۳۰٪)» و «پس‌انداز و سرمایه‌گذاری (۲۰٪)» همراه با هشدارهای صرفه‌جویی هفتگی.`,
+          `جستجو، برچسب‌گذاری ضرورت و ثبت قواعد خودکار (RuleDao): یادگیری پذیرنده‌ها برای دسته‌بندی خودکار دفعات بعد.`,
+          `قلک خودکار خرده‌خریدها و اهداف پس‌انداز: گرد کردن مانده تراکنش‌ها به بالا (سقف ۱۰ هزار تومان) برای پس‌انداز نامحسوس در صندوق طلا.`,
+          `خروجی گزارش اکسل / CSV و همگام‌سازی اختیاری خانوادگی با رمزنگاری سرتاسری (E2EE).`
+        ]
+      },
+      5: {
+        title: `۷ ماشین‌حساب تخصصی اقتصاد ایران (Android & PWA)`,
+        badge: `React 18 + Kotlin`,
+        summary: `جعبه‌ابزار محاسباتی بومی که علاوه بر اپلیکیشن اندروید، در نسخهٔ وب پیش‌رونده (PWA) روی پوشهٔ /pwa نیز در دسترس است.`,
+        bullets: [
+          `۱. حباب‌سنج سکه: استخراج ارزش ذاتی و درصد حباب اسمی قطعات سکه.`,
+          `۲. اقساط وام بانکی: فرمول PMT، مجموع بازپرداخت و سود کل بر اساس نرخ‌های بانکی ایران.`,
+          `۳. تورم و قدرت خرید تومان: افت ارزش ریال بر اساس شاخص رسمی CPI بانک مرکزی (۱۳۸۰ تا ۱۴۰۵).`,
+          `۴. ارزش روز مهریه: فرمول رسمی قوه قضائیه به نرخ روز و معادل طلای ۱۸ عیار.`,
+          `۵. خسارت تأخیر تادیه: محاسبه قانونی بر اساس شاخص بانک مرکزی و ماده ۵۲۲ آیین دادرسی مدنی.`,
+          `۶. سنجش قدرت خرید حقوق: مقایسه درآمد سال‌های پیشین با سبد معیشت واقعی و تورم انباشته.`,
+          `۷. هزینهٔ عادت‌های روزانه: اثر مرکب خریدهای کوچک مکرر (کافه، دخانیات و...) با نرخ تورم انتظاری.`
+        ]
+      }
+    };
+
+    const decisionsData = {
+      1: {
+        code: `D1`,
+        title: `تبدیل صندوق پیامک پرنویز به رخداد مالی معتبر (Sender-Gated Pipeline)`,
+        file: `Sms.kt`,
+        naive: `اسکن کل اینباکس پیامک گوشی با یک Regex عمومی برای هر پیامی که کلمه «واریز» یا «برداشت» دارد، و خواندن مستقیم و همیشگی از اینباکس سیستم‌عامل.`,
+        constraints: [
+          `پیامک‌های تبلیغاتی و فیشینگ نیز عمداً از واژهٔ «واریز» استفاده می‌کنند.`,
+          `حتی سرشمارهٔ رسمی بانک، پیامک رمز پویا (OTP) ارسال می‌کند که مبلغ و شماره کارت دارد، اما «مانده حساب» ندارد.`,
+          `کاربر ممکن است پیامک‌های گوشی خود را پاک کند یا گوشی را عوض کند.`
+        ],
+        solution: `طراحی یک پایپ‌لاین دو مرحله‌ای دروازه‌بان‌دار در Sms.kt: دروازه اول فقط پیامک‌های سرشماره‌های تاییدشدهٔ بانک‌ها را می‌پذیرد (رد تبلیغات و فیشینگ). دروازه دوم پیامک‌های فاقد مانده یا با الگوی OTP/یادآور را کنار می‌گذارد. در نهایت متن خام پیامک در SmsSource داخل اپ ذخیره می‌شود تا اینباکس سیستم‌عامل فقط ورودی موقت باشد.`
+      },
+      2: {
+        code: `D2`,
+        title: `رفع باگ پارسر بدون نابودی یک سال ویرایش کاربر (معماری دوپایگاه‌داده‌ای)`,
+        file: `DurableDb & DerivedDb`,
+        naive: `یک پایگاه‌داده تغییرپذیر (Mutable Table) با کلید Auto-Increment یا کلید ساخته‌شده از مبلغ و تاریخ استخراج‌شده.`,
+        constraints: [
+          `بانک‌های ایرانی بدون اطلاع قبلی قالب پیامک را تغییر می‌دهند؛ بنابراین اصلاح پارسر اجتناب‌ناپذیر است.`,
+          `اگر کلید تراکنش به مبلغ یا تاریخ پارس‌شده وابسته باشد، با رفع باگ پارسر (مثلاً اصلاح ریال/تومان) کلید تغییر کرده و دسته‌بندی‌ها و یادداشت‌های کاربر یتیم (Orphan) می‌شوند.`
+        ],
+        solution: `جداسازی فیزیکی دیتابیس به دو فایل مجزا: durable.db برای نگهداری داده‌های غیرقابل‌جایگزینی (متن خام پیامک، قوانین کاربر، پیوندهای تاییدشده) و derived.db به عنوان خروجی کاملاً قابل‌بازسازی دفترکل با کلید تغییرناپذیر مبتنی بر منشأ s:<srcHash>:<seq>. هر زمان PARSER_VERSION بالا برود، derived.db حذف و در لحظه از روی durable.db بازتولید می‌شود.`
+      },
+      3: {
+        code: `D3`,
+        title: `جلوگیری از دوباره‌شماری حساب‌ها و انتقال‌های کارت‌به‌کارت خودی`,
+        file: `Links.kt`,
+        naive: `گروه‌بندی حساب‌ها بر اساس شماره کارت یا شماره حساب چاپی درون پیامک، و ثبت سادهٔ هر پیامک برداشت/واریز به عنوان خرج و درآمد.`,
+        constraints: [
+          `یک حساب واحد در پیامک کارت‌خوان ۴ رقم آخر کارت و در پیامک پایا شماره حساب را چاپ می‌کند؛ گروه‌بندی بر اساس رشتهٔ چاپی یک حساب را به دو حساب می‌شکند و موجودی کل را دو برابر نشان می‌دهد.`,
+          `انتقال کارت‌به‌کارت خودی دو پیامک برداشت و واریز می‌سازد و آمار خرج و درآمد ماهانه را کاذب بالا می‌برد.`
+        ],
+        solution: `لنگراندازی حساب‌ها در سطح بانک (Bank-level Anchoring) به همراه آشکارسازهای خالص (Pure Detectors) در Links.kt برای پیشنهاد پیوندهای TRANSFER، REFUND، FEE_OF و DUPLICATE. اگر کاربر پیوندی را تایید یا رد کند، حکم نهایی به شکل کانونیکال با ترتیب الفبایی شناسه‌ها (aRef < bRef) در durable.db ذخیره می‌شود تا هم ترتیب مهم نباشد و هم بعد از بازسازی همیشه اولویت داشته باشد.`
+      },
+      4: {
+        code: `D4`,
+        title: `مدل‌سازی کارت‌های شتاب و تعهدات آتی (BNPL، وام و چک صیادی)`,
+        file: `ADR-0004 & Commitment.kt`,
+        naive: `ساخت جدول مستقل Card با ذخیرهٔ کامل اطلاعات کارت (حتی CVV2)، و درج اقساط آینده به عنوان ردیف بدهکار در دفترکل تراکنش‌ها.`,
+        constraints: [
+          `جدول مستقل Card در برابر BankAccount باعث ناهماهنگی موجودی و عملیات حذف می‌شود؛ ذخیرهٔ CVV2 نیز ریسک امنیتی جدی در دسترسی فیزیکی به گوشی است.`,
+          `درج قسط ماه بعد در دفترکل نقدی، ماندهٔ واقعی حساب بانکی امروز کاربر را خراب می‌کند.`
+        ],
+        solution: `طبق ADR-0004 مشخصات کارت شتاب (بدون CVV2) روی خود BankAccount الحاق شد تا یک منبع حقیقت واحد (Single Source of Truth) وجود داشته باشد. همزمان تعهدات آتی در رجیستری مجزای Commitment.kt نگهداری می‌شوند تا تراز واقعی بانک دست‌نخورده بماند، اما در محاسبهٔ دارایی خالص و خرج امن روزانه کسر شوند.`
+      },
+      5: {
+        code: `D5`,
+        title: `موتور خرج امن روزانه و تطبیق با الگوی مصرف ایران`,
+        file: `SafeSpendEngine.kt`,
+        naive: `تقسیم خطی کل موجودی بر روزهای باقی‌ماندهٔ ماه میلادی یا شمسی (Balance / RemainingDays).`,
+        constraints: [
+          `تعهدات پیش‌رو مثل اجاره، چک صیادی و قسط اسنپ‌پی را نادیده می‌گیرد.`,
+          `مخارج در آخر هفتهٔ ایران (پنج‌شنبه و جمعه) جهش قابل‌توجهی نسبت به وسط هفته دارد؛ سهمیهٔ خطی در پایان هفته کم می‌آید.`,
+          `روز حقوق متغیر است (مثلاً روز ۳۰ام که در اسفند ۲۹ روزه باید به ۲۹ Clamp شود).`
+        ],
+        solution: `پیاده‌سازی فرمول SafeToday = ((LiquidCash - CycleLiabilities) × 0.90) × W(today) / Σ W(d) با نگهداری ۱۰٪ ذخیرهٔ احتیاطی (MIN_BUFFER_RATIO = 0.10)، اعمال ضرایب هفتهٔ ایران (پنج‌شنبه 1.40x، جمعه 1.25x، شنبه تا چهارشنبه 1.00x)، پشتیبانی از چرخهٔ حقوق متغیر (CycleSpec) و پیش‌بینی روز اتمام بودجه (projectExhaustionDay).`
+      },
+      6: {
+        code: `D6`,
+        title: `توزیع نرخ زندهٔ بازار با هزینهٔ سرور صفر و مقاوم در برابر MitM / Replay`,
+        file: `rates-pipeline & worker`,
+        naive: `راه‌اندازی سرور همیشه-روشن (Always-On) برای استعلام نرخ‌ها، یا خواندن یک فایل JSON ساده بدون امضا از میزبانی ایستا.`,
+        constraints: [
+          `یک پروژهٔ آزاد و رایگان نمی‌تواند هزینهٔ زیرساخت سرور دائمی بپردازد.`,
+          `فایل JSON ساده بدون امضا در معرض حملهٔ مرد میانی (MitM) برای نمایش قیمت جعلی یا حملهٔ بازپخش (Replay Attack) برای فریز کردن قیمت قدیمی است.`
+        ],
+        solution: `پایپ‌لاین زمان‌بندی‌شدهٔ rates-pipeline در GitHub Actions نرخ‌ها را از چند منبع مستقل واکشی و از نظر بازهٔ منطقی (Bounds Validation) راستی‌آزمایی کرده و با کلید خصوصی ECDSA P-256 (IEEE-P1363) امضا می‌زند تا rates.json همراه با rates.json.sig از لبهٔ Cloudflare Workers توزیع شود. کلاینت امضا و تازگی generatedAt را چک کرده و در صورت خطا به کش محلی برمی‌گردد.`
+      },
+      7: {
+        code: `D7`,
+        title: `پشتیبان‌گیری و همگام‌سازی خانوادگی Zero-Knowledge بدون حساب کاربری`,
+        file: `Family.kt & sync/src/vault.ts`,
+        naive: `الزام به ثبت‌نام با شماره موبایل و ذخیرهٔ داده‌های مالی خانواده به صورت خوانا در پایگاه‌دادهٔ ابری مرکزی.`,
+        constraints: [
+          `کاربر ایرانی به ارسال پیامک‌های بانکی و تراز مالی خود به سرورهای ابری اعتماد ندارد.`,
+          `نبود حساب کاربری نباید مانع اشتراک‌گذاری بودجه بین اعضای خانواده شود.`
+        ],
+        solution: `بسته‌بندی و رمزنگاری سرتاسری (E2EE) در دستگاه مبدأ با AES-256-GCM درون پاکت باینری MTBK. نکتهٔ کلیدی: خود کلید رمزگشایی هرگز به سرور فرستاده نمی‌شود، بلکه هش یک‌طرفهٔ SHA-256(vaultKey) شناسهٔ اسلات را روی Cloudflare Durable Objects مشخص می‌کند. سرور فقط هدر MTBK و عمر ۹۰ روزه (TTL) را می‌بیند و هیچ دسترسی به محتوای مالی ندارد.`
+      }
+    };
+
+    const smsSamples = {
+      1: {
+        sender: `blubank`,
+        body: `برداشت مبلغ 4,500,000 ریال از حساب شما (خرید از کافه) | مانده: 185,500,000 ریال`,
+        gate1: { pass: true, label: `تایید سرشماره (blubank در رجیستری بانک‌ها)` },
+        gate2: { pass: true, label: `وجود مانده حساب و کلیدواژهٔ برداشت معتبر` },
+        durable: `ذخیره در SmsSource (durable.db) با هش یکتا: a9f3c1...`,
+        derived: `تولید DerivedTxn در derived.db با کلید ثابت s:a9f3c1:0 | مبلغ: ۴۵۰,۰۰۰ تومان (برداشت)`,
+        links: `بررسی در Links.kt: تراکنش مستقل خرید؛ نیازمند پیوند TRANSFER نیست.`
+      },
+      2: {
+        sender: `+9830009911`,
+        body: `فرصت طلایی! همین حالا با واریز وجه در قرعه‌کشی بزرگ برنده شوید.`,
+        gate1: { pass: false, label: `رد در دروازه ۱: سرشماره در رجیستری رسمی بانک‌های شتاب نیست` },
+        gate2: { pass: false, label: `متوقف شد — حتی با وجود کلمه «واریز» وارد پارسر نشد` },
+        durable: `در durable.db ذخیره نشد (صندوق دادهٔ تمیز ماند)`,
+        derived: `تراکنشی در derived.db ساخته نشد`,
+        links: `جلوگیری کامل از ثبت پیامک تبلیغاتی یا فیشینگ`
+      },
+      3: {
+        sender: `SAMAN`,
+        body: `رمز پویا: 482910 | مبلغ: 12,000,000 ریال | کارت: 6219****5674`,
+        gate1: { pass: true, label: `تایید سرشماره (SAMAN سرشماره رسمی بانک است)` },
+        gate2: { pass: false, label: `رد در دروازه ۲: فاقد «مانده حساب» (الگوی OTP شناسایی شد)` },
+        durable: `به عنوان رخداد مالی در SmsSource ثبت نشد`,
+        derived: `تراکنشی در derived.db ساخته نشد (جلوگیری از خرج کاذب ۱۲ میلیون ریال)`,
+        links: `حفاظت از صحت دفترکل در برابر پیامک‌های رمز دوم`
+      },
+      4: {
+        sender: `SAMAN + blubank`,
+        body: `۱) برداشت انتقال 20,000,000 ریال از سامان (مانده: 100M)  ۲) واریز 20,000,000 ریال به بلو (مانده: 50M)`,
+        gate1: { pass: true, label: `تایید هر دو سرشماره بانکی (SAMAN و blubank)` },
+        gate2: { pass: true, label: `هر دو پیامک دارای مبلغ، جهت و ماندهٔ جدید هستند` },
+        durable: `ذخیره هر دو متن خام + ثبت حکم کاربر به صورت کانونیکال: aRef < bRef`,
+        derived: `دو ردیف Txn با کلیدهای s:e41b:0 و s:b902:0 ساخته شد`,
+        links: `آشکارساز خالص Links.kt جفت هم‌مبلغ با فاصله زمانی کوتاه را به عنوان TRANSFER لینک کرد ← خنثی شدن اثر کاذب روی خرج و درآمد!`
+      }
+    };
+
+    const layerDetails = {
+      1: {
+        title: `لایهٔ نمایش (Presentation Layer)`,
+        tech: `Jetpack Compose · Material3 · ViewModel · StateFlow`,
+        desc: `مسئول پیاده‌سازی سیستم دیزاین Lithe Vitality و ۴ تب اصلی (داشبورد، بازار، حساب‌ها و دفترکل). هیچ منطق ریاضی بودجه یا کوئری SQL در این لایه قرار ندارد؛ صرفاً وضعیت واکنشی (StateFlow) را به کامپوننت‌های اعلانی Compose متصل می‌کند.`
+      },
+      2: {
+        title: `لایهٔ دامنه (Domain Layer — Pure Kotlin)`,
+        tech: `SafeSpendEngine · LedgerEngine · SmsParser · Links · Commitment`,
+        desc: `قلب مهندسی ژتون! صددرصد با کاتلین خالص و بدون هیچ وابستگی به کلاس‌های سیستم‌عامل اندروید (android.*) نوشته شده است. همین جداسازی باعث می‌شود حدود ۷۰ کلاس تست واحد JUnit 4 مستقیماً روی JVM و در چند ثانیه داخل CI اجرا شوند.`
+      },
+      3: {
+        title: `لایهٔ داده (Data Layer — Dual Database)`,
+        tech: `Room 2.7 (DurableDb & DerivedDb) · kotlinx.serialization`,
+        desc: `مجهز به دو دیتابیس مجزا برای تفکیک داده‌های ماندگار کاربر از خروجی قابل‌بازسازی پارسر. همچنین رابط‌های DAO بر اساس اصل ISP به SmsSourceDao، CategoryDao، RuleDao و InstallmentObligationDao شکسته شده‌اند.`
+      },
+      4: {
+        title: `سرویس‌های پس‌زمینه و سیستم‌عامل (OS & Background)`,
+        tech: `WorkManager · Glance Widgets · Biometric · Encrypted Backup`,
+        desc: `مدیریت یادآور سررسید چک صیادی و اقساط با WorkManager، نمایش خلاصه خرج امن روی صفحه اصلی گوشی با ویجت Glance، قفل بیومتریک محلی و مسدودسازی پشتیبان‌گیری ابری گوگل با allowBackup="false".`
+      },
+      5: {
+        title: `زیرسیستم‌های چندسکویی و لبه (Repository Subsystems)`,
+        tech: `/app · /pwa · /rates-pipeline · /worker · /sync`,
+        desc: `مخزن به صورت ماژولار سازمان‌دهی شده: /app (اندروید بومی)، /pwa (وب‌اپلیکیشن همراه و ۷ ماشین‌حساب با React 18، TypeScript، Vite و Tailwind)، /rates-pipeline (جمع‌آوری و امضای ECDSA P-256)، /worker (استعلام نرخ روی لبه Cloudflare) و /sync (گاوصندوق رمزنگاری‌شدهٔ خانواده با Durable Objects).`
+      }
+    };
+
+    const coreClassesData = {
+      1: {
+        name: `BankAccount`,
+        role: `Domain Entity (موجودیت دامنه)`,
+        srp: `نگهداری و کپسوله‌سازی اطلاعات حساب بانکی، کارت شتاب متصل، شماره شبا، تراز مانده، اعتبارسنجی کارت و تشخیص حساب‌های راکد (بیش از ۴۵ روز بدون تراکنش).`,
+        attrs: [
+          `bank: Bank (بانک عضو شبکه شتاب)`,
+          `mask: String (۴ رقم انتهای کارت)`,
+          `balance: Double (مانده به تومان)`,
+          `fullPan: String (شماره ۱۶ رقمی کارت — بدون CVV2)`,
+          `sheba: String (شناسه ۲۴ رقمی IR)`,
+          `anchored: Boolean (تایید قطعیت با پیامک رسمی)`,
+          `updatedAt: Long`
+        ],
+        methods: [
+          `isDormant(ms): Boolean — تشخیص حساب راکد (>۴۵ روز)`,
+          `trusted(): Boolean — تایید قطعیت مانده حساب`,
+          `validateLuhn(): Boolean — صحت‌سنجی ساختار شماره کارت`,
+          `bankFa(): String — نام فارسی رسمی بانک`
+        ]
+      },
+      2: {
+        name: `BankSms`,
+        role: `Value Object (شیء مقدار)`,
+        srp: `مدل‌سازی تمیز و تغییرناپذیر یک پیامک بانکی پارس‌شده با ایمنی نوع داده جهت جلوگیری از پردازش مستقیم متن خام در سایر لایه‌ها.`,
+        attrs: [
+          `bank: Bank (بانک صادرکننده پیامک)`,
+          `sender: String (سرشماره فرستنده)`,
+          `amountRial: Long? (مبلغ به ریال)`,
+          `balanceRial: Long? (مانده جدید)`,
+          `feeRial: Long? (کارمزد کسرشده)`,
+          `merchant: String? & channel: String?`,
+          `delta: Double (میزان تغییر با علامت)`
+        ],
+        methods: [
+          `empty(): Boolean — فیلتر پیامک غیرمالی`,
+          `isDeposit(): Boolean — تشخیص جهت واریز یا برداشت`,
+          `toDerivedTxn(): Txn — تبدیل به ردیف دیتابیس DerivedDb`,
+          `cleanMerchantName(): String — پیرایش نام پذیرنده`
+        ]
+      },
+      3: {
+        name: `Commitment`,
+        role: `Liability Entity (موجودیت بدهی)`,
+        srp: `رهگیری اقساط بانکی، چک صیادی و طرح‌های خرید قسطی BNPL (اسنپ‌پی، دیجی‌پی، تارا) و سنجش اثر فرسایش تورمی بر ارزش اقساط آینده کاربر.`,
+        attrs: [
+          `id: String (شناسه یکتای تعهد مالی)`,
+          `title: String & provider: String`,
+          `kind: CommitmentKind (وام، چک صیادی، BNPL)`,
+          `totalAmountRial: Long & remainingAmountRial: Long`,
+          `installmentCount: Int`,
+          `nextDueTimestamp: Long (سررسید قسط بعدی)`
+        ],
+        methods: [
+          `progressPercent(): Float — درصد تسویه‌شدهٔ بدهی`,
+          `nextDueDays(): Int — روزهای مانده تا سررسید`,
+          `discountedPresentValueToman(m): Long — ارزش فعلی تنزیل‌شده در تورم`,
+          `inflationReliefToman(): Long — میزان ارزش کاهش‌یافتهٔ بدهی به نفع کاربر`
+        ]
+      },
+      4: {
+        name: `SafeSpendEngine`,
+        role: `Domain Service (سرویس خالص دامنه)`,
+        srp: `موتور محاسباتی ریاضی خالص (بدون هیچ وابستگی به UI و دیتابیس) برای تعیین خرج امن روزانه، اعمال ضرایب الگوی آخر هفته در ایران و پیش‌بینی روز اتمام بودجه.`,
+        attrs: [
+          `WEEKEND_SURGE_WEIGHT = 1.40 (ضریب پنج‌شنبه)`,
+          `FRIDAY_SURGE_WEIGHT = 1.25 (ضریب جمعه)`,
+          `BASE_WEIGHT = 1.00 (شنبه تا چهارشنبه)`,
+          `MIN_BUFFER_RATIO = 0.10 (۱۰٪ ذخیره احتیاطی)`
+        ],
+        methods: [
+          `calculatePacing(...): Decision — محاسبه دقیق سقف خرج امن امروز`,
+          `dayOfWeekWeight(d): Double — استخراج ضریب تقویم`,
+          `iranianDayOfWeek(t): Int — نگاشت شاخص روز هفته ایران`,
+          `projectExhaustionDay(...): Int? — پیش‌بینی روز اتمام پول بر اساس شتاب مصرف`
+        ]
+      },
+      5: {
+        name: `LedgerEngine`,
+        role: `Application Orchestrator (هماهنگ‌کننده کل)`,
+        srp: `مدیریت و هماهنگی بین DurableDb و DerivedDb، تضمین ایزولاسیون همزمانی از طریق Mutex، بازسازی مجدد دفترکل از روی پیامک‌ها و ثبت قواعد دسته‌بندی خودکار.`,
+        attrs: [
+          `durable: DurableDb (پایگاه‌داده ماندگار)`,
+          `derived: DerivedDb (پایگاه‌داده تجدیدپذیر)`,
+          `mutex: Mutex (قفل همزمانی کوروتین‌ها برای جلوگیری از تداخل ورودی دستی و پیامک پس‌زمینه)`,
+          `extraBankNumbersProvider (تزریق انتزاعی سرشماره‌ها)`
+        ],
+        methods: [
+          `withLedgerLock(block): T — اجرای ایمن در ترد IO با قفل Mutex`,
+          `rederive(numbers): Int — حذف و بازسازی کامل دفترکل از پیامک‌های خام`,
+          `categorise(entry, catId, always) — ثبت دسته و قاعدهٔ خودکار`,
+          `loadSession(): Session — بارگذاری سشن جاری کاربر`
+        ]
+      }
+    };
+
+    const speechPhasesData = {
+      1: {
+        title: `بخش ۱: معرفی، مسئلهٔ ریشه‌ای و نمای محصول (اسلاید ۱ تا ۵ · ۰۰:۰۰ تا ۰۳:۳۰)`,
+        cue: `اشارهٔ صحنه: با مکث کوتاه و ارتباط چشمی با استاد شروع کنید. روی عبارت Local-First و سؤال عملیاتی «امروز دقیقاً چقدر می‌توانم امن خرج کنم؟» تأکید کنید.`,
+        notes: `اسلاید ۱ (۴۰ ثانیه): شناسنامهٔ ژتون و هدف ارائه (تمرکز بر چرایی تصمیم‌ها، SOLID و CI/CD). اسلاید ۲ (۱ دقیقه): ۴ کارت قرمز شکاف‌های اقتصاد ایران (فرسایش تورمی، پیامک‌های آشفته، BNPL/چک صیادی، بی‌اعتمادی ابری). اسلاید ۳ (۵۰ ثانیه): ۳ ستون راه‌حل (Local-First با allowBackup="false"، SafeSpendEngine، ۷ ماشین‌حساب و شتاب). اسلاید ۴ و ۵ (۱ دقیقه): مرور ۴ تب ADR-0007 و ۵ اسکرین‌شات واقعی Lithe Vitality.`
+      },
+      2: {
+        title: `بخش ۲: بازمهندسی از اصول اولیه — Rederive D1 تا D7 (اسلاید ۶ تا ۹ · ۰۳:۳۰ تا ۰۹:۳۰)`,
+        cue: `اشارهٔ صحنه: برای هر تصمیم دقیقاً ساختار «طرح ساده‌لوحانه ← محدودیت‌های واقعی ← راه‌حل مهندسی» را پیاده کنید.`,
+        notes: `اسلاید ۶ (D1 و D2 · ۱:۳۰): پایپ‌لاین دو مرحله‌ای دروازه‌بان‌دار در Sms.kt (رد تبلیغات و OTP) + تفکیک durable.db از derived.db با کلید s:<srcHash>:<seq>. اسلاید ۷ (D3 و D4 · ۱:۳۰): لنگراندازی در سطح بانک، Links.kt با حکم کانونیکال aRef < bRef، الحاق کارت بدون CVV2 به BankAccount و جداسازی Commitment. اسلاید ۸ (D5 · ۱:۳۰): شکست فرمول Balance/Days و تشریح SafeSpendEngine (۱۰٪ بافر، پنج‌شنبه 1.40x، جمعه 1.25x، Clamp روز ۳۰ اسفند). اسلاید ۹ (D6 و D7 · ۱:۳۰): امضای ECDSA P-256 برای نرخ‌ها و پاکت AES-256-GCM با پیشوند MTBK و آدرس‌دهی SHA-256(vaultKey).`
+      },
+      3: {
+        title: `بخش ۳: معماری لایه‌ای، DDD و تحلیل SOLID (اسلاید ۱۰ تا ۱۳ · ۰۹:۳۰ تا ۱۴:۰۰)`,
+        cue: `اشارهٔ صحنه: پس از توضیح نقاط قوت SRP/ISP/DIP، به کد بازآرایی‌شدهٔ Strategy در کنار نقض OCP در Sms.kt اشاره کنید.`,
+        notes: `اسلاید ۱۰ (۱ دقیقه): ۴ لایهٔ اندروید (Compose، Pure Kotlin، Room 2.7، WorkManager/Glance) و ۵ زیرسیستم مخزن. اسلاید ۱۱ (۴۵ ثانیه): فایل CONTEXT.md به عنوان زبان مشترک DDD. اسلاید ۱۲ (۱ دقیقه): معرفی ۵ کلاس محوری (BankAccount، BankSms، Commitment، SafeSpendEngine، LedgerEngine). اسلاید ۱۳ (۱:۴۵): تحلیل SOLID — شواهد SRP، ISP (تفکیک DAOها) و DIP (تزریق در LedgerEngine) در برابر نقض OCP در شرط‌های زنجیره‌ای parseBankSms و اصلاح آن با BankSmsParserStrategy.`
+      },
+      4: {
+        title: `بخش ۴: فرآیند مهندسی نرم‌افزار، ADRها، تست و چالش‌ها (اسلاید ۱۴ تا ۱۷ · ۱۴:۰۰ تا ۱۷:۳۰)`,
+        cue: `اشارهٔ صحنه: نمودار جریان Git Push -> check.yml (JUnit 4 / Vitest / Cypress) -> CodeQL/Gitleaks -> release.yml را دنبال کنید.`,
+        notes: `اسلاید ۱۴ (۱ دقیقه): مدل تکراری و افزایشی با ۲۹۰+ / ۳۰۳+ کامیت کوچک، Gradle Version Catalog، و AGENTS.md برای جلوگیری از رانش معماری. اسلاید ۱۵ (۴۵ ثانیه): مرور چند نمونه از ۱۰ سند ADR (ADR-0002، 0003، 0005، 0007). اسلاید ۱۶ (۱ دقیقه): حدود ۷۰ کلاس تست واحد JUnit 4 روی کاتلین خالص بدون شبیه‌ساز + CodeQL و Gitleaks. اسلاید ۱۷ (۴۵ ثانیه): ۴ چالش اصلی (قالب ۱۵+ بانک، اسفند ۲۹ روزه، RTL/LTR، پایداری نرخ) و کارهای آینده.`
+      },
+      5: {
+        title: `بخش ۵: دموی زنده روی گوشی/شبیه‌ساز و پرسش و پاسخ (اسلاید ۱۸ · ۱۷:۳۰ تا ۲۰:۰۰)`,
+        cue: `اشارهٔ صحنه: مسیر ۵ مرحله‌ای دمو را سریع و بدون مکث روی برنامه واقعی نشان دهید.`,
+        notes: `۱. داشبورد: نمایش موجودی، خرج امن امروز و سپر تورم ← ۲. پیامک/تراکنش: ثبت، لینک خودی و بازسازی دفترکل ← ۳. تب بازار: نرخ امضاشده و حباب سکه ← ۴. حساب‌ها و تعهدات: کارت شتاب، BNPL و چک صیادی ← ۵. تحلیل ۵۰/۳۰/۲۰: نمودار مخارج و خروجی CSV.`
+      }
+    };
+
+    const defenseQaData = [
+      {
+        id: 1,
+        cat: `rederive`,
+        catLabel: `اصول اولیه D2`,
+        q: `۱. چرا به جای یک پایگاه‌دادهٔ ساده، معماری دوپایگاه‌داده‌ای (durable.db و derived.db) ساخته‌اید؟`,
+        a: `بانک‌های ایرانی بدون اعلام قبلی قالب پیامک را تغییر می‌دهند و رفع باگ پارسر اجتناب‌ناپذیر است. اگر تراکنش‌های پارس‌شده و ویرایش‌های دستی کاربر (دسته‌بندی، یادداشت و برچسب) در یک جدول تغییرپذیر باشند، اصلاح پارسر داده‌ها را بازنویسی یا ویرایش‌ها را یتیم (Orphan) می‌کند. در ژتون داده‌های غیرقابل‌جایگزینی (متن خام پیامک، قوانین، پیوندهای تاییدشده) در durable.db می‌مانند و ردیف‌های پردازش‌شده در derived.db با کلید ثابت s:<srcHash>:<seq> نگهداری می‌شوند تا با هر افزایش PARSER_VERSION در لحظه بازتولید شوند.`
+      },
+      {
+        id: 2,
+        cat: `rederive`,
+        catLabel: `اصول اولیه D2`,
+        q: `۲. چرا کلید تراکنش‌ها را Auto-Increment یا مبتنی بر مبلغ و تاریخ نگذاشتید؟`,
+        a: `اگر کلید یک تراکنش به مبلغ یا تاریخ استخراج‌شده وابسته باشد و در نسخهٔ جدید یک باگ در استخراج مبلغ یا تاریخ (مثلاً تفکیک ریال و تومان) اصلاح شود، کلید عوض می‌شود و اتصال یادداشت‌ها یا دسته‌بندی‌های قدیمی کاربر از بین می‌رود. اما s:<srcHash>:<seq> به هویت پیامک خام متصل است، نه خروجی پارسر.`
+      },
+      {
+        id: 3,
+        cat: `rederive`,
+        catLabel: `اصول اولیه D1`,
+        q: `۳. چطور مطمئن می‌شوید پیامک‌های تبلیغاتی، فیشینگ یا رمز پویا (OTP) به عنوان تراکنش مالی ثبت نمی‌شوند؟`,
+        a: `در Sms.kt (تابع parseBankSms) از یک پایپ‌لاین دروازه‌بان‌دار (Sender-Gated Pipeline) استفاده شده است: مرحله اول فقط پیامک‌های سرشماره‌های تاییدشدهٔ بانک‌ها را می‌پذیرد (رد تبلیغات و سیم‌کارت شخصی). مرحله دوم پیامک‌های فاقد «مانده حساب» یا دارای الگوهای اطلاع‌رسانی غیرتراکنشی مثل رمز پویا (OTP) و یادآور قسط را کنار می‌گذارد. مرحله سوم متن خام پیامک را در SmsSource ذخیره می‌کند.`
+      },
+      {
+        id: 4,
+        cat: `rederive`,
+        catLabel: `اصول اولیه D3`,
+        q: `۴. وقتی کاربر بین دو حساب خودش کارت‌به‌کارت می‌کند، چطور دوبار خرج و درآمد حساب نمی‌شود؟`,
+        a: `در Links.kt آشکارسازهای خالص (Pure Detectors) تراکنش‌های مشتق‌شده را بررسی می‌کنند تا پیوندهای TRANSFER، REFUND، FEE_OF و DUPLICATE را پیشنهاد دهند. اگر کاربر خودش روی یک پیوند نظر بدهد (تایید یا رد)، حکم نهایی به شکل کانونیکال با ترتیب الفبایی شناسه‌ها (aRef < bRef) در durable.db ذخیره می‌شود تا همیشه بر تشخیص خودکار اولویت داشته باشد و پس از بازسازی حفظ شود.`
+      },
+      {
+        id: 5,
+        cat: `rederive`,
+        catLabel: `اصول اولیه D3`,
+        q: `۵. چرا برای حساب‌هایی که چند شماره کارت یا شماره حساب در پیامک چاپ می‌کنند، بر پایهٔ کارت گروه‌بندی نکردید؟`,
+        a: `در ایران یک حساب واحد ممکن است در پیامک کارت‌خوان ۴ رقم آخر کارت و در پیامک پایا شماره حساب را چاپ کند. گروه‌بندی بر اساس رشتهٔ چاپی باعث می‌شود یک حساب به دو حساب جدا بشکند و هر دو با کل موجودی لنگر (Anchor) شوند؛ در نتیجه نقدینگی کل کاربر دو برابر نمایش داده می‌شود. به همین دلیل حساب‌ها در سطح بانک لنگراندازی می‌شوند.`
+      },
+      {
+        id: 6,
+        cat: `rederive`,
+        catLabel: `اصول اولیه D5`,
+        q: `۶. موتور خرج امن روزانه (SafeSpendEngine) چطور کار می‌کند و چرا تقسیم سادهٔ موجودی بر روزهای ماه کافی نیست؟`,
+        a: `تقسیم سادهٔ Balance / RemainingDays سه ایراد دارد: تعهدات آتی را نادیده می‌گیرد، روز حقوق متغیر را نمی‌فهمد و جهش مخارج آخر هفته در ایران را لحاظ نمی‌کند. فرمول SafeSpendEngine ابتدا تعهدات چرخه (CycleSpec) را کسر و ۱۰٪ ذخیرهٔ احتیاطی (MIN_BUFFER_RATIO) کنار می‌گذارد، سپس باقیمانده را بر مجموع اوزان روزهای باقی‌مانده تقسیم و در وزن امروز ضرب می‌کند (پنج‌شنبه 1.40x، جمعه 1.25x، شنبه تا چهارشنبه 1.00x) و روز ۳۰ام را در اسفند به ۲۹ Clamp می‌کند.`
+      },
+      {
+        id: 7,
+        cat: `rederive`,
+        catLabel: `اصول اولیه D6`,
+        q: `۷. نرخ‌های بازار از کجا می‌آیند و چطور جلوی دستکاری (MitM / Replay) آن‌ها را گرفته‌اید؟`,
+        a: `پایپ‌لاین rates-pipeline در GitHub Actions نرخ‌ها را از چند منبع مستقل دریافت کرده، اعتبارسنجی بازه‌ای (Bounds Validation) انجام می‌دهد و با ECDSA P-256 (IEEE-P1363) امضا می‌زند تا rates.json و rates.json.sig از طریق Cloudflare Workers توزیع شوند. کلاینت ابتدا امضای دیجیتال را راستی‌آزمایی می‌کند و سپس زمان generatedAt را چک می‌کند تا حملهٔ بازپخش (Replay) نرخ قدیمی را جایگزین نرخ جدید نکند.`
+      },
+      {
+        id: 8,
+        cat: `rederive`,
+        catLabel: `اصول اولیه D7`,
+        q: `۸. همگام‌سازی خانوادگی چطور بدون ثبت‌نام و بدون دسترسی سرور به داده‌های مالی کار می‌کند؟`,
+        a: `در Family.kt و sync/src/vault.ts کل داده در دستگاه با AES-256-GCM در یک پاکت با هدر MTBK رمزنگاری می‌شود. برای آدرس‌دهی اسلات روی سرور، خود کلید رمزگشایی فرستاده نمی‌شود؛ بلکه هش یک‌طرفهٔ SHA-256 آن ارسال می‌شود. سرور فقط هدر MTBK و TTL ۹۰ روزه را بررسی می‌کند و هیچ درکی از محتوای داخل پاکت ندارد (Zero-Knowledge).`
+      },
+      {
+        id: 9,
+        cat: `solid`,
+        catLabel: `طراحی شیءگرا`,
+        q: `۹. پنج کلاس محوری سیستم کدام‌اند و نقش هر کدام در معماری چیست؟`,
+        a: `۱) BankAccount (Entity): حساب، کارت، شبا، Luhn و تشخیص حساب راکد ۴۵+ روز (isDormant). ۲) BankSms (Value Object): داده‌های تمیز پیامک (مبلغ، مانده، کارمزد، delta). ۳) Commitment (Liability Entity): اقساط BNPL، وام و چک صیادی با محاسبه ارزش تنزیل‌شده و سود تورمی. ۴) SafeSpendEngine (Domain Service): منطق ریاضی خرج امن به کاتلین خالص. ۵) LedgerEngine (Orchestrator): هماهنگ‌کننده بین DurableDb و DerivedDb با قفل Mutex.`
+      },
+      {
+        id: 10,
+        cat: `solid`,
+        catLabel: `ADR-0004`,
+        q: `۱۰. چرا اطلاعات کارت شتاب را به BankAccount چسباندید و جدول مستقل Card نساختید؟`,
+        a: `طبق ADR-0004، وجود جدول مستقل Card باعث ناهماهنگی موجودی و عملیات حذف بین کارت و حساب می‌شد؛ بنابراین هر حساب به کارت متصل به خود پیوند داده شد تا یک منبع حقیقت واحد (Single Source of Truth) داشته باشیم و در عین حال به دلایل امنیتی CVV2 مطلقاً در هیچ لایه‌ای ذخیره نشود.`
+      },
+      {
+        id: 11,
+        cat: `solid`,
+        catLabel: `اصول SOLID`,
+        q: `۱۱. کدام اصول SOLID در کد پروژه رعایت شده‌اند و شواهد آن‌ها چیست؟`,
+        a: `۱) SRP: جداسازی محاسبات محض در SafeSpendEngine از UI و دیتابیس + تفکیک DurableDb و DerivedDb. ۲) ISP: به جای یک Fat DAO در Room، رابط‌های کوچک و تخصصی SmsSourceDao، CategoryDao، RuleDao و InstallmentObligationDao تعریف شده‌اند. ۳) DIP: تزریق وابستگی از طریق سازنده در LedgerEngine (مانند extraBankNumbersProvider) که تست واحد را بدون نیاز به دیتابیس و شبیه‌ساز ممکن می‌سازد.`
+      },
+      {
+        id: 12,
+        cat: `solid`,
+        catLabel: `نقض OCP و بازآرایی`,
+        q: `۱۲. نقض اصل باز/بسته (OCP) در Sms.kt چیست و چطور باید آن را اصلاح کرد؟`,
+        a: `در تابع parseBankSms، شرط‌های زنجیره‌ای if (bank == Bank.SEPAH) و if (bank == Bank.TEJARAT) باعث می‌شوند برای اضافه کردن هر بانک جدید، بدنهٔ تابع اصلی تغییر کند. راه‌حل اصلاحی اعمال الگوی طراحی Strategy است: تعریف اینترفیس BankSmsParserStrategy با متدهای canHandle و parseCustom و انتقال منطق هر بانک به کلاس‌های مستقل (SepahParserStrategy، TejaratParserStrategy) تا موتور اصلی (BankSmsParserEngine) نسبت به تغییر بسته و نسبت به توسعه باز شود.`
+      },
+      {
+        id: 13,
+        cat: `ddd`,
+        catLabel: `DDD`,
+        q: `۱۳. نقش فایل CONTEXT.md و طراحی دامنه‌محور (DDD) در این پروژه چیست؟`,
+        a: `فایل CONTEXT.md نقش زبان مشترک (Ubiquitous Language) را دارد؛ یعنی مفاهیمی مثل Liquid Balance (نقدینگی عملیاتی)، Idle Cash (نقدینگی راکد)، CycleSpec (چرخهٔ مالی)، Self-Transfer (انتقال خودی) و Commitment دقیقاً تعریف شده‌اند تا میان کد، دیتابیس، رابط کاربری و مستندات هیچ ناهماهنگی معنایی وجود نداشته باشد.`
+      },
+      {
+        id: 14,
+        cat: `ddd`,
+        catLabel: `فرآیند و ADR`,
+        q: `۱۴. مدل فرایند تولید و مستندات ADR چه کمکی به پروژه کردند؟`,
+        a: `پروژه با مدل تکراری و افزایشی (Iterative & Incremental) در بیش از ۲۹۰/۳۰۳ کامیت کوچک جلو رفت. پیش از تغییرات مهم معماری، ۱۰ سند ADR در پوشهٔ docs/adr/ نوشته شد تا زمینه، گزینه‌ها و پیامدهای تصمیم‌هایی مثل چهار تبه شدن برنامه (ADR-0007)، آیکون‌های آفلاین (ADR-0003) و ارتقای درجا (ADR-0005) ثبت شوند و از دوباره‌کاری جلوگیری شود.`
+      },
+      {
+        id: 15,
+        cat: `qa`,
+        catLabel: `Room و تست‌ها`,
+        q: `۱۵. چرا از Room استفاده کردید (نه SharedPreferences یا DataStore) و تست‌ها چطور اجرا می‌شوند؟`,
+        a: `داده‌های مالی ماهیت رابطه‌ای دارند و نیازمند کوئری‌های پیچیده، ایندکس، مهاجرت شِما و جریان واکنشی (Flow) هستند که SharedPreferences قادر به ارائهٔ آن‌ها نیست. از سوی دیگر، چون لایهٔ دامنه (SafeSpendEngine، SmsParser، Links و اعتبارسنجی کارت/شبا) با کاتلین خالص و بدون وابستگی به کلاس‌های اندروید نوشته شده، حدود ۷۰ کلاس تست واحد JUnit 4 مستقیماً روی JVM و در چند ثانیه داخل CI اجرا می‌شوند.`
+      },
+      {
+        id: 16,
+        cat: `qa`,
+        catLabel: `امنیت و حریم خصوصی`,
+        q: `۱۶. از نظر امنیت کد و حریم خصوصی چه مکانیزم‌هایی پیاده‌سازی شده است؟`,
+        a: `تنظیم allowBackup="false" برای مسدود کردن پشتیبان‌گیری ابری گوگل؛ پردازش کاملاً آفلاین پیامک‌ها؛ عدم ذخیرهٔ CVV2 در هیچ لایه‌ای؛ امضای دیجیتال ECDSA P-256 روی نرخ‌های بازار؛ رمزنگاری AES-256-GCM در همگام‌سازی؛ و اجرای خودکار تحلیل استاتیک CodeQL و اسکن نشت کلید Gitleaks در GitHub Actions.`
+      }
+    ];
+
+    const quizQuestions = [
+      {
+        q: `چرا کلید ردیف تراکنش‌ها در derived.db به صورت s:<srcHash>:<seq> انتخاب شده است؟`,
+        opts: [
+          `برای این‌که با اصلاح باگ پارسر، کلید ثابت بماند و یادداشت‌های کاربر در durable.db یتیم نشوند`,
+          `برای این‌که پایگاه‌داده سریع‌تر در سرور گوگل پشتیبان‌گیری شود`,
+          `چون Room اجازه ساخت کلید Auto-Increment را نمی‌دهد`
+        ],
+        correct: 0,
+        why: `کلید مبتنی بر منشأ پیامک خام است، نه مبلغ یا تاریخ استخراج‌شده؛ پس در بازتولید (rederive) بعد از تغییر PARSER_VERSION اتصال به یادداشت‌ها حفظ می‌شود.`
+      },
+      {
+        q: `در تصمیم D3، حکم نهایی کاربر دربارهٔ یک پیوند (مثل TRANSFER) با چه ساختاری در durable.db ذخیره می‌شود؟`,
+        opts: [
+          `بر اساس شماره کارت چاپی ۱۶ رقمی`,
+          `به شکل کانونیکال با ترتیب الفبایی شناسه‌ها (aRef < bRef)`,
+          `فقط در حافظهٔ موقت RAM تا پایان سشن`
+        ],
+        correct: 1,
+        why: `ذخیره کانونیکال (aRef < bRef) باعث می‌شود ترتیب جفت پیامک‌ها مهم نباشد و حکم کاربر پس از بازسازی derived.db همیشه اولویت داشته باشد.`
+      },
+      {
+        q: `در موتور SafeSpendEngine، ضریب روز پنج‌شنبه و درصد ذخیره احتیاطی اضطراری به ترتیب کدام‌اند؟`,
+        opts: [
+          `۱٫۰۰ و ۲۰٪`,
+          `۱٫۲۵ و ۵٪`,
+          `۱٫۴۰ و ۱۰٪ (MIN_BUFFER_RATIO = 0.10)`
+        ],
+        correct: 2,
+        why: `در SafeSpendEngine، ذخیره احتیاطی ۰٫۱۰ (۱۰٪)، ضریب پنج‌شنبه ۱٫۴۰ و ضریب جمعه ۱٫۲۵ است تا جهش مخارج آخر هفته در ایران پوشش داده شود.`
+      },
+      {
+        q: `سرور همگام‌سازی خانوادگی (Cloudflare Durable Objects) چگونه اسلات خانواده را آدرس‌دهی می‌کند بدون آن‌که به کلید رمزگشایی دسترسی داشته باشد؟`,
+        opts: [
+          `از هش یک‌طرفهٔ SHA-256(vaultKey) به عنوان شناسهٔ اسلات استفاده می‌کند`,
+          `شماره موبایل سرپرست خانواده را به همراه کلید AES در هدر HTTP می‌فرستد`,
+          `داده را با Base64 بدون کلید کدگذاری می‌کند`
+        ],
+        correct: 0,
+        why: `پاکت باینری MTBK در مبدأ با AES-256-GCM رمزنگاری می‌شود و فقط هش SHA-256(vaultKey) به عنوان شناسه به سرور ارسال می‌شود (Zero-Knowledge).`
+      },
+      {
+        q: `کدام گزینه نقض اصل OCP شناسایی‌شده در پروژه و راه‌حل بازآرایی آن را دقیق بیان می‌کند؟`,
+        opts: [
+          `قرار گرفتن UI در SafeSpendEngine که با Room حل شد`,
+          `شرط‌های زنجیره‌ای بانک‌ها در parseBankSms (Sms.kt) که با الگوی Strategy و BankSmsParserStrategy حل می‌شود`,
+          `وجود چند DAO کوچک در Room که باید در یک Fat DAO ادغام شوند`
+        ],
+        correct: 1,
+        why: `شرط‌های if (bank == Bank.SEPAH / TEJARAT) در Sms.kt با هر بانک جدید تغییر می‌کردند؛ الگوی Strategy موتور مرکزی را نسبت به تغییر می‌بندد.`
+      },
+      {
+        q: `کدام مورد شاهدی مستقیم برای رعایت اصل ISP (تفکیک رابط‌ها) در معماری ژتون است؟`,
+        opts: [
+          `تفکیک لایه دیتابیس به SmsSourceDao، CategoryDao، RuleDao و InstallmentObligationDao به جای یک Fat DAO`,
+          `استفاده از الگوریتم Luhn برای شماره کارت شتاب`,
+          `امضای rates.json با ECDSA P-256`
+        ],
+        correct: 0,
+        why: `شکستن اینترفیس بزرگ دیتابیس به DAOهای کوچک باعث می‌شود هر کلاس فقط به متدهای مورد نیاز خود وابسته باشد.`
+      },
+      {
+        q: `چرا مشخصات کارت شتاب طبق ADR-0004 مستقیماً روی موجودیت BankAccount قرار گرفت؟`,
+        opts: [
+          `برای ذخیرهٔ راحت‌تر کد CVV2 کنار موجودی`,
+          `برای ایجاد یک منبع حقیقت واحد (Single Source of Truth) و جلوگیری از ناهماهنگی موجودی بین جدول کارت و حساب`,
+          `چون هر بانک فقط یک پیامک ارسال می‌کند`
+        ],
+        correct: 1,
+        why: `جدول مستقل Card باعث ناهماهنگی موجودی در حذف و ویرایش می‌شد؛ همچنین CVV2 به دلایل امنیتی مطلقاً ذخیره نمی‌شود.`
+      },
+      {
+        q: `چرا حدود ۷۰ کلاس تست واحد JUnit 4 در ژتون بدون نیاز به گوشی یا شبیه‌ساز اندروید در چند ثانیه اجرا می‌شوند؟`,
+        opts: [
+          `چون لایهٔ دامنه (SafeSpendEngine، SmsParser، Links) با کاتلین خالص و مستقل از کتابخانه‌های اندروید نوشته شده و در LedgerEngine از DIP استفاده شده است`,
+          `چون تست‌ها روی نسخه PWA با Cypress اجرا می‌شوند`,
+          `چون از SharedPreferences به جای Room استفاده شده است`
+        ],
+        correct: 0,
+        why: `استقلال کامل لایه دامنه از فریم‌ورک اندروید و تزریق وابستگی در سازنده LedgerEngine اجرای مستقیم روی JVM را ممکن کرده است.`
+      }
+    ];
+
+    /* ============================================================
+       APP STATE (Persisted via window.notebookAppApi)
+       ============================================================ */
+    let appState = {
+      checkedTopics: {},
+      masteredQas: {},
+      quizAnswers: {},
+      showAllQa: false,
+      activeQaFilter: `all`,
+      ocpView: `before`,
+      ocpSimulatedBank: false
+    };
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) { /* safe fallback */ }
+      }
+    }
+
+    function restoreState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (saved.checkedTopics && typeof saved.checkedTopics === `object`) appState.checkedTopics = saved.checkedTopics;
+      if (saved.masteredQas && typeof saved.masteredQas === `object`) appState.masteredQas = saved.masteredQas;
+      if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+      if (typeof saved.showAllQa === `boolean`) appState.showAllQa = saved.showAllQa;
+      if (typeof saved.activeQaFilter === `string`) appState.activeQaFilter = saved.activeQaFilter;
+      if (typeof saved.ocpView === `string`) appState.ocpView = saved.ocpView;
+      if (typeof saved.ocpSimulatedBank === `boolean`) appState.ocpSimulatedBank = saved.ocpSimulatedBank;
+    }
+
+    /* ============================================================
+       SECTION 01: READINESS CHECKLIST, PRODUCT TABS & LUHN
+       ============================================================ */
+    function renderChecklist() {
+      const container = document.getElementById(`checklist-container`);
+      const summary = document.getElementById(`readiness-summary`);
+      const fill = document.getElementById(`readiness-fill`);
+      if (!container) return;
+
+      const checkboxes = container.querySelectorAll(`input[type="checkbox"][data-topic]`);
+      let count = 0;
+      checkboxes.forEach(function (cb) {
+        const key = cb.getAttribute(`data-topic`);
+        const isChecked = Boolean(appState.checkedTopics[key]);
+        cb.checked = isChecked;
+        const parent = cb.closest(`.check-item`);
+        if (parent) {
+          if (isChecked) parent.classList.add(`is-checked`);
+          else parent.classList.remove(`is-checked`);
+        }
+        if (isChecked) count += 1;
+      });
+
+      const pct = Math.round((count / 7) * 100);
+      if (fill) fill.style.width = `${pct}%`;
+      if (summary) summary.textContent = `${count} از ۷ محور تسلط کامل علامت‌گذاری شده است (${pct}٪ آمادگی).`;
+    }
+
+    function toggleTopic(cb) {
+      if (!cb) return;
+      const key = cb.getAttribute(`data-topic`);
+      if (!key) return;
+      appState.checkedTopics[key] = cb.checked;
+      renderChecklist();
+      persistState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `تایید بازنشانی؟ دوباره کلیک کنید`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `بازنشانی پیشرفت`;
+      appState.checkedTopics = {};
+      appState.masteredQas = {};
+      appState.quizAnswers = {};
+      renderChecklist();
+      renderQaList();
+      renderQuiz();
+      persistState();
+    }
+
+    function selectProductTab(id) {
+      for (let i = 1; i <= 5; i += 1) {
+        const b = document.getElementById(`tab-btn-${i}`);
+        if (b) {
+          if (i === id) b.classList.add(`btn-active`);
+          else b.classList.remove(`btn-active`);
+        }
+      }
+      const box = document.getElementById(`product-tab-content`);
+      const item = productTabsData[id];
+      if (!box || !item) return;
+
+      const bulletsHtml = item.bullets.map(function (b) {
+        return `<li style="margin-bottom: var(--space-xs);">${b}</li>`;
+      }).join(``);
+
+      box.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+          <h4 class="sub-title">${item.title}</h4>
+          <span class="tag">${item.badge}</span>
+        </div>
+        <p style="font-size:0.95rem; margin-bottom:var(--space-sm);">${item.summary}</p>
+        <ul style="margin:0; padding-right:var(--space-lg); font-size:0.92rem;">${bulletsHtml}</ul>
+      `;
+    }
+
+    const binBankMap = {
+      "621986": `بانک سامان / بلو بانک (Blu)`,
+      "502229": `بانک پاسارگاد`,
+      "610433": `بانک ملت`,
+      "603799": `بانک ملی ایران`,
+      "589210": `بانک سپه`,
+      "627353": `بانک تجارت`,
+      "603769": `بانک صادرات`,
+      "622106": `بانک پارسیان`,
+      "628023": `بانک مسکن`,
+      "589463": `بانک رفاه کارگران`,
+      "627412": `بانک اقتصاد نوین`,
+      "504172": `بانک رسالت`,
+      "505809": `بانک خاورمیانه`,
+      "504706": `بانک شهر`
+    };
+
+    function luhnCheck(digits) {
+      let sum = 0;
+      let shouldDouble = false;
+      for (let i = digits.length - 1; i >= 0; i -= 1) {
+        let d = parseInt(digits.charAt(i), 10);
+        if (shouldDouble) {
+          d *= 2;
+          if (d > 9) d -= 9;
+        }
+        sum += d;
+        shouldDouble = !shouldDouble;
+      }
+      return (sum % 10) === 0;
+    }
+
+    function evaluatePan(raw) {
+      const box = document.getElementById(`pan-result`);
+      if (!box) return;
+      const digits = (raw || ``).replace(/\D/g, ``);
+      if (digits.length === 0) {
+        box.innerHTML = `<span class="dossier-meta">یک شماره کارت ۱۶ رقمی وارد کنید تا BIN و الگوریتم Luhn بررسی شود.</span>`;
+        return;
+      }
+      const bin = digits.slice(0, 6);
+      const bankName = binBankMap[bin] || `پیش‌شماره ثبت‌نشده در نمونه (${bin})`;
+      const validLen = digits.length === 16;
+      const validLuhn = validLen && luhnCheck(digits);
+
+      if (validLen && validLuhn) {
+        box.innerHTML = `
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-sm);">
+            <span class="tag tag-positive">Luhn معتبر</span>
+            <strong>${bankName}</strong>
+          </div>
+          <div class="dossier-meta" style="margin-top:var(--space-xs);">ماسک ذخیره‌شده در BankAccount: <bdi dir="ltr">****-${digits.slice(-4)}</bdi> · CVV2: هرگز ذخیره نمی‌شود</div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-sm);">
+            <span class="tag tag-error">${validLen ? `خطای Checksum Luhn` : `طول شماره کارت باید ۱۶ رقم باشد (${digits.length} رقم)`}</span>
+            <span>${bankName}</span>
+          </div>
+          <div class="dossier-meta" style="margin-top:var(--space-xs);">اعتبارسنجی <bdi dir="ltr">BankAccount.validateLuhn()</bdi> مانع ثبت شماره کارت اشتباه می‌شود.</div>
+        `;
+      }
+    }
+
+    function setSamplePan(val) {
+      const inp = document.getElementById(`pan-input`);
+      if (!inp) return;
+      inp.value = val;
+      evaluatePan(val);
+    }
+
+    /* ============================================================
+       SECTION 02: D1-D7, SMS PIPELINE, SAFESPEND ENGINE
+       ============================================================ */
+    function selectDecision(num) {
+      for (let i = 1; i <= 7; i += 1) {
+        const b = document.getElementById(`d-btn-${i}`);
+        if (b) {
+          if (i === num) b.classList.add(`btn-active`);
+          else b.classList.remove(`btn-active`);
+        }
+      }
+      const box = document.getElementById(`decision-detail-box`);
+      const d = decisionsData[num];
+      if (!box || !d) return;
+
+      const consHtml = d.constraints.map(function (c) {
+        return `<li style="margin-bottom:var(--space-xs);">${c}</li>`;
+      }).join(``);
+
+      box.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <h3 class="sub-title"><span class="index-num" style="margin-left:var(--space-xs);">${d.code}</span> ${d.title}</h3>
+          <span class="tag tag-secondary mono-ltr">${d.file}</span>
+        </div>
+        <div class="card-grid">
+          <div class="aside-box" style="border-top-color: var(--error); border-radius: var(--rounded-lg);">
+            <div class="tag tag-error" style="margin-bottom:var(--space-xs);">۱. طرح ساده‌لوحانه (شکست)</div>
+            <p style="font-size:0.92rem;">${d.naive}</p>
+          </div>
+          <div class="aside-box" style="border-top-color: var(--warning); border-radius: var(--rounded-lg);">
+            <div class="tag" style="margin-bottom:var(--space-xs);">۲. محدودیت‌های دنیای واقعی</div>
+            <ul style="margin:0; padding-right:var(--space-lg); font-size:0.9rem;">${consHtml}</ul>
+          </div>
+          <div class="aside-box" style="border-top-color: var(--positive); border-radius: var(--rounded-lg);">
+            <div class="tag tag-positive" style="margin-bottom:var(--space-xs);">۳. تصمیم مهندسی ژتون</div>
+            <p style="font-size:0.92rem;">${d.solution}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function runSmsSimulation(id) {
+      for (let i = 1; i <= 4; i += 1) {
+        const b = document.getElementById(`sms-btn-${i}`);
+        if (b) {
+          if (i === id) b.classList.add(`btn-active`);
+          else b.classList.remove(`btn-active`);
+        }
+      }
+      const box = document.getElementById(`sms-sim-output`);
+      const s = smsSamples[id];
+      if (!box || !s) return;
+
+      box.innerHTML = `
+        <div class="aside-box" style="border-radius:var(--rounded); margin-top:var(--space-sm);">
+          <div class="dossier-meta">فرستنده: <bdi dir="ltr">${s.sender}</bdi></div>
+          <p style="font-weight:600; margin-top:var(--space-xs);">${s.body}</p>
+        </div>
+        <div class="pipeline-flow">
+          <div class="pipe-node ${s.gate1.pass ? `is-pass` : `is-reject`}">
+            <span class="index-num">Gate 1</span>
+            <strong>رجیستری سرشماره</strong>
+            <span style="font-size:0.86rem;">${s.gate1.label}</span>
+          </div>
+          <div class="pipe-node ${s.gate2.pass ? `is-pass` : `is-reject`}">
+            <span class="index-num">Gate 2</span>
+            <strong>بررسی مانده و الگو</strong>
+            <span style="font-size:0.86rem;">${s.gate2.label}</span>
+          </div>
+          <div class="pipe-node ${s.gate1.pass && s.gate2.pass ? `is-pass` : `is-warn`}">
+            <span class="index-num">DurableDb</span>
+            <strong>ثبت ماندگار</strong>
+            <span style="font-size:0.86rem;">${s.durable}</span>
+          </div>
+          <div class="pipe-node ${s.gate1.pass && s.gate2.pass ? `is-pass` : `is-warn`}">
+            <span class="index-num">DerivedDb</span>
+            <strong>تولید کلید پایدار</strong>
+            <span style="font-size:0.86rem;">${s.derived}</span>
+          </div>
+          <div class="pipe-node ${id === 4 ? `is-pass` : ``}">
+            <span class="index-num">Links.kt</span>
+            <strong>آشکارساز پیوند</strong>
+            <span style="font-size:0.86rem;">${s.links}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function syncCashFromSlider(val) {
+      const inp = document.getElementById(`input-cash`);
+      if (inp) inp.value = val;
+      recalcSafeSpend();
+    }
+    function syncCashFromNumber(val) {
+      const sld = document.getElementById(`slider-cash`);
+      const num = Math.max(1, Math.min(500, parseFloat(val) || 1));
+      if (sld) sld.value = Math.min(100, num);
+      recalcSafeSpend();
+    }
+    function syncLiabFromSlider(val) {
+      const inp = document.getElementById(`input-liab`);
+      if (inp) inp.value = val;
+      recalcSafeSpend();
+    }
+    function syncLiabFromNumber(val) {
+      const sld = document.getElementById(`slider-liab`);
+      const num = Math.max(0, Math.min(400, parseFloat(val) || 0));
+      if (sld) sld.value = Math.min(80, num);
+      recalcSafeSpend();
+    }
+
+    function getDayWeight(dayIdx) {
+      const d = ((dayIdx % 7) + 7) % 7;
+      if (d === 5) return 1.40;
+      if (d === 6) return 1.25;
+      return 1.00;
+    }
+
+    const dayNamesFa = [`شنبه`, `یک‌شنبه`, `دوشنبه`, `سه‌شنبه`, `چهارشنبه`, `پنج‌شنبه`, `جمعه`];
+
+    function formatTomanShort(millions) {
+      if (millions <= 0) return `۰ تومان`;
+      const toman = Math.floor(millions * 1000000);
+      return `${toman.toLocaleString(`fa-IR`)} تومان`;
+    }
+
+    function recalcSafeSpend() {
+      const cashEl = document.getElementById(`input-cash`);
+      const liabEl = document.getElementById(`input-liab`);
+      const daysEl = document.getElementById(`select-days`);
+      const todayEl = document.getElementById(`select-today`);
+      const lblCash = document.getElementById(`lbl-cash`);
+      const lblLiab = document.getElementById(`lbl-liab`);
+
+      if (!cashEl || !liabEl || !daysEl || !todayEl) return;
+
+      const cash = Math.max(0, parseFloat(cashEl.value) || 0);
+      const liab = Math.max(0, parseFloat(liabEl.value) || 0);
+      const days = parseInt(daysEl.value, 10) || 12;
+      const todayIdx = parseInt(todayEl.value, 10) || 0;
+
+      if (lblCash) lblCash.textContent = cash;
+      if (lblLiab) lblLiab.textContent = liab;
+
+      const netPool = Math.max(0, cash - liab);
+      const bufferedPool = netPool * 0.90;
+
+      let sumWeights = 0;
+      const previewDays = Math.min(days, 7);
+      const upcoming = [];
+      for (let i = 0; i < days; i += 1) {
+        const w = getDayWeight(todayIdx + i);
+        sumWeights += w;
+        if (i < previewDays) {
+          upcoming.push({ label: dayNamesFa[(todayIdx + i) % 7], w: w, isToday: i === 0 });
+        }
+      }
+
+      const wToday = getDayWeight(todayIdx);
+      const safeToday = sumWeights > 0 ? bufferedPool * (wToday / sumWeights) : 0;
+      const naiveToday = cash / days;
+
+      const resSafe = document.getElementById(`res-safe-today`);
+      const resSafeSub = document.getElementById(`res-safe-sub`);
+      const resNaive = document.getElementById(`res-naive-today`);
+      const resNaiveDiff = document.getElementById(`res-naive-diff`);
+
+      if (resSafe) resSafe.textContent = formatTomanShort(safeToday);
+      if (resSafeSub) {
+        resSafeSub.textContent = `با کسر ${(netPool * 0.10).toFixed(1)} م ذخیره احتیاطی و ضریب ${wToday.toFixed(2)}x امروز`;
+      }
+      if (resNaive) resNaive.textContent = formatTomanShort(naiveToday);
+      if (resNaiveDiff) {
+        const overPct = safeToday > 0 ? Math.round(((naiveToday - safeToday) / safeToday) * 100) : 100;
+        resNaiveDiff.textContent = liab >= cash
+          ? `هشدار: تعهدات بیشتر از نقدینگی است (خطر کسری!)`
+          : `فرمول ساده ${overPct > 0 ? `${overPct}٪ بیش‌برآورد خطرناک` : `نامتوازن نسبت به آخر هفته`} دارد`;
+      }
+
+      // Render SVG Bar Chart for upcoming 7 days
+      const chartBox = document.getElementById(`safespend-chart-wrap`);
+      if (!chartBox) return;
+
+      const maxVal = Math.max(0.01, ...upcoming.map(function (u) {
+        return sumWeights > 0 ? bufferedPool * (u.w / sumWeights) : 0;
+      }), naiveToday);
+
+      const width = 520;
+      const height = 190;
+      const barW = Math.floor((width - 60) / upcoming.length) - 10;
+      let barsSvg = ``;
+
+      upcoming.forEach(function (u, idx) {
+        const val = sumWeights > 0 ? bufferedPool * (u.w / sumWeights) : 0;
+        const barH = Math.max(4, Math.round((val / maxVal) * 115));
+        const x = 40 + idx * (barW + 10);
+        const y = 140 - barH;
+        const fillColor = u.isToday ? `var(--data-2)` : (u.w > 1 ? `var(--data-1)` : `var(--data-3)`);
+        const valText = (val * 1000).toFixed(0);
+        barsSvg += `
+          <rect x="${x}" y="${y}" width="${barW}" height="${barH}" rx="2" fill="${fillColor}"></rect>
+          <text x="${x + barW / 2}" y="${y - 6}" text-anchor="middle" font-size="10" fill="var(--on-surface)" font-family="var(--font-mono-ltr)">${valText}هـ</text>
+          <text x="${x + barW / 2}" y="158" text-anchor="middle" font-size="11" font-weight="${u.isToday ? `700` : `400`}" fill="var(--on-surface)">${u.label}</text>
+          <text x="${x + barW / 2}" y="174" text-anchor="middle" font-size="9" fill="var(--on-surface-variant)" font-family="var(--font-mono-ltr)">${u.w.toFixed(2)}x</text>
+        `;
+      });
+
+      const naiveY = Math.max(12, Math.round(140 - (naiveToday / maxVal) * 115));
+
+      chartBox.innerHTML = `
+        <svg viewBox="0 0 ${width} ${height}" width="100%" height="190" role="img" aria-label="نمودار مقایسه سهمیه روزانه موتور خرج امن با فرمول خطی">
+          <line x1="32" y1="140" x2="${width - 12}" y2="140" stroke="var(--outline-variant)" stroke-width="1"></line>
+          <line x1="32" y1="${naiveY}" x2="${width - 12}" y2="${naiveY}" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="5 4"></line>
+          <text x="${width - 14}" y="${naiveY - 5}" text-anchor="end" font-size="10" fill="var(--error)">فرمول ساده‌لوحانه (${(naiveToday * 1000).toFixed(0)} هزار ت)</text>
+          ${barsSvg}
+        </svg>
+      `;
+    }
+
+    /* ============================================================
+       SECTION 03 & 04: LAYER STACK & CORE CLASSES
+       ============================================================ */
+    function selectLayer(id) {
+      for (let i = 1; i <= 5; i += 1) {
+        const b = document.getElementById(`layer-btn-${i}`);
+        if (b) {
+          if (i === id) b.classList.add(`is-selected`);
+          else b.classList.remove(`is-selected`);
+        }
+      }
+      const box = document.getElementById(`layer-detail`);
+      const l = layerDetails[id];
+      if (!box || !l) return;
+      box.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--space-xs); margin-bottom:var(--space-xs);">
+          <strong>${l.title}</strong>
+          <span class="tag tag-secondary mono-ltr">${l.tech}</span>
+        </div>
+        <p style="font-size:0.93rem;">${l.desc}</p>
+      `;
+    }
+
+    function selectCoreClass(id) {
+      for (let i = 1; i <= 5; i += 1) {
+        const b = document.getElementById(`cls-btn-${i}`);
+        if (b) {
+          if (i === id) b.classList.add(`btn-active`);
+          else b.classList.remove(`btn-active`);
+        }
+      }
+      const box = document.getElementById(`core-class-detail`);
+      const c = coreClassesData[id];
+      if (!box || !c) return;
+
+      const attrsHtml = c.attrs.map(function (a) {
+        return `<li style="margin-bottom:var(--space-xs);"><bdi dir="ltr">${a}</bdi></li>`;
+      }).join(``);
+      const methodsHtml = c.methods.map(function (m) {
+        return `<li style="margin-bottom:var(--space-xs);"><bdi dir="ltr">${m}</bdi></li>`;
+      }).join(``);
+
+      box.innerHTML = `
+        <div class="aside-box" style="border-radius:var(--rounded-lg);">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+            <h4 class="sub-title mono-ltr" style="color:var(--secondary);">${c.name}</h4>
+            <span class="tag">${c.role}</span>
+          </div>
+          <p style="font-size:0.94rem; margin-bottom:var(--space-md);"><strong>مسئولیت در معماری (SRP):</strong> ${c.srp}</p>
+          <div class="equal-split">
+            <div class="figure-card">
+              <div class="dossier-meta" style="margin-bottom:var(--space-xs);">ویژگی‌های کلیدی (Attributes)</div>
+              <ul style="margin:0; padding-right:var(--space-lg); font-size:0.9rem;">${attrsHtml}</ul>
+            </div>
+            <div class="figure-card">
+              <div class="dossier-meta" style="margin-bottom:var(--space-xs);">عملیات و متدها (Methods)</div>
+              <ul style="margin:0; padding-right:var(--space-lg); font-size:0.9rem;">${methodsHtml}</ul>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ============================================================
+       SECTION 05: OCP VIOLATION & STRATEGY PATTERN REFACTORING
+       ============================================================ */
+    function setOcpView(mode) {
+      appState.ocpView = mode;
+      renderOcpBox();
+      persistState();
+    }
+
+    function simulateNewBank() {
+      appState.ocpSimulatedBank = !appState.ocpSimulatedBank;
+      renderOcpBox();
+      persistState();
+    }
+
+    function renderOcpBox() {
+      const btnBefore = document.getElementById(`ocp-btn-before`);
+      const btnAfter = document.getElementById(`ocp-btn-after`);
+      const box = document.getElementById(`ocp-interactive-box`);
+      if (!box) return;
+
+      if (btnBefore) {
+        if (appState.ocpView === `before`) btnBefore.classList.add(`btn-active`);
+        else btnBefore.classList.remove(`btn-active`);
+      }
+      if (btnAfter) {
+        if (appState.ocpView === `after`) btnAfter.classList.add(`btn-active`);
+        else btnAfter.classList.remove(`btn-active`);
+      }
+
+      const simActive = appState.ocpSimulatedBank;
+
+      if (appState.ocpView === `before`) {
+        const extraLine = simActive
+          ? `\n  <span class="code-bad">// [تغییر اجباری فایل مرکزی برای بانک جدید!]</span>\n  <span class="code-bad">if (bank == Bank.BLU &amp;&amp; body.contains("پولک")) { ... }</span>`
+          : ``;
+        box.innerHTML = `
+          <div class="split-grid">
+            <pre class="code-block"><span class="code-cm">// کد فعلی در Sms.kt (نقض صریح اصل OCP)</span>
+<span class="code-kw">fun</span> parseBankSms(sender: <span class="code-type">String</span>, body: <span class="code-type">String</span>): <span class="code-type">BankSms</span>? {
+  <span class="code-kw">val</span> bank = bankOf(sender) ?: <span class="code-kw">return null</span>
+  <span class="code-kw">var</span> deposit = IN_WORDS.any { body.contains(it) }
+  <span class="code-kw">var</span> withdrawal = OUT_WORDS.any { body.contains(it) }
+
+  <span class="code-bad">// نقض OCP: با افزودن هر بانک جدید، بدنه تابع اصلی دستکاری می‌شود</span>
+  <span class="code-bad">if (bank == Bank.SEPAH &amp;&amp; body.contains("واریز گروهی")) {</span>
+    deposit = <span class="code-kw">true</span>; withdrawal = <span class="code-kw">false</span>
+  <span class="code-bad">}</span>
+  <span class="code-bad">if (bank == Bank.TEJARAT) {</span>
+    <span class="code-kw">val</span> type = body.substringAfter("نوع تراکنش:")
+    <span class="code-kw">if</span> (type.contains("واریز")) deposit = <span class="code-kw">true</span>
+  <span class="code-bad">}</span>${extraLine}
+  <span class="code-kw">return</span> BankSms(bank, sender, ...)
+}</pre>
+            <div class="aside-box" style="border-top-color:var(--error); border-radius:var(--rounded-lg);">
+              <span class="tag tag-error" style="margin-bottom:var(--space-xs);">تحلیل ایراد معماری</span>
+              <p style="font-size:0.93rem;">
+                طبق اصل باز/بسته (<bdi dir="ltr">OCP</bdi>)، نرم‌افزار باید برای «توسعه» باز و برای «تغییر» بسته باشد. وجود شرط‌های زنجیره‌ای <bdi dir="ltr">if (bank == ...)</bdi> داخل تابع مرکزی <bdi dir="ltr">parseBankSms</bdi> باعث می‌شود هر بار که بانک جدیدی به شبکهٔ شتاب اضافه شود یا فرمت پیامک یک بانک تغییر کند، برنامه‌نویس ناچار شود فایل اصلی پارسر را باز کرده و تغییر دهد که ریسک رگرسیون برای سایر بانک‌ها را بالا می‌برد.
+              </p>
+              ${simActive ? `<div class="tag tag-error" style="margin-top:var(--space-sm);">نتیجه شبیه‌سازی: فایل مرکزی Sms.kt تغییر داده شد (ریسک باگ در کل پارسر!)</div>` : `<div class="dossier-meta" style="margin-top:var(--space-sm);">دکمه «+ شبیه‌سازی افزودن بانک جدید» را بزنید تا اثر آن را ببینید.</div>`}
+            </div>
+          </div>
+        `;
+      } else {
+        const extraClass = simActive
+          ? `\n\n<span class="code-ok">// [بدون لمس موتور اصلی!] افزودن یک کلاس استراتژی مستقل</span>\n<span class="code-kw">class</span> <span class="code-type">BluParserStrategy</span> : <span class="code-type">BankSmsParserStrategy</span> {\n  <span class="code-kw">override fun</span> canHandle(bank: <span class="code-type">Bank</span>) = bank == Bank.BLU\n  <span class="code-kw">override fun</span> parseCustom(body: <span class="code-type">String</span>, base: <span class="code-type">BankSms</span>) = ...\n}`
+          : ``;
+        box.innerHTML = `
+          <div class="split-grid">
+            <pre class="code-block"><span class="code-cm">// ۱. تعریف اینترفیس استراتژی انتزاعی</span>
+<span class="code-kw">interface</span> <span class="code-type">BankSmsParserStrategy</span> {
+  <span class="code-kw">fun</span> canHandle(bank: <span class="code-type">Bank</span>): <span class="code-type">Boolean</span>
+  <span class="code-kw">fun</span> parseCustom(body: <span class="code-type">String</span>, base: <span class="code-type">BankSms</span>): <span class="code-type">BankSms</span>
+}
+
+<span class="code-cm">// ۲. کپسوله‌سازی منطق هر بانک در کلاس مستقل</span>
+<span class="code-kw">class</span> <span class="code-type">SepahParserStrategy</span> : <span class="code-type">BankSmsParserStrategy</span> { ... }
+<span class="code-kw">class</span> <span class="code-type">TejaratParserStrategy</span> : <span class="code-type">BankSmsParserStrategy</span> { ... }${extraClass}
+
+<span class="code-cm">// ۳. موتور مرکزی نسبت به تغییر بسته و به توسعه باز است</span>
+<span class="code-kw">class</span> <span class="code-type">BankSmsParserEngine</span>(
+  <span class="code-kw">private val</span> strategies: <span class="code-type">List</span>&lt;<span class="code-type">BankSmsParserStrategy</span>&gt;
+) {
+  <span class="code-kw">fun</span> parse(sender: <span class="code-type">String</span>, body: <span class="code-type">String</span>): <span class="code-type">BankSms</span>? {
+    <span class="code-kw">val</span> bank = bankOf(sender) ?: <span class="code-kw">return null</span>
+    <span class="code-kw">val</span> base = parseCommon(bank, sender, body)
+    <span class="code-kw">val</span> s = strategies.firstOrNull { it.canHandle(bank) }
+    <span class="code-kw">return</span> s?.parseCustom(body, base) ?: base
+  }
+}</pre>
+            <div class="aside-box" style="border-top-color:var(--positive); border-radius:var(--rounded-lg);">
+              <span class="tag tag-positive" style="margin-bottom:var(--space-xs);">دستاورد معماری Strategy Pattern</span>
+              <p style="font-size:0.93rem;">
+                با تزریق فهرست استراتژی‌ها به سازندهٔ <bdi dir="ltr">BankSmsParserEngine</bdi>، منطق اختصاصی بانک سپه، تجارت و بانک‌های آتی در کلاس‌های مستقل ایزوله می‌شود. موتور مرکزی هرگز تغییر نمی‌کند و تست واحد هر بانک نیز به صورت جداگانه انجام می‌شود.
+              </p>
+              ${simActive ? `<div class="tag tag-positive" style="margin-top:var(--space-sm);">نتیجه شبیه‌سازی: BankSmsParserEngine دست‌نخورده ماند؛ فقط BluParserStrategy اضافه شد!</div>` : `<div class="dossier-meta" style="margin-top:var(--space-sm);">دکمه «+ شبیه‌سازی افزودن بانک جدید» را بزنید تا اثر پلاگین‌محور را ببینید.</div>`}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    /* ============================================================
+       SECTION 07: SPEECH PHASES, 16 Q&As & QUIZ
+       ============================================================ */
+    function selectSpeechPhase(id) {
+      const box = document.getElementById(`speech-phase-detail`);
+      const p = speechPhasesData[id];
+      if (!box || !p) return;
+      box.innerHTML = `
+        <h4 class="sub-title" style="margin-bottom:var(--space-xs);">${p.title}</h4>
+        <div class="tag" style="margin-bottom:var(--space-sm);">${p.cue}</div>
+        <p style="font-size:0.93rem;">${p.notes}</p>
+      `;
+    }
+
+    function filterQa(cat) {
+      appState.activeQaFilter = cat;
+      const cats = [`all`, `rederive`, `solid`, `ddd`, `qa`];
+      cats.forEach(function (c) {
+        const b = document.getElementById(`qa-filter-${c}`);
+        if (b) {
+          if (c === cat) b.classList.add(`btn-active`);
+          else b.classList.remove(`btn-active`);
+        }
+      });
+      renderQaList();
+      persistState();
+    }
+
+    function toggleAllQaAnswers() {
+      appState.showAllQa = !appState.showAllQa;
+      renderQaList();
+      persistState();
+    }
+
+    function toggleSingleQaAnswer(id) {
+      const ans = document.getElementById(`qa-ans-${id}`);
+      const btn = document.getElementById(`qa-toggle-btn-${id}`);
+      if (!ans || !btn) return;
+      const isHidden = ans.classList.contains(`is-hidden`);
+      if (isHidden) {
+        ans.classList.remove(`is-hidden`);
+        btn.textContent = `مخفی‌کردن پاسخ`;
+      } else {
+        ans.classList.add(`is-hidden`);
+        btn.textContent = `نمایش پاسخ مستند`;
+      }
+    }
+
+    function toggleQaMastered(id) {
+      appState.masteredQas[id] = !appState.masteredQas[id];
+      renderQaList();
+      persistState();
+    }
+
+    function renderQaList() {
+      const container = document.getElementById(`qa-list`);
+      const countEl = document.getElementById(`qa-mastered-count`);
+      if (!container) return;
+
+      const masteredCount = defenseQaData.filter(function (q) {
+        return Boolean(appState.masteredQas[q.id]);
+      }).length;
+      if (countEl) {
+        countEl.textContent = `${masteredCount} از ۱۶ پرسش به عنوان «مسلط شدم» ثبت شده است.`;
+      }
+
+      const items = defenseQaData.filter(function (item) {
+        return appState.activeQaFilter === `all` || item.cat === appState.activeQaFilter;
+      });
+
+      container.innerHTML = items.map(function (item) {
+        const isMastered = Boolean(appState.masteredQas[item.id]);
+        const hideAns = !appState.showAllQa;
+        return `
+          <div class="qa-card" style="${isMastered ? `border-right: 4px solid var(--positive);` : ``}">
+            <div class="qa-question">
+              <span>${item.q}</span>
+              <span class="tag tag-secondary" style="flex-shrink:0;">${item.catLabel}</span>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+              <button type="button" class="btn btn-sm" id="qa-toggle-btn-${item.id}" onclick="toggleSingleQaAnswer(${item.id})">${hideAns ? `نمایش پاسخ مستند` : `مخفی‌کردن پاسخ`}</button>
+              <button type="button" class="btn btn-sm ${isMastered ? `btn-active` : ``}" onclick="toggleQaMastered(${item.id})">${isMastered ? `تسلط ثبت شد` : `علامت‌گذاری تسلط`}</button>
+            </div>
+            <div class="qa-answer ${hideAns ? `is-hidden` : ``}" id="qa-ans-${item.id}">
+              <p style="font-size:0.94rem;">${item.a}</p>
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function selectQuizOption(qIdx, optIdx) {
+      appState.quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      const badge = document.getElementById(`quiz-score-badge`);
+      if (!container) return;
+
+      let score = 0;
+      quizQuestions.forEach(function (q, idx) {
+        if (appState.quizAnswers[idx] === q.correct) score += 1;
+      });
+      if (badge) badge.textContent = `امتیاز فعلی: ${score} از ${quizQuestions.length}`;
+
+      container.innerHTML = quizQuestions.map(function (q, idx) {
+        const chosen = appState.quizAnswers[idx];
+        const hasChosen = typeof chosen === `number`;
+        const isCorrect = hasChosen && chosen === q.correct;
+
+        const optsHtml = q.opts.map(function (opt, oIdx) {
+          let cls = `btn btn-sm`;
+          if (hasChosen) {
+            if (oIdx === q.correct) cls = `btn btn-sm btn-active`;
+            else if (oIdx === chosen && chosen !== q.correct) cls = `btn btn-sm`;
+          }
+          const styleExtra = (hasChosen && oIdx === chosen && chosen !== q.correct)
+            ? `background: var(--error-soft); color: var(--error); border-color: var(--error);`
+            : ``;
+          return `<button type="button" class="${cls}" style="justify-content:flex-start; text-align:right; width:100%; ${styleExtra}" onclick="selectQuizOption(${idx}, ${oIdx})">${opt}</button>`;
+        }).join(``);
+
+        const feedbackHtml = hasChosen
+          ? `<div class="aside-box" style="margin-top:var(--space-sm); border-top-color:${isCorrect ? `var(--positive)` : `var(--error)`}; border-radius:var(--rounded);">
+               <span class="tag ${isCorrect ? `tag-positive` : `tag-error`}" style="margin-bottom:var(--space-xs);">${isCorrect ? `پاسخ صحیح` : `نیاز به مرور`}</span>
+               <p style="font-size:0.9rem;">${q.why}</p>
+             </div>`
+          : ``;
+
+        return `
+          <div class="aside-box" style="border-radius:var(--rounded-lg);">
+            <div style="font-weight:700; margin-bottom:var(--space-sm);"><span class="index-num" style="margin-left:var(--space-xs);">Q${idx + 1}</span> ${q.q}</div>
+            <div style="display:grid; gap:var(--space-xs);">${optsHtml}</div>
+            ${feedbackHtml}
+          </div>
+        `;
+      }).join(``);
+    }
+
+    /* ============================================================
+       INITIALIZATION
+       ============================================================ */
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) restoreState(saved);
+        } catch (e) { /* safe fallback */ }
+      }
+
+      renderChecklist();
+      selectProductTab(1);
+      evaluatePan(`6219-8610-1234-5674`);
+      selectDecision(1);
+      runSmsSimulation(1);
+      recalcSafeSpend();
+      selectLayer(1);
+      selectCoreClass(1);
+      renderOcpBox();
+      selectSpeechPhase(1);
+      filterQa(appState.activeQaFilter || `all`);
+      renderQuiz();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

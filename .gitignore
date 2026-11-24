@@ -45,3 +45,4 @@ rates-pipeline/coverage/
 pwa/cypress/videos/
 pwa/cypress/screenshots/
 
+node_modules

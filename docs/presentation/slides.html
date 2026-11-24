@@ -2,237 +2,878 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<title>ژتون — ارائهٔ آزمایشگاه مهندسی نرم‌افزار</title>
+<title>ژتون (Zheton) — ارائهٔ آزمایشگاه مهندسی نرم‌افزار</title>
 <style>
 @page { size: 1280px 720px; margin: 0; }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: #0b1020; font-family: 'IRANYekanX', 'Vazirmatn', Tahoma, sans-serif; color: #e8ecf6; }
-.slide { width: 1280px; height: 720px; padding: 56px 72px; position: relative; overflow: hidden;
-  background: radial-gradient(circle at 15% 10%, #1d2a55 0, #0b1020 60%); display: none; margin: 0 auto; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #090e1c;
+  font-family: 'IRANYekanX', 'IRANYekanXVF', 'Vazirmatn', Tahoma, sans-serif;
+  color: #e8ecf6;
+  direction: rtl;
+}
+.slide {
+  width: 1280px;
+  height: 720px;
+  padding: 44px 64px 54px;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 14% 12%, #1b2952 0%, #0b1020 55%, #070b16 100%);
+  display: none;
+  margin: 0 auto;
+}
 .slide.active { display: block; }
-@media print { .slide { display: block !important; page-break-after: always; } .nav { display: none; } }
-h1 { font-size: 64px; margin: 0 0 12px; color: #ffd166; }
-h2 { font-size: 40px; margin: 0 0 28px; color: #ffd166; border-bottom: 3px solid #ffd16655; padding-bottom: 10px; }
-p, li { font-size: 25px; line-height: 1.75; }
-ul { padding-right: 28px; margin: 0; }
-.en { direction: ltr; unicode-bidi: isolate; font-family: Consolas, monospace; color: #8bd3ff; font-size: .9em; }
-.sub { font-size: 28px; color: #b8c2dd; }
-.grid { display: grid; gap: 18px; }
-.g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: repeat(3,1fr); } .g4 { grid-template-columns: repeat(4,1fr); }
-.card { background: #ffffff0d; border: 1px solid #ffffff1f; border-radius: 16px; padding: 18px 22px; }
-.card b { color: #ffd166; font-size: 24px; display: block; margin-bottom: 6px; }
-.card p, .card li { font-size: 20px; line-height: 1.6; margin: 0; }
-.flow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 18px 0; }
-.box { background: #1f3a6b; border: 2px solid #4f8cff; border-radius: 12px; padding: 14px 18px; font-size: 21px; text-align: center; min-width: 140px; }
-.box.y { background: #4a3b10; border-color: #ffd166; } .box.g { background: #123d2c; border-color: #3ddc84; }
-.arrow { font-size: 30px; color: #ffd166; }
-.shots { display: flex; gap: 18px; justify-content: center; }
-.shots img { height: 430px; border-radius: 18px; border: 2px solid #ffffff30; }
-table { width: 100%; border-collapse: collapse; font-size: 20px; }
-td, th { border-bottom: 1px solid #ffffff22; padding: 9px 10px; text-align: right; }
-th { color: #ffd166; }
-.foot { position: absolute; bottom: 20px; left: 72px; font-size: 16px; color: #7f8bab; }
-.big { font-size: 80px; color: #3ddc84; font-weight: bold; }
-.nav { position: fixed; bottom: 12px; right: 50%; transform: translateX(50%); color: #7f8bab; font-size: 14px; }
+@media print {
+  body { background: #0b1020; }
+  .slide { display: block !important; page-break-after: always; break-after: page; }
+  .slide:last-of-type { page-break-after: auto; break-after: auto; }
+  .nav { display: none !important; }
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  border-bottom: 2px solid #ffd16644;
+  padding-bottom: 10px;
+}
+h1 {
+  font-size: 60px;
+  margin: 0 0 14px;
+  color: #ffd166;
+  line-height: 1.2;
+}
+h2 {
+  font-size: 32px;
+  margin: 0;
+  color: #ffd166;
+  line-height: 1.3;
+}
+.badge {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  background: #ffd16622;
+  color: #ffd166;
+  border: 1px solid #ffd16655;
+}
+.badge.green { background: #3ddc8422; color: #3ddc84; border-color: #3ddc8455; }
+.badge.blue { background: #4f8cff22; color: #8bd3ff; border-color: #4f8cff55; }
+
+p, li {
+  font-size: 20px;
+  line-height: 1.65;
+  margin: 0 0 8px;
+}
+ul {
+  padding-right: 22px;
+  margin: 0;
+}
+.en-font, .en {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  font-family: Consolas, 'JetBrains Mono', monospace;
+  color: #8bd3ff;
+  font-size: 0.9em;
+}
+.sub {
+  font-size: 24px;
+  color: #b8c2dd;
+  line-height: 1.6;
+}
+.muted {
+  font-size: 17px;
+  color: #9aa7c7;
+}
+.grid { display: grid; gap: 16px; }
+.g2 { grid-template-columns: 1fr 1fr; }
+.g3 { grid-template-columns: repeat(3, 1fr); }
+.g4 { grid-template-columns: repeat(4, 1fr); }
+
+.card {
+  background: #ffffff0c;
+  border: 1px solid #ffffff1e;
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+.card.accent-y { border-color: #ffd16655; background: #ffd1660b; }
+.card.accent-g { border-color: #3ddc8455; background: #3ddc840a; }
+.card.accent-b { border-color: #4f8cff55; background: #4f8cff0d; }
+.card.accent-r { border-color: #ff6b6b55; background: #ff6b6b0a; }
+
+.card b.title {
+  color: #ffd166;
+  font-size: 20px;
+  display: block;
+  margin-bottom: 8px;
+}
+.card.accent-g b.title { color: #3ddc84; }
+.card.accent-b b.title { color: #8bd3ff; }
+.card.accent-r b.title { color: #ff8e8e; }
+.card p, .card li {
+  font-size: 17px;
+  line-height: 1.55;
+  margin-bottom: 5px;
+}
+
+.flow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  justify-content: center;
+  margin: 14px 0;
+}
+.box {
+  background: #1a315c;
+  border: 2px solid #4f8cff;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 17px;
+  line-height: 1.45;
+  text-align: center;
+  flex: 1;
+}
+.box.y { background: #3e3110; border-color: #ffd166; }
+.box.g { background: #103526; border-color: #3ddc84; }
+.box.r { background: #3d1820; border-color: #ff6b6b; }
+.box small { display: block; color: #c7d1ea; font-size: 14px; margin-top: 4px; }
+.arrow { font-size: 24px; color: #ffd166; font-weight: bold; flex: 0 0 auto; }
+
+.step-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.step-item {
+  background: #ffffff09;
+  border-right: 4px solid #4f8cff;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.step-item.fail { border-right-color: #ff6b6b; background: #ff6b6b0c; }
+.step-item.ok { border-right-color: #3ddc84; background: #3ddc840c; }
+
+.shots {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  align-items: flex-start;
+  margin-top: 10px;
+}
+.shot-item { text-align: center; }
+.shot-item img {
+  height: 430px;
+  border-radius: 16px;
+  border: 2px solid #ffffff33;
+  box-shadow: 0 10px 28px #00000066;
+}
+.shot-item span {
+  display: block;
+  margin-top: 8px;
+  font-size: 15px;
+  color: #b8c2dd;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+td, th {
+  border-bottom: 1px solid #ffffff1e;
+  padding: 8px 10px;
+  text-align: right;
+  vertical-align: top;
+  line-height: 1.45;
+}
+th {
+  color: #ffd166;
+  font-size: 17px;
+  background: #ffffff08;
+}
+
+.codebox {
+  background: #060913;
+  border: 1px solid #2b3a67;
+  border-radius: 10px;
+  padding: 12px 16px;
+  direction: ltr;
+  text-align: left;
+  font-family: Consolas, 'JetBrains Mono', monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #d6e4ff;
+  white-space: pre;
+}
+.formula {
+  background: #0d1730;
+  border: 1px solid #ffd16666;
+  border-radius: 12px;
+  padding: 14px 18px;
+  direction: ltr;
+  text-align: center;
+  font-family: Consolas, 'JetBrains Mono', monospace;
+  font-size: 18px;
+  color: #ffd166;
+  margin: 12px 0;
+}
+
+.foot {
+  position: absolute;
+  bottom: 16px;
+  left: 64px;
+  right: 64px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #7f8bab;
+  border-top: 1px solid #ffffff14;
+  padding-top: 8px;
+}
+.big { font-size: 64px; color: #3ddc84; font-weight: bold; margin-bottom: 14px; }
+.nav {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #9aa7c7;
+  background: #090e1ccc;
+  padding: 4px 14px;
+  border-radius: 999px;
+  border: 1px solid #ffffff22;
+  font-size: 13px;
+}
+.meta-pills {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.pill {
+  background: #ffffff10;
+  border: 1px solid #ffffff26;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 17px;
+  color: #dbe3f8;
+}
 </style>
 </head>
-<body>
+<body dir="rtl">
 
+<!-- Slide 1 -->
 <section class="slide">
-  <div style="margin-top:120px">
-    <h1>ژتون <span class="en" style="font-size:36px">(Zheton)</span></h1>
-    <p class="sub">دستیار هوشمند مالی و دیده‌بان قدرت خرید برای کاربران ایرانی</p>
-    <p>اپلیکیشن اندرویدی · معماری اول‌محلی <span class="en">(Local-First)</span> · متن‌باز</p>
-    <p class="sub" style="margin-top:60px">درس آزمایشگاه مهندسی نرم‌افزار · ارائه‌دهنده: ……………</p>
-  </div>
-</section>
-
-<section class="slide">
-  <h2>مسئله: چرا ژتون؟</h2>
-  <div class="grid g2">
-    <div class="card"><b>📉 تورم بالا</b><p>پول نقدِ راکد هر روز ارزش خود را از دست می‌دهد، اما کاربر این «خونریزی» را نمی‌بیند.</p></div>
-    <div class="card"><b>📩 پیامک‌های پراکنده</b><p>تراکنش‌ها در پیامک بانک‌های مختلف گم می‌شوند؛ تصویر یکپارچه‌ای از مخارج وجود ندارد.</p></div>
-    <div class="card"><b>🧾 تعهدات بومی</b><p>اقساط اسنپ‌پی و دیجی‌پی، وام و چک صیادی در اپ‌های خارجی پشتیبانی نمی‌شوند.</p></div>
-    <div class="card"><b>🔒 حریم خصوصی</b><p>اغلب اپ‌های مالی شماره موبایل و داده‌ها را روی سرور خودشان نگه می‌دارند.</p></div>
-  </div>
-</section>
-
-<section class="slide">
-  <h2>راه‌حل و ارزش پیشنهادی</h2>
-  <ul>
-    <li>همهٔ داده‌ها <b>فقط روی گوشی</b> می‌ماند؛ بدون ثبت‌نام، بدون شماره موبایل و بدون ردیاب تبلیغاتی.</li>
-    <li>خواندن خودکار پیامک بانکی و تبدیل آن به دفتر تراکنش.</li>
-    <li>جواب یک سؤال ساده: «امروز چقدر می‌توانم خرج کنم؟» (<span class="en">SafeSpendEngine</span>)</li>
-    <li>نمایش ارزش دارایی به تومان و به <b>گرم طلا</b>، همراه نرخ لحظه‌ای بازار.</li>
-    <li>جعبه‌ابزار محاسبات اقتصادی بومی: حباب سکه، سود تورمیِ قسط، تحلیل ۵۰/۳۰/۲۰.</li>
-  </ul>
-</section>
-
-<section class="slide">
-  <h2>فیچرها: معماری چهار تب</h2>
-  <div class="grid g4">
-    <div class="card"><b>🏠 داشبورد</b><ul><li>موجودی نقد و ارزش خالص</li><li>خرج امن روزانه</li><li>سپر ضد تورم</li><li>پارسر پیامک</li></ul></div>
-    <div class="card"><b>📈 بازار</b><ul><li>تیکر طلا، سکه، ارز، تتر</li><li>رادار حباب سکه</li><li>سبد دارایی</li><li>هشدار قیمت</li></ul></div>
-    <div class="card"><b>💳 حساب‌ها</b><ul><li>کارت‌ها با تشخیص بانک (<span class="en">BIN</span>)</li><li>اعتبارسنجی <span class="en">Luhn</span> و شبا</li><li>اقساط، <span class="en">BNPL</span>، چک صیادی</li></ul></div>
-    <div class="card"><b>📊 دفتر و تحلیل</b><ul><li>جستجو و فیلتر تراکنش</li><li>تحلیل ۵۰/۳۰/۲۰</li><li>اهداف پس‌انداز</li><li>خروجی اکسل/CSV</li></ul></div>
-  </div>
-  <p style="font-size:21px;margin-top:20px">قابلیت‌های جانبی: پشتیبان‌گیری رمزشده، یادآور، ویجت صفحهٔ اصلی، قفل بیومتریک، حالت حریم خصوصی، تقویم شمسی.</p>
-</section>
-
-<section class="slide">
-  <h2>نمایی از اپلیکیشن</h2>
-  <div class="shots">
-    <img src="../screenshots/zheton_01_onboarding.png" alt="">
-    <img src="../screenshots/zheton_02_dashboard.png" alt="">
-    <img src="../screenshots/zheton_03_analytics.png" alt="">
-    <img src="../screenshots/zheton_04_commitments.png" alt="">
-    <img src="../screenshots/zheton_07_hobab_sekke.png" alt="">
-  </div>
-</section>
-
-<section class="slide">
-  <h2>نقشهٔ منطقی: جریان داده</h2>
-  <div class="flow">
-    <div class="box">📩 پیامک بانک<br><small>یا ورود دستی</small></div><span class="arrow">←</span>
-    <div class="box y"><span class="en">SmsParser</span><br><small>مبلغ، نوع، مانده، بانک</small></div><span class="arrow">←</span>
-    <div class="box y">تطبیق و پاک‌سازی<br><small>انتقال خودی، استرداد</small></div><span class="arrow">←</span>
-    <div class="box g">🗄️ <span class="en">Room</span><br><small>پایگاه‌دادهٔ محلی</small></div>
-  </div>
-  <div class="flow">
-    <div class="box">🌐 نرخ‌های بازار<br><small><span class="en">rates-pipeline</span></small></div><span class="arrow">←</span>
-    <div class="box y">موتورهای دامنه<br><small>خرج امن، تورم، بدهی، پرتفوی</small></div><span class="arrow">←</span>
-    <div class="box g">📱 رابط کاربری <span class="en">Compose</span><br><small>چهار تب + ویجت + هشدار</small></div>
-  </div>
-  <p style="text-align:center;font-size:21px">تنها دادهٔ دریافتی از اینترنت، <b>نرخ عمومی بازار</b> است؛ هیچ دادهٔ شخصی‌ای از گوشی خارج نمی‌شود.</p>
-</section>
-
-<section class="slide">
-  <h2>معماری فنی</h2>
-  <div class="grid g2">
-    <div>
-      <div class="box" style="margin-bottom:10px">لایهٔ نمایش — <span class="en">Jetpack Compose · Material3 · ViewModel</span></div>
-      <div class="box y" style="margin-bottom:10px">لایهٔ دامنه — <span class="en">domain/</span> موتورها و قواعد کسب‌وکار (Kotlin خالص، تست‌پذیر)</div>
-      <div class="box g" style="margin-bottom:10px">لایهٔ داده — <span class="en">Room · kotlinx.serialization</span></div>
-      <div class="box">پس‌زمینه — <span class="en">WorkManager · Glance Widgets · Biometric</span></div>
+  <div style="margin-top: 64px;">
+    <span class="badge">ارائهٔ پروژهٔ درس آزمایشگاه مهندسی نرم‌افزار</span>
+    <h1 style="margin-top: 18px;">ژتون <span class="en-font" dir="ltr" style="font-size: 40px;">(Zheton)</span></h1>
+    <p class="sub" style="font-size: 28px; color: #e8ecf6;">دستیار هوشمند مالی، مدیریت تعهدات و دیده‌بان قدرت خرید برای کاربران ایرانی</p>
+    <p class="sub" style="margin-top: 10px;">معماری اول‌محلی (<span class="en-font" dir="ltr">Local-First</span>) · پردازش پیامک درون‌دستگاهی · تحلیل از اصول اولیه (<span class="en-font" dir="ltr">Rederive</span>) و اصول <span class="en-font" dir="ltr">SOLID</span></p>
+    <div class="meta-pills">
+      <div class="pill">👤 ارائه‌دهنده: <b>پویا رئیس‌نسب</b> (<span class="en-font" dir="ltr">Pouya RaisiNasab</span>)</div>
+      <div class="pill">💻 پلتفرم: <span class="en-font" dir="ltr">Android (Kotlin + Compose) + Cloudflare Workers + PWA</span></div>
+      <div class="pill">🔓 متن‌باز (<span class="en-font" dir="ltr">MIT License</span>) · <span class="en-font" dir="ltr">github.com/PouyaRN/Zheton</span></div>
     </div>
-    <div class="card"><b>زیرسیستم‌های کنار اپ</b>
+  </div>
+</section>
+
+<!-- Slide 2 -->
+<section class="slide">
+  <div class="topbar">
+    <h2>۱. مسئلهٔ ریشه‌ای: چرا ژتون ساخته شد؟</h2>
+    <span class="badge">Root Problem</span>
+  </div>
+  <p style="margin-bottom: 16px;">پیش از نوشتن اولین خط کد، کاربر ایرانی با چهار شکاف عمیق در ابزارهای مدیریت مالی روبه‌رو بود:</p>
+  <div class="grid g2">
+    <div class="card accent-r">
+      <b class="title">📉 ۱. فرسایش تورمی نقدینگی راکد</b>
+      <p>در اقتصاد پرتورم، پولی که بدون هدف در حساب جاری می‌ماند هر روز قدرت خریدش را از دست می‌دهد؛ ابزارهای سنتی فقط عدد تومانی را نشان می‌دهند، نه «خونریزی تورمی» را.</p>
+    </div>
+    <div class="card accent-r">
+      <b class="title">📩 ۲. پراکندگی و آشفتگی پیامک‌های بانکی</b>
+      <p>هیچ <span class="en-font" dir="ltr">Open Banking API</span> عمومی در اختیار کاربر نیست؛ گردش حساب‌ها میان ده‌ها پیامک بانکی، پیامک تبلیغاتی و رمزهای پویا (<span class="en-font" dir="ltr">OTP</span>) گم می‌شود.</p>
+    </div>
+    <div class="card accent-r">
+      <b class="title">🧾 ۳. تعهدات پنهان و بومی مالی</b>
+      <p>اپلیکیشن‌های خارجی ساختار اقساط <span class="en-font" dir="ltr">BNPL</span> (اسنپ‌پی، دیجی‌پی، تارا)، چک‌های صیادی و تقویم شمسی با روز حقوق متغیر را نمی‌شناسند.</p>
+    </div>
+    <div class="card accent-r">
+      <b class="title">🔒 ۴. بی‌اعتمادی به حریم خصوصی در فضای ابری</b>
+      <p>بسیاری از اپلیکیشن‌های داخلی برای کارکردن، شماره موبایل و دسترسی به پیامک‌های بانکی و ماندهٔ حساب را روی سرور مرکزی ذخیره می‌کنند.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 3 -->
+<section class="slide">
+  <div class="topbar">
+    <h2>۲. راه‌حل و ارزش پیشنهادی ژتون</h2>
+    <span class="badge green">Value Proposition</span>
+  </div>
+  <div class="grid g2">
+    <div class="card accent-g">
+      <b class="title">🛡️ معماری اول‌محلی (<span class="en-font" dir="ltr">Local-First</span>) بدون ثبت‌نام</b>
       <ul>
-        <li><span class="en">rates-pipeline</span>: جمع‌آوری و امضای نرخ‌ها</li>
-        <li><span class="en">worker</span>: سرویس نرخ روی <span class="en">Cloudflare Workers</span></li>
-        <li><span class="en">sync</span>: همگام‌سازی اختیاری</li>
-        <li><span class="en">pwa</span>: نسخهٔ وب با <span class="en">React + Vite</span></li>
-        <li>ماژول‌های فیچر: <span class="en">backup, export, pricealerts, reminders, smspicker, shetab</span></li>
+        <li>تمامی پیامک‌ها، کارت‌ها، تراکنش‌ها و ترازها منحصراً روی حافظهٔ گوشی پردازش و نگهداری می‌شوند.</li>
+        <li>پشتیبان‌گیری خودکار ابری گوگل غیرفعال است (<span class="en-font" dir="ltr">allowBackup="false"</span>)؛ بدون نیاز به شماره موبایل و بدون تله‌متری.</li>
+      </ul>
+    </div>
+    <div class="card accent-y">
+      <b class="title">🎯 پاسخ به یک سؤال عملیاتی</b>
+      <ul>
+        <li>به جای نمودارهای پیچیده، موتور <span class="en-font" dir="ltr">SafeSpendEngine</span> محاسبه می‌کند: <b>«امروز دقیقاً چقدر می‌توانم امن خرج کنم؟»</b></li>
+        <li>محاسبهٔ لحظه‌ای افت ارزش نقدینگی راکد و نمایش کل دارایی هم به تومان و هم به <b>گرم طلای ۱۸ عیار</b>.</li>
+      </ul>
+    </div>
+    <div class="card accent-b">
+      <b class="title">🧮 ۷ ماشین‌حساب تخصصی اقتصاد ایران</b>
+      <p>حباب‌سنج سکه، اقساط وام بانکی (<span class="en-font" dir="ltr">PMT</span>)، قدرت خرید بر اساس شاخص <span class="en-font" dir="ltr">CPI</span>، ارزش روز مهریه، خسارت تأخیر تادیه (مادهٔ ۵۲۲)، قدرت خرید حقوق و هزینهٔ عادت‌های روزانه.</p>
+    </div>
+    <div class="card">
+      <b class="title">💳 استانداردهای بانکی شبکهٔ شتاب</b>
+      <p>تشخیص خودکار بانک از پیش‌شماره (<span class="en-font" dir="ltr">BIN</span>)، اعتبارسنجی کارت با الگوریتم <span class="en-font" dir="ltr">Luhn</span> و شماره شبا با استاندارد <span class="en-font" dir="ltr">ISO-7064</span> بدون ذخیرهٔ <span class="en-font" dir="ltr">CVV2</span>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 4 -->
+<section class="slide">
+  <div class="topbar">
+    <h2>۳. معماری عملکردی: چهار تب متمرکز (<span class="en-font" dir="ltr">ADR-0007</span>)</h2>
+    <span class="badge">Product Design</span>
+  </div>
+  <p style="margin-bottom: 14px;">برای جلوگیری از شلوغی صفحه‌های پراکنده، کل تجربهٔ کاربری بر اساس <span class="en-font" dir="ltr">ADR-0007</span> در چهار تب اصلی یکپارچه شد:</p>
+  <div class="grid g4">
+    <div class="card accent-b">
+      <b class="title">🏠 ۱. داشبورد (<span class="en-font" dir="ltr">Cockpit</span>)</b>
+      <ul>
+        <li>موجودی نقد و خالص دارایی</li>
+        <li>سقف خرج امن روزانه</li>
+        <li>سپر ضد تورم و افت روزانه</li>
+        <li>ورودی هوشمند پیامک بانک</li>
+      </ul>
+    </div>
+    <div class="card accent-y">
+      <b class="title">📈 ۲. بازار</b>
+      <ul>
+        <li>نرخ زندهٔ طلا، سکه، ارز و تتر</li>
+        <li>رادار حباب سکه (<span class="en-font" dir="ltr">Sparkline</span>)</li>
+        <li>سبد دارایی و معادل طلایی</li>
+        <li>هشدار قیمت هدف (<span class="en-font" dir="ltr">Alerts</span>)</li>
+      </ul>
+    </div>
+    <div class="card accent-g">
+      <b class="title">💳 ۳. حساب‌ها و تعهدات</b>
+      <ul>
+        <li>کارت‌های شتاب و کپی تک‌لمسی</li>
+        <li>اعتبارسنجی <span class="en-font" dir="ltr">Luhn</span> و شبا</li>
+        <li>اقساط <span class="en-font" dir="ltr">BNPL</span>، وام و چک صیادی</li>
+        <li>پایش حساب‌های راکد (۴۵+ روز)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <b class="title">📊 ۴. دفترکل و تحلیل</b>
+      <ul>
+        <li>جستجو، برچسب‌گذاری و قواعد</li>
+        <li>بودجه‌بندی قاعدهٔ ۵۰/۳۰/۲۰</li>
+        <li>قلک خرده‌خرید و اهداف مالی</li>
+        <li>خروجی گزارش اکسل / <span class="en-font" dir="ltr">CSV</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="margin-top: 16px; text-align: center;">
+    <p style="margin: 0;">قابلیت‌های تکمیلی سیستم: ویجت صفحهٔ اصلی (<span class="en-font" dir="ltr">Glance Widgets</span>) · قفل بیومتریک · حالت حریم خصوصی (مخفی‌سازی مبالغ) · تقویم کامل شمسی</p>
+  </div>
+</section>
+
+<!-- Slide 5 -->
+<section class="slide">
+  <div class="topbar">
+    <h2>۴. نمایی از صفحات واقعی اپلیکیشن ژتون</h2>
+    <span class="badge blue">Lithe Vitality UI</span>
+  </div>
+  <div class="shots">
+    <div class="shot-item">
+      <img src="../screenshots/zheton_01_onboarding.png" alt="خوش‌آمدگویی ژتون">
+      <span>۱. خوش‌آمدگویی و محرمانگی</span>
+    </div>
+    <div class="shot-item">
+      <img src="../screenshots/zheton_02_dashboard.png" alt="داشبورد ژتون">
+      <span>۲. داشبورد و خرج امن</span>
+    </div>
+    <div class="shot-item">
+      <img src="../screenshots/zheton_03_analytics.png" alt="تحلیل مخارج ژتون">
+      <span>۳. تحلیل ۵۰/۳۰/۲۰</span>
+    </div>
+    <div class="shot-item">
+      <img src="../screenshots/zheton_04_commitments.png" alt="کارت‌ها و اقساط ژتون">
+      <span>۴. کارت‌ها، اقساط و چک</span>
+    </div>
+    <div class="shot-item">
+      <img src="../screenshots/zheton_07_hobab_sekke.png" alt="حباب سکه ژتون">
+      <span>۵. حباب‌سنج سکه</span>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 6 -->
+<section class="slide">
+  <div class="topbar">
+    <h2>۵. بازمهندسی از اصول اولیه (<span class="en-font" dir="ltr">D1 &amp; D2</span>): پیامک و پایگاه‌داده</h2>
+    <span class="badge">Rederive · Core Data</span>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <b class="title">D1. تبدیل صندوق پیامک پرنوفیز به رخداد مالی قابل‌اعتماد</b>
+      <div class="step-row">
+        <div class="step-item fail"><b>طراحی ساده‌لوحانه (شکست):</b> اسکن کل پیامک‌های گوشی با <span class="en-font" dir="ltr">Regex</span> عمومی یا خواندن زنده از اینباکس سیستم‌عامل.</div>
+        <div class="step-item fail"><b>محدودیت‌های واقعی:</b> پیامک‌های تبلیغاتی/فیشینگ کلمهٔ «واریز» دارند؛ پیامک رمز پویا (<span class="en-font" dir="ltr">OTP</span>) مبلغ دارد ولی مانده ندارد؛ کاربر پیامک‌ها را پاک می‌کند.</div>
+        <div class="step-item ok"><b>تصمیم مهندسی (<span class="en-font" dir="ltr">Sender-Gated Pipeline</span>):</b> فیلتر اولیه با رجیستری سرشماره‌های بانکی، رد پیامک‌های بدون مانده/تبلیغاتی و ذخیرهٔ متن خام در داخل اپ (<span class="en-font" dir="ltr">Sms.kt</span>).</div>
+      </div>
+    </div>
+    <div class="card">
+      <b class="title">D2. رفع باگ پارسر بدون نابودی یک سال ویرایش کاربر</b>
+      <div class="step-row">
+        <div class="step-item fail"><b>طراحی ساده‌لوحانه (شکست):</b> یک جدول تغییرپذیر (<span class="en-font" dir="ltr">Mutable Table</span>) با کلید خودکار یا کلید وابسته به مبلغ استخراج‌شده.</div>
+        <div class="step-item fail"><b>محدودیت‌های واقعی:</b> اصلاح الگوریتم پارسر کلید ردیف را عوض کرده و یادداشت‌ها و دسته‌بندی‌های دستی کاربر را یتیم (<span class="en-font" dir="ltr">Orphan</span>) می‌کند.</div>
+        <div class="step-item ok"><b>تصمیم مهندسی (جداسازی دو پایگاه‌داده):</b> تفکیک <span class="en-font" dir="ltr">durable.db</span> (پیامک خام و تصمیم کاربر) از <span class="en-font" dir="ltr">derived.db</span> (خروجی قابل‌دورریختن با کلید ثابت <span class="en-font" dir="ltr">s:&lt;srcHash&gt;:&lt;seq&gt;</span> و بازسازی با <span class="en-font" dir="ltr">PARSER_VERSION</span>).</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 7 -->
+<section class="slide">
+  <div class="topbar">
+    <h2>۶. بازمهندسی از اصول اولیه (<span class="en-font" dir="ltr">D3 &amp; D4</span>): یکپارچگی و بدهی‌ها</h2>
+    <span class="badge">Rederive · Domain Integrity</span>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <b class="title">D3. جلوگیری از دوباره‌شماری حساب‌ها و انتقال‌های خودی</b>
+      <div class="step-row">
+        <div class="step-item fail"><b>مشکل و طرح ساده:</b> کلیدگذاری حساب بر پایهٔ شماره کارت/حساب چاپی باعث می‌شود یک حساب واقعی با دو شناسه، موجودی را دو برابر نشان دهد؛ کارت‌به‌کارت خودی هم خرج کاذب می‌سازد.</div>
+        <div class="step-item ok"><b>تصمیم مهندسی (<span class="en-font" dir="ltr">Links.kt</span>):</b> تجمیع حساب‌ها در سطح بانک (<span class="en-font" dir="ltr">Bank-level Anchoring</span>) + آشکارسازهای خالص برای <span class="en-font" dir="ltr">TRANSFER / REFUND / FEE_OF / DUPLICATE</span> و ذخیرهٔ حکم قطعی کاربر به شکل کانونیکال (<span class="en-font" dir="ltr">aRef &lt; bRef</span>) در <span class="en-font" dir="ltr">durable.db</span>.</div>
+      </div>
+    </div>
+    <div class="card">
+      <b class="title">D4. مدل‌سازی کارت‌های شتاب و تعهدات آتی (<span class="en-font" dir="ltr">BNPL</span> و چک)</b>
+      <div class="step-row">
+        <div class="step-item fail"><b>مشکل و طرح ساده:</b> جدول مستقل کارت باعث ناهماهنگی موجودی می‌شود و ذخیرهٔ <span class="en-font" dir="ltr">CVV2</span> ریسک امنیتی دارد؛ درج قسط آینده در دفترکل هم ماندهٔ نقد امروز را خراب می‌کند.</div>
+        <div class="step-item ok"><b>تصمیم مهندسی (<span class="en-font" dir="ltr">ADR-0002 / 0004</span>):</b> الحاق مشخصات کارت (بدون <span class="en-font" dir="ltr">CVV2</span>) روی <span class="en-font" dir="ltr">BankAccount</span> + رجیستری مجزای تعهدات (<span class="en-font" dir="ltr">Commitment.kt</span>) که ماندهٔ بانک را دست‌نخورده نگه می‌دارد اما از دارایی خالص و خرج امن کسر می‌شود.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 8 -->
+<section class="slide">
+  <div class="topbar">
+    <h2>۷. بازمهندسی از اصول اولیه (<span class="en-font" dir="ltr">D5</span>): موتور خرج امن روزانه</h2>
+    <span class="badge">Rederive · SafeSpendEngine</span>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <b class="title">چرا فرمول سادهٔ <span class="en-font" dir="ltr">Balance / RemainingDays</span> شکست می‌خورد؟</b>
+      <div class="step-row">
+        <div class="step-item fail"><b>قید ۱ (تعهدات پنهان):</b> تقسیم کل موجودی، اجاره، قسط اسنپ‌پی و چک صیادی پیش‌رو را نادیده می‌گیرد.</div>
+        <div class="step-item fail"><b>قید ۲ (جهش آخر هفته در ایران):</b> مخارج در پنج‌شنبه و جمعه بالاتر از وسط هفته است؛ سهمیهٔ خطی آخر هفته کم می‌آید و وسط هفته اضافه خرج می‌سازد.</div>
+        <div class="step-item fail"><b>قید ۳ (چرخهٔ حقوق متغیر):</b> حقوق در روز یکم شمسی واریز نمی‌شود؛ مثلاً روز ۳۰ که در اسفند باید به ۲۹ محدود (<span class="en-font" dir="ltr">Clamp</span>) شود.</div>
+      </div>
+    </div>
+    <div class="card accent-y">
+      <b class="title">الگوریتم موتور <span class="en-font" dir="ltr">SafeSpendEngine.kt</span></b>
+      <div class="formula">SafeToday = ((LiquidCash - CycleLiabilities) × 0.90) × W(today) / Σ W(d)</div>
+      <ul>
+        <li><b>حاشیهٔ امن اضطراری:</b> نگهداری <span class="en-font" dir="ltr">10%</span> ذخیرهٔ احتیاطی (<span class="en-font" dir="ltr">MIN_BUFFER_RATIO = 0.10</span>).</li>
+        <li><b>ضرایب هفتهٔ ایران:</b> پنج‌شنبه <span class="en-font" dir="ltr">1.40x</span>، جمعه <span class="en-font" dir="ltr">1.25x</span>، شنبه تا چهارشنبه <span class="en-font" dir="ltr">1.00x</span>.</li>
+        <li><b>شاخص شتاب خرج (<span class="en-font" dir="ltr">Burn Velocity</span>):</b> پیش‌بینی روز اتمام پول (<span class="en-font" dir="ltr">projectExhaustionDay</span>) با الگوی مصرف واقعی.</li>
       </ul>
     </div>
   </div>
 </section>
 
+<!-- Slide 9 -->
 <section class="slide">
-  <h2>مدل دامنه و زبان مشترک (DDD)</h2>
-  <p>فایل <span class="en">CONTEXT.md</span> یک <b>واژه‌نامهٔ دامنه</b> است که هر مفهوم مالی را دقیق تعریف می‌کند تا کد، طراحی و مستندات یک زبان داشته باشند:</p>
-  <div class="grid g3">
-    <div class="card"><b>موجودی نقد عملیاتی</b><p><span class="en">Liquid Balance</span>: پول قابل خرج، جدا از سپرده و دارایی.</p></div>
-    <div class="card"><b>نقدینگی راکد</b><p><span class="en">Idle Cash</span>: مازاد بر خرج ۳۰ روزه که در برابر تورم آسیب‌پذیر است.</p></div>
-    <div class="card"><b>چرخهٔ مالی</b><p><span class="en">Financial Cycle</span>: ماه شمسی یا از روز حقوق.</p></div>
-    <div class="card"><b>انتقال خودی</b><p>برداشت و واریز هم‌مبلغ بین حساب‌های خود در کمتر از ۲ دقیقه.</p></div>
-    <div class="card"><b>تعهد مالی</b><p>قسط، <span class="en">BNPL</span> یا چک صیادی با سررسید شمسی.</p></div>
-    <div class="card"><b>برچسب ضرورت</b><p>نیاز / خواسته / پس‌انداز برای قاعدهٔ ۵۰/۳۰/۲۰.</p></div>
+  <div class="topbar">
+    <h2>۸. بازمهندسی از اصول اولیه (<span class="en-font" dir="ltr">D6 &amp; D7</span>): امنیت شبکه و همگام‌سازی</h2>
+    <span class="badge green">Rederive · Cryptography</span>
   </div>
-</section>
-
-<section class="slide">
-  <h2>روند تولید نرم‌افزار</h2>
-  <div class="flow">
-    <div class="box">۱. شناخت مسئله<br><small>پژوهش <span class="en">docs/research</span></small></div><span class="arrow">←</span>
-    <div class="box">۲. مدل دامنه<br><small><span class="en">CONTEXT.md</span></small></div><span class="arrow">←</span>
-    <div class="box">۳. طراحی UI<br><small><span class="en">DESIGN.md</span>، Canvas</small></div><span class="arrow">←</span>
-    <div class="box y">۴. تصمیم معماری<br><small>۱۰ سند <span class="en">ADR</span></small></div>
-  </div>
-  <div class="flow">
-    <div class="box y">۵. پیاده‌سازی تدریجی<br><small>۲۹۰ کامیت</small></div><span class="arrow">←</span>
-    <div class="box g">۶. تست و اسکن<br><small>CI روی هر Push</small></div><span class="arrow">←</span>
-    <div class="box g">۷. انتشار<br><small>APK امضاشده روی Tag</small></div><span class="arrow">←</span>
-    <div class="box">۸. بازخورد<br><small><span class="en">CHANGELOG</span></small></div>
-  </div>
-  <p style="text-align:center;font-size:22px">مدل فرایند: <b>تکراری و افزایشی (Iterative/Incremental)</b> با چرخه‌های کوتاه — شروع پروژه: تیر/مرداد ۱۴۰۵ (<span class="en">2026-07-27</span>)</p>
-</section>
-
-<section class="slide">
-  <h2>تصمیم‌های کلیدی معماری (ADR)</h2>
-  <table>
-    <tr><th>ADR</th><th>تصمیم</th><th>دلیل</th></tr>
-    <tr><td>0001</td><td>منابع نرخ بازار و سلسله‌مراتب داشبورد</td><td>دادهٔ قابل‌اعتماد و صفحهٔ خلوت</td></tr>
-    <tr><td>0002</td><td>موتور بدهی و BNPL + مخزن عمومی و امضای APK</td><td>پشتیبانی تعهدات بومی؛ متن‌باز امن</td></tr>
-    <tr><td>0003</td><td>آیکون‌های SVG آفلاین؛ معیار طلا برای پرتفوی</td><td>عملکرد بدون اینترنت؛ سنجش واقعی در تورم</td></tr>
-    <tr><td>0004</td><td>اطلاعات کارت روی حساب بانکی</td><td>یک منبع حقیقت برای موجودی</td></tr>
-    <tr><td>0005</td><td>ارتقای درجا و ویجت‌های Glance</td><td>به‌روزرسانی بدون از دست رفتن داده</td></tr>
-    <tr><td>0007</td><td>ادغام در چهار تب و حذف شلوغی</td><td>سادگی و تمرکز کاربر</td></tr>
-  </table>
-</section>
-
-<section class="slide">
-  <h2>ابزارها و فناوری‌ها</h2>
-  <table>
-    <tr><th>حوزه</th><th>ابزار</th></tr>
-    <tr><td>زبان و رابط کاربری</td><td><span class="en">Kotlin 2.2 · Jetpack Compose · Material3</span></td></tr>
-    <tr><td>داده و پس‌زمینه</td><td><span class="en">Room 2.7 · WorkManager · Glance · Biometric · Coil · ZXing</span></td></tr>
-    <tr><td>ساخت</td><td><span class="en">Gradle (Kotlin DSL) · AGP 9 · KSP · Version Catalog</span></td></tr>
-    <tr><td>محیط توسعه</td><td><span class="en">Android Studio · VS Code · Git / GitHub</span></td></tr>
-    <tr><td>CI/CD</td><td><span class="en">GitHub Actions: check · release · rates-daily/live/health</span></td></tr>
-    <tr><td>امنیت</td><td><span class="en">CodeQL · Gitleaks · security scan</span></td></tr>
-    <tr><td>سرویس و وب</td><td><span class="en">Cloudflare Workers (wrangler) · TypeScript · React · Vite · Vitest · Cypress</span></td></tr>
-    <tr><td>تست</td><td><span class="en">JUnit 4</span> (حدود ۷۰ کلاس تست واحد)</td></tr>
-    <tr><td>هوش مصنوعی</td><td>دستیار کدنویسی با قواعد <span class="en">AGENTS.md</span></td></tr>
-  </table>
-</section>
-
-<section class="slide">
-  <h2>تضمین کیفیت و CI/CD</h2>
-  <div class="flow">
-    <div class="box">Push / PR</div><span class="arrow">←</span>
-    <div class="box y">Build + Unit Tests<br><small><span class="en">check.yml</span></small></div><span class="arrow">←</span>
-    <div class="box y">تحلیل امنیتی<br><small><span class="en">CodeQL · Gitleaks</span></small></div><span class="arrow">←</span>
-    <div class="box g">Tag نسخه</div><span class="arrow">←</span>
-    <div class="box g">APK امضاشده<br><small><span class="en">GitHub Releases</span></small></div>
-  </div>
-  <div class="grid g3" style="margin-top:24px">
-    <div class="card"><b>تست واحد</b><p>موتورهای دامنه Kotlin خالص‌اند؛ بنابراین بدون دستگاه تست می‌شوند (پارسر پیامک، Luhn، شبا، خرج امن).</p></div>
-    <div class="card"><b>امنیت</b><p>نبود CVV2 در ذخیره‌سازی، پشتیبان رمزشده، اسکن نشت کلید و گزارش‌های <span class="en">docs/security</span>.</p></div>
-    <div class="card"><b>پایش داده</b><p>جریان‌های زمان‌بندی‌شده سلامت و تازگی نرخ‌های بازار را کنترل می‌کنند.</p></div>
-  </div>
-</section>
-
-<section class="slide">
-  <h2>چالش‌ها، درس‌ها و آینده</h2>
   <div class="grid g2">
-    <div class="card"><b>چالش‌ها</b><ul>
-      <li>تنوع قالب پیامک بانک‌های ایرانی</li>
-      <li>تقویم شمسی و چرخهٔ مالیِ متصل به روز حقوق</li>
-      <li>چیدمان RTL در کنار شماره کارت و شبای LTR</li>
-      <li>دسترسی پایدار به نرخ بازار</li></ul></div>
-    <div class="card"><b>درس‌ها و کارهای آینده</b><ul>
-      <li>ADR از بازنویسی‌های بی‌دلیل جلوگیری کرد</li>
-      <li>واژه‌نامهٔ دامنه ابهام‌ها را کم کرد</li>
-      <li>آینده: سقف دسته‌ها بر اساس چرخهٔ مالی</li>
-      <li>آینده: گسترش نسخهٔ وب و همگام‌سازی</li></ul></div>
+    <div class="card accent-b">
+      <b class="title">D6. نرخ زندهٔ بازار با هزینهٔ سرور صفر و ضددستکاری</b>
+      <ul>
+        <li><b>چالش:</b> سرور همیشه-روشن هزینه دارد؛ فایل <span class="en-font" dir="ltr">JSON</span> ساده در میزبانی ایستا هم در معرض حملهٔ <span class="en-font" dir="ltr">MitM</span> و حملهٔ بازپخش (<span class="en-font" dir="ltr">Replay Attack</span>) است.</li>
+        <li><b>راه‌حل (<span class="en-font" dir="ltr">rates-pipeline</span>):</b> پایپ‌لاین زمان‌بندی‌شدهٔ <span class="en-font" dir="ltr">CI</span> نرخ‌ها را از چند منبع اعتبارسنجی می‌کند و با <span class="en-font" dir="ltr">ECDSA P-256 (IEEE-P1363)</span> امضا می‌زند (<span class="en-font" dir="ltr">rates.json.sig</span>).</li>
+        <li><b>دفاع سمت کلاینت:</b> تایید امضا و رد بسته‌های دارای <span class="en-font" dir="ltr">generatedAt</span> قدیمی‌تر؛ در صورت خطا بازگشت به کش محلی.</li>
+      </ul>
+    </div>
+    <div class="card accent-g">
+      <b class="title">D7. پشتیبان‌گیری و همگام‌سازی خانوادگی <span class="en-font" dir="ltr">Zero-Knowledge</span></b>
+      <ul>
+        <li><b>چالش:</b> همگام‌سازی بین اعضای خانواده بدون ثبت حساب کاربری، بدون شماره موبایل و بدون دسترسی سرور به محتوای مالی.</li>
+        <li><b>رمزنگاری سمت کلاینت (<span class="en-font" dir="ltr">Family.kt / vault.ts</span>):</b> بسته‌بندی و رمزنگاری با <span class="en-font" dir="ltr">AES-256-GCM</span> در پاکت <span class="en-font" dir="ltr">MTBK</span>.</li>
+        <li><b>آدرس‌دهی بدون نشت کلید:</b> شناسهٔ خانه روی سرور برابر با <span class="en-font" dir="ltr">SHA-256(vaultKey)</span> است؛ سرور فقط هدر <span class="en-font" dir="ltr">MTBK</span> و <span class="en-font" dir="ltr">TTL</span> ۹۰ روزه را چک می‌کند.</li>
+      </ul>
+    </div>
   </div>
 </section>
 
+<!-- Slide 10 -->
 <section class="slide">
-  <div style="text-align:center;margin-top:170px">
-    <div class="big">دمو + پرسش و پاسخ</div>
-    <p class="sub">github.com/PouyaRN/Zheton</p>
-    <p class="sub">سپاس از توجه شما 🙏</p>
+  <div class="topbar">
+    <h2>۹. معماری فنی لایه‌ای و زیرسیستم‌های پروژه</h2>
+    <span class="badge">Layered Architecture</span>
+  </div>
+  <div class="grid g2">
+    <div>
+      <div class="box" style="margin-bottom: 10px;">
+        <b>لایهٔ نمایش (<span class="en-font" dir="ltr">Presentation</span>)</b>
+        <small><span class="en-font" dir="ltr">Jetpack Compose · Material3 · ViewModel · StateFlow</span></small>
+      </div>
+      <div class="box y" style="margin-bottom: 10px;">
+        <b>لایهٔ دامنه (<span class="en-font" dir="ltr">Domain Layer</span>) — <span class="en-font" dir="ltr">Pure Kotlin</span></b>
+        <small><span class="en-font" dir="ltr">SafeSpendEngine · LedgerEngine · SmsParser · Links</span> (کاملاً مستقل از اندروید)</small>
+      </div>
+      <div class="box g" style="margin-bottom: 10px;">
+        <b>لایهٔ داده (<span class="en-font" dir="ltr">Data Layer</span>)</b>
+        <small><span class="en-font" dir="ltr">Room 2.7 (DurableDb &amp; DerivedDb) · kotlinx.serialization</span></small>
+      </div>
+      <div class="box">
+        <b>سرویس‌های پس‌زمینه و سیستم‌عامل</b>
+        <small><span class="en-font" dir="ltr">WorkManager · Glance Widgets · Biometric · Encrypted Backup</span></small>
+      </div>
+    </div>
+    <div class="card">
+      <b class="title">زیرسیستم‌های اکوسیستم ژتون</b>
+      <ul>
+        <li><span class="en-font" dir="ltr">app/</span>: هستهٔ نیتیو اندروید با ماژول‌های <span class="en-font" dir="ltr">smspicker</span>، <span class="en-font" dir="ltr">shetab</span>، <span class="en-font" dir="ltr">backup</span>، <span class="en-font" dir="ltr">export</span> و <span class="en-font" dir="ltr">reminders</span>.</li>
+        <li><span class="en-font" dir="ltr">rates-pipeline/</span>: استخراج، راستی‌آزمایی بازهٔ قیمت و امضای <span class="en-font" dir="ltr">ECDSA</span> نرخ‌های بازار.</li>
+        <li><span class="en-font" dir="ltr">worker/</span>: توزیع لبه (<span class="en-font" dir="ltr">Edge</span>) مظنه‌ها روی <span class="en-font" dir="ltr">Cloudflare Workers</span>.</li>
+        <li><span class="en-font" dir="ltr">sync/</span>: گاوصندوق رمزنگاری‌شدهٔ خانواده (<span class="en-font" dir="ltr">Durable Objects</span>).</li>
+        <li><span class="en-font" dir="ltr">pwa/</span>: نسخهٔ وب و ماشین‌حساب‌ها با <span class="en-font" dir="ltr">React 18 · TypeScript · Vite · Tailwind</span>.</li>
+      </ul>
+    </div>
   </div>
 </section>
 
-<div class="nav">← / → یا Space برای جابه‌جایی · <span id="n"></span></div>
+<!-- Slide 11 -->
+<section class="slide">
+  <div class="topbar">
+    <h2>۱۰. طراحی دامنه‌محور (<span class="en-font" dir="ltr">DDD</span>) و زبان مشترک</h2>
+    <span class="badge blue">Ubiquitous Language</span>
+  </div>
+  <p style="margin-bottom: 14px;">در فایل <span class="en-font" dir="ltr">CONTEXT.md</span> تمام مفاهیم دامنه به‌عنوان <b>واژه‌نامهٔ رسمی پروژه</b> تعریف شده‌اند تا کد، پایگاه‌داده، رابط کاربری و اسناد معنای واحدی داشته باشند:</p>
+  <div class="grid g3">
+    <div class="card accent-b">
+      <b class="title">نقدینگی عملیاتی (<span class="en-font" dir="ltr">Liquid Balance</span>)</b>
+      <p>پول قابل‌خرج موجود در حساب‌های متصل‌شده؛ کاملاً مجزا از سپرده‌های بلندمدت، طلا یا صندوق‌های سرمایه‌گذاری.</p>
+    </div>
+    <div class="card accent-r">
+      <b class="title">نقدینگی راکد (<span class="en-font" dir="ltr">Idle Cash</span>)</b>
+      <p>مازاد نقدینگی نسبت به مخارج ۳۰ روزهٔ پیش‌رو که در برابر تورم آسیب‌پذیر است و نیازمند تبدیل به دارایی ضدتورم است.</p>
+    </div>
+    <div class="card accent-y">
+      <b class="title">چرخهٔ مالی (<span class="en-font" dir="ltr">CycleSpec</span>)</b>
+      <p>بازهٔ بودجه از روز حقوق تا روز حقوق بعدی (مثلاً ۲۵م تا ۲۵م) با پشتیبانی کامل از طول ماه‌های شمسی و سال کبیسه.</p>
+    </div>
+    <div class="card">
+      <b class="title">انتقال خودی (<span class="en-font" dir="ltr">Self-Transfer</span>)</b>
+      <p>دو رخداد برداشت و واریز هم‌مبلغ بین حساب‌های متعلق به خود کاربر که نباید به عنوان خرج یا درآمد شمارش شوند.</p>
+    </div>
+    <div class="card">
+      <b class="title">تعهد مالی (<span class="en-font" dir="ltr">Commitment</span>)</b>
+      <p>اقساط وام، خرید اعتباری <span class="en-font" dir="ltr">BNPL</span> یا چک صیادی با سررسید شمسی، متمایز از تراکنش‌های نقدی گذشته.</p>
+    </div>
+    <div class="card accent-g">
+      <b class="title">برچسب ضرورت (<span class="en-font" dir="ltr">50/30/20</span>)</b>
+      <p>دسته‌بندی سه‌گانهٔ «نیاز اساسی»، «خواسته» و «پس‌انداز/سرمایه‌گذاری» برای پایش سلامت مالی ماهانه.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 12 -->
+<section class="slide">
+  <div class="topbar">
+    <h2>۱۱. طراحی شیءگرا: پنج کلاس محوری سیستم</h2>
+    <span class="badge">Object-Oriented Design</span>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 18%;">کلاس</th>
+        <th style="width: 16%;">نقش در <span class="en-font" dir="ltr">DDD</span></th>
+        <th style="width: 34%;">ویژگی‌های کلیدی (<span class="en-font" dir="ltr">Attributes</span>)</th>
+        <th style="width: 32%;">عملیات اصلی (<span class="en-font" dir="ltr">Methods</span>)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="en-font" dir="ltr"><b>BankAccount</b></span></td>
+        <td>موجودیت دامنه (<span class="en-font" dir="ltr">Entity</span>)</td>
+        <td><span class="en-font" dir="ltr">bank, mask, balance, fullPan, sheba, anchored, updatedAt</span></td>
+        <td><span class="en-font" dir="ltr">isDormant(), trusted(), validateLuhn(), bankFa()</span></td>
+      </tr>
+      <tr>
+        <td><span class="en-font" dir="ltr"><b>BankSms</b></span></td>
+        <td>شیء مقدار (<span class="en-font" dir="ltr">Value Object</span>)</td>
+        <td><span class="en-font" dir="ltr">bank, sender, amountRial, balanceRial, feeRial, merchant, channel, delta</span></td>
+        <td><span class="en-font" dir="ltr">empty(), isDeposit(), toDerivedTxn(), cleanMerchantName()</span></td>
+      </tr>
+      <tr>
+        <td><span class="en-font" dir="ltr"><b>Commitment</b></span></td>
+        <td>موجودیت بدهی (<span class="en-font" dir="ltr">Liability Entity</span>)</td>
+        <td><span class="en-font" dir="ltr">id, title, provider, kind, totalAmountRial, remainingAmountRial, nextDueTimestamp</span></td>
+        <td><span class="en-font" dir="ltr">progressPercent(), nextDueDays(), discountedPresentValueToman(), inflationReliefToman()</span></td>
+      </tr>
+      <tr>
+        <td><span class="en-font" dir="ltr"><b>SafeSpendEngine</b></span></td>
+        <td>سرویس دامنه (<span class="en-font" dir="ltr">Domain Service</span>)</td>
+        <td><span class="en-font" dir="ltr">WEEKEND_SURGE_WEIGHT (1.40), FRIDAY_SURGE_WEIGHT (1.25), MIN_BUFFER_RATIO (0.10)</span></td>
+        <td><span class="en-font" dir="ltr">calculatePacing(), dayOfWeekWeight(), iranianDayOfWeek(), projectExhaustionDay()</span></td>
+      </tr>
+      <tr>
+        <td><span class="en-font" dir="ltr"><b>LedgerEngine</b></span></td>
+        <td>هماهنگ‌کننده (<span class="en-font" dir="ltr">Orchestrator</span>)</td>
+        <td><span class="en-font" dir="ltr">durable: DurableDb, derived: DerivedDb, mutex: Mutex, extraBankNumbersProvider</span></td>
+        <td><span class="en-font" dir="ltr">withLedgerLock(), rederive(), categorise(), loadSession()</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- Slide 13 -->
+<section class="slide">
+  <div class="topbar">
+    <h2>۱۲. تحلیل اصول <span class="en-font" dir="ltr">SOLID</span> و بازآرایی با الگوی <span class="en-font" dir="ltr">Strategy</span></h2>
+    <span class="badge green">SOLID &amp; Refactoring</span>
+  </div>
+  <div class="grid g2">
+    <div>
+      <div class="card accent-g" style="margin-bottom: 10px;">
+        <b class="title">✅ اصول رعایت‌شده در معماری فعلی</b>
+        <ul>
+          <li><b><span class="en-font" dir="ltr">SRP</span> (تک‌مسئولیتی):</b> موتور <span class="en-font" dir="ltr">SafeSpendEngine</span> فقط ریاضیات بودجه را انجام می‌دهد؛ داده‌ها نیز در <span class="en-font" dir="ltr">DurableDb</span> و <span class="en-font" dir="ltr">DerivedDb</span> تفکیک شده‌اند.</li>
+          <li><b><span class="en-font" dir="ltr">ISP</span> (تفکیک رابط‌ها):</b> به جای یک <span class="en-font" dir="ltr">Fat DAO</span>، واسط‌های <span class="en-font" dir="ltr">SmsSourceDao</span>، <span class="en-font" dir="ltr">CategoryDao</span>، <span class="en-font" dir="ltr">RuleDao</span> و <span class="en-font" dir="ltr">InstallmentObligationDao</span> جدا شده‌اند.</li>
+          <li><b><span class="en-font" dir="ltr">DIP</span> (وارونگی وابستگی):</b> تزریق وابستگی در سازندهٔ <span class="en-font" dir="ltr">LedgerEngine</span> (مانند <span class="en-font" dir="ltr">extraBankNumbersProvider</span>) امکان تست واحد بدون شبیه‌ساز را می‌دهد.</li>
+        </ul>
+      </div>
+      <div class="card accent-r">
+        <b class="title">⚠️ نقض شناسایی‌شده: اصل باز/بسته (<span class="en-font" dir="ltr">OCP</span>) در <span class="en-font" dir="ltr">Sms.kt</span></b>
+        <p>در <span class="en-font" dir="ltr">parseBankSms</span> شرط‌های زنجیره‌ای <span class="en-font" dir="ltr">if (bank == Bank.SEPAH / TEJARAT)</span> تغییر فایل مرکزی را برای هر بانک جدید الزامی می‌کند.</p>
+      </div>
+    </div>
+    <div>
+      <div class="card accent-b" style="height: 100%;">
+        <b class="title">🔧 راهکار بازآرایی: الگوی طراحی <span class="en-font" dir="ltr">Strategy</span></b>
+        <div class="codebox" style="margin-top: 8px;">interface BankSmsParserStrategy {
+    fun canHandle(bank: Bank): Boolean
+    fun parseCustom(body: String, base: BankSms): BankSms
+}
+
+class BankSmsParserEngine(
+    private val strategies: List&lt;BankSmsParserStrategy&gt;
+) {
+    fun parse(sender: String, body: String): BankSms? {
+        val bank = bankOf(sender) ?: return null
+        val base = parseCommon(bank, sender, body)
+        val s = strategies.firstOrNull { it.canHandle(bank) }
+        return s?.parseCustom(body, base) ?: base
+    }
+}</div>
+        <p style="margin-top: 10px;">با این الگو، افزودن بانک جدید تنها با ساخت یک کلاس استراتژی جدید و بدون تغییر در <span class="en-font" dir="ltr">BankSmsParserEngine</span> انجام می‌شود.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 14 -->
+<section class="slide">
+  <div class="topbar">
+    <h2>۱۳. فرایند مهندسی نرم‌افزار: تکراری و افزایشی</h2>
+    <span class="badge">Iterative &amp; Incremental</span>
+  </div>
+  <div class="flow">
+    <div class="box">۱. پژوهش دامنه<small><span class="en-font" dir="ltr">docs/research/</span></small></div><span class="arrow">←</span>
+    <div class="box">۲. زبان مشترک<small><span class="en-font" dir="ltr">CONTEXT.md</span></small></div><span class="arrow">←</span>
+    <div class="box">۳. طراحی <span class="en-font" dir="ltr">UI/UX</span><small><span class="en-font" dir="ltr">UI_SPECIFICATION</span></small></div><span class="arrow">←</span>
+    <div class="box y">۴. ثبت تصمیم معماری<small>۱۰ سند <span class="en-font" dir="ltr">ADR</span></small></div>
+  </div>
+  <div class="flow">
+    <div class="box y">۵. توسعهٔ افزایشی<small>حدود ۲۹۰ کامیت کوچک</small></div><span class="arrow">←</span>
+    <div class="box g">۶. <span class="en-font" dir="ltr">CI</span> و تست خودکار<small>اجرا روی هر <span class="en-font" dir="ltr">Push/PR</span></small></div><span class="arrow">←</span>
+    <div class="box g">۷. انتشار امضاشده<small><span class="en-font" dir="ltr">Signed APK</span> روی <span class="en-font" dir="ltr">Tag</span></small></div><span class="arrow">←</span>
+    <div class="box">۸. بازبینی و ثبت<small><span class="en-font" dir="ltr">CHANGELOG.md</span></small></div>
+  </div>
+  <div class="grid g3" style="margin-top: 16px;">
+    <div class="card">
+      <b class="title">مدیریت پیکربندی (<span class="en-font" dir="ltr">SCM</span>)</b>
+      <p>ساخت منظم با <span class="en-font" dir="ltr">Gradle Version Catalog</span>، کنترل نسخه در <span class="en-font" dir="ltr">GitHub</span> و تفکیک محیط‌های <span class="en-font" dir="ltr">app/pwa/sync/worker</span>.</p>
+    </div>
+    <div class="card">
+      <b class="title">همکاری با دستیار هوش مصنوعی</b>
+      <p>تعریف قراردادهای مهندسی و محدودیت‌های دامنه در فایل‌های <span class="en-font" dir="ltr">AGENTS.md</span> و <span class="en-font" dir="ltr">docs/agents/</span> برای جلوگیری از رانش معماری.</p>
+    </div>
+    <div class="card">
+      <b class="title">انتشار تکرارپذیر (<span class="en-font" dir="ltr">Reproducible</span>)</b>
+      <p>امضای یکپارچهٔ <span class="en-font" dir="ltr">APK</span> از نسخهٔ <span class="en-font" dir="ltr">v1.2.0</span> و حفظ ارتقای درجا بدون از دست رفتن دیتابیس کاربر (<span class="en-font" dir="ltr">ADR-0005</span>).</p>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 15 -->
+<section class="slide">
+  <div class="topbar">
+    <h2>۱۴. ثبت تصمیم‌های معماری (<span class="en-font" dir="ltr">Architecture Decision Records</span>)</h2>
+    <span class="badge blue">10 ADR Documents</span>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 14%;">شناسه</th>
+        <th style="width: 44%;">تصمیم معماری ثبت‌شده</th>
+        <th style="width: 42%;">چرایی و پیامد مهندسی</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="en-font" dir="ltr"><b>ADR-0001</b></span></td>
+        <td>منابع چندگانهٔ نرخ بازار و سلسله‌مراتب داشبورد</td>
+        <td>کاهش خطای تک‌منبع در قیمت‌گذاری و خلوت‌سازی صفحهٔ نخست.</td>
+      </tr>
+      <tr>
+        <td><span class="en-font" dir="ltr"><b>ADR-0002</b></span></td>
+        <td>موتور بدهی <span class="en-font" dir="ltr">BNPL</span> + مخزن عمومی و امضای <span class="en-font" dir="ltr">APK</span></td>
+        <td>پوشش تعهدات آتی و تفکیک کلیدهای امضا برای متن‌باز کردن امن.</td>
+      </tr>
+      <tr>
+        <td><span class="en-font" dir="ltr"><b>ADR-0003</b></span></td>
+        <td>آیکون‌های <span class="en-font" dir="ltr">SVG</span> آفلاین + معیار طلای پرتفوی</td>
+        <td>کارکرد صددرصد بدون اینترنت و سنجش واقعی بازدهی در برابر تورم.</td>
+      </tr>
+      <tr>
+        <td><span class="en-font" dir="ltr"><b>ADR-0004</b></span></td>
+        <td>ادغام مشخصات کارت شتاب روی <span class="en-font" dir="ltr">BankAccount</span></td>
+        <td>تضمین یک منبع حقیقت (<span class="en-font" dir="ltr">Single Source of Truth</span>) و حذف <span class="en-font" dir="ltr">CVV2</span>.</td>
+      </tr>
+      <tr>
+        <td><span class="en-font" dir="ltr"><b>ADR-0005</b></span></td>
+        <td>امضای ارتقای درجا و ویجت‌های <span class="en-font" dir="ltr">Glance</span></td>
+        <td>به‌روزرسانی نسخه‌ها بدون پاک شدن دیتابیس محلی + دسترسی سریع.</td>
+      </tr>
+      <tr>
+        <td><span class="en-font" dir="ltr"><b>ADR-0006/07</b></span></td>
+        <td>نمای <span class="en-font" dir="ltr">Bento Cockpit</span> و تجمیع در ۴ تب اصلی</td>
+        <td>کاهش بار شناختی کاربر و ساده‌سازی ناوبری بین ماژول‌ها.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- Slide 16 -->
+<section class="slide">
+  <div class="topbar">
+    <h2>۱۵. تضمین کیفیت، تست خودکار و خط لولهٔ <span class="en-font" dir="ltr">CI/CD</span></h2>
+    <span class="badge green">QA &amp; DevSecOps</span>
+  </div>
+  <div class="flow">
+    <div class="box"><span class="en-font" dir="ltr">Git Push / PR</span></div><span class="arrow">←</span>
+    <div class="box y">ساخت + تست واحد<small><span class="en-font" dir="ltr">check.yml (JUnit 4)</span></small></div><span class="arrow">←</span>
+    <div class="box y">اسکن امنیت و نشت کلید<small><span class="en-font" dir="ltr">CodeQL · Gitleaks</span></small></div><span class="arrow">←</span>
+    <div class="box g">انتشار روی <span class="en-font" dir="ltr">Tag</span><small><span class="en-font" dir="ltr">release.yml (Signed APK)</span></small></div>
+  </div>
+  <div class="grid g3" style="margin-top: 16px;">
+    <div class="card accent-g">
+      <b class="title">🧪 حدود ۷۰ کلاس تست واحد</b>
+      <p>چون لایهٔ دامنه (<span class="en-font" dir="ltr">SafeSpendEngine</span>، <span class="en-font" dir="ltr">SmsParser</span>، اعتبارسنجی <span class="en-font" dir="ltr">Luhn</span> و <span class="en-font" dir="ltr">ISO-7064</span>) با کاتلین خالص نوشته شده، تست‌ها با <span class="en-font" dir="ltr">JUnit 4</span> در چند ثانیه و بدون شبیه‌ساز اندروید اجرا می‌شوند.</p>
+    </div>
+    <div class="card accent-b">
+      <b class="title">🌐 تست‌های وب و <span class="en-font" dir="ltr">E2E</span></b>
+      <p>ماژول‌های <span class="en-font" dir="ltr">TypeScript</span> در <span class="en-font" dir="ltr">pwa</span>، <span class="en-font" dir="ltr">sync</span> و <span class="en-font" dir="ltr">rates-pipeline</span> با <span class="en-font" dir="ltr">Vitest</span> و سناریوهای سرتاسری با <span class="en-font" dir="ltr">Cypress</span> تست می‌شوند.</p>
+    </div>
+    <div class="card accent-y">
+      <b class="title">🛡️ امنیت و پایش نرخ‌ها</b>
+      <p>پایش زمان‌بندی‌شدهٔ <span class="en-font" dir="ltr">rates-daily / live / health</span>، عدم ذخیرهٔ <span class="en-font" dir="ltr">CVV2</span> و بررسی تاریخچه با <span class="en-font" dir="ltr">Gitleaks</span> (<span class="en-font" dir="ltr">docs/security/</span>).</p>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 17 -->
+<section class="slide">
+  <div class="topbar">
+    <h2>۱۶. چالش‌های مهندسی، درس‌آموخته‌ها و آینده</h2>
+    <span class="badge">Lessons &amp; Roadmap</span>
+  </div>
+  <div class="grid g2">
+    <div class="card accent-r">
+      <b class="title">🚧 چالش‌های کلیدی در اجرا</b>
+      <ul>
+        <li><b>تنوع قالب پیامک بانک‌ها:</b> نبود استاندارد واحد بین ۱۵+ بانک؛ تغییر متن یک بانک نباید داده‌های قبلی را خراب کند (حل با <span class="en-font" dir="ltr">DerivedDb</span>).</li>
+        <li><b>تقویم شمسی و چرخهٔ حقوق:</b> مدیریت طول متغیر اسفند، کبیسه و انطباق سررسید چک صیادی با منطقهٔ زمانی تهران.</li>
+        <li><b>چیدمان <span class="en-font" dir="ltr">RTL</span> در کنار رشته‌های <span class="en-font" dir="ltr">LTR</span>:</b> نمایش صحیح شماره کارت ۱۶ رقمی، شبا، فرمول‌ها و اعداد فارسی بدون به‌هم‌ریختگی جهت متن.</li>
+        <li><b>پایداری نرخ بازار:</b> مقاوم‌سازی دریافت قیمت‌ها در برابر اختلال شبکه‌ای با ترکیب <span class="en-font" dir="ltr">CI + Cloudflare Workers</span>.</li>
+      </ul>
+    </div>
+    <div class="card accent-g">
+      <b class="title">💡 درس‌آموخته‌ها و نقشهٔ راه آینده</b>
+      <ul>
+        <li><b>ارزش ثبت <span class="en-font" dir="ltr">ADR</span>:</b> مستندکردن «چرایی» هر تصمیم معماری، جلوی بازنویسی‌های سلیقه‌ای در طول پروژه را گرفت.</li>
+        <li><b>قدرت جداسازی <span class="en-font" dir="ltr">Durable/Derived</span>:</b> امکان اصلاح مداوم پارسر بدون نگرانی از حذف ویرایش‌های کاربر.</li>
+        <li><b>کار آینده ۱:</b> پیاده‌سازی کامل الگوی <span class="en-font" dir="ltr">Strategy</span> در <span class="en-font" dir="ltr">Sms.kt</span> جهت پشتیبانی افزونه‌محور از بانک‌های جدید.</li>
+        <li><b>کار آینده ۲:</b> بودجهٔ سقفی دسته‌ها بر اساس چرخهٔ حقوق و تکمیل همگام‌سازی خانوادگی بین اندروید و <span class="en-font" dir="ltr">PWA</span>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 18 -->
+<section class="slide">
+  <div class="topbar">
+    <h2>۱۷. مسیر دموی زنده و پرسش و پاسخ</h2>
+    <span class="badge green">Live Demo &amp; Q&amp;A</span>
+  </div>
+  <div class="flow" style="margin-top: 26px;">
+    <div class="box">۱. داشبورد<small>موجودی، خرج امن و سپر تورم</small></div><span class="arrow">←</span>
+    <div class="box y">۲. پیامک / تراکنش<small>ثبت، لینک خودی و بازسازی</small></div><span class="arrow">←</span>
+    <div class="box">۳. تب بازار<small>نرخ امضاشده و حباب سکه</small></div><span class="arrow">←</span>
+    <div class="box g">۴. حساب‌ها و تعهدات<small>کارت شتاب، <span class="en-font" dir="ltr">BNPL</span> و چک صیادی</small></div><span class="arrow">←</span>
+    <div class="box">۵. تحلیل ۵۰/۳۰/۲۰<small>نمودار مخارج و خروجی <span class="en-font" dir="ltr">CSV</span></small></div>
+  </div>
+  <div style="text-align: center; margin-top: 48px;">
+    <div class="big">سپاس از توجه شما</div>
+    <p class="sub">آمادهٔ شنیدن پرسش‌های شما هستم</p>
+    <p class="muted" style="margin-top: 16px;">مخزن پروژه: <span class="en-font" dir="ltr">https://github.com/PouyaRN/Zheton</span></p>
+  </div>
+</section>
+
+<div class="nav">← / → یا <span class="en-font" dir="ltr">Space</span> برای جابه‌جایی · <span id="n"></span></div>
 <script>
-const s=[...document.querySelectorAll('.slide')];let i=0;
-s.forEach((el,k)=>{const f=document.createElement('div');f.className='foot';f.textContent=(k+1)+' / '+s.length+' · ژتون';el.appendChild(f);});
-function show(){s.forEach((e,k)=>e.classList.toggle('active',k===i));document.getElementById('n').textContent=(i+1)+'/'+s.length;}
-document.addEventListener('keydown',e=>{if(['ArrowLeft',' ','PageDown'].includes(e.key))i=Math.min(i+1,s.length-1);if(['ArrowRight','PageUp','Backspace'].includes(e.key))i=Math.max(i-1,0);show();});
-document.addEventListener('click',()=>{i=Math.min(i+1,s.length-1);show();});
+const slides = [...document.querySelectorAll('.slide')];
+let idx = 0;
+slides.forEach((el, k) => {
+  const f = document.createElement('div');
+  f.className = 'foot';
+  f.innerHTML = '<span>ژتون (<span class="en-font" dir="ltr">Zheton</span>) · ارائهٔ آزمایشگاه مهندسی نرم‌افزار</span><span>اسلاید ' + (k + 1) + ' از ' + slides.length + '</span>';
+  el.appendChild(f);
+});
+function show() {
+  slides.forEach((e, k) => e.classList.toggle('active', k === idx));
+  document.getElementById('n').textContent = (idx + 1) + ' / ' + slides.length;
+}
+document.addEventListener('keydown', e => {
+  if (['ArrowLeft', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); idx = Math.min(idx + 1, slides.length - 1); }
+  if (['ArrowRight', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); idx = Math.max(idx - 1, 0); }
+  show();
+});
+document.addEventListener('click', () => { idx = Math.min(idx + 1, slides.length - 1); show(); });
 show();
 </script>
 </body>
