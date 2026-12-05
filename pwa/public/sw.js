@@ -10,11 +10,11 @@
  * is exactly why the Android app is the household's sensor and this is the companion.
  */
 
-const SHELL = 'muchtoman-shell-v1';
+const SHELL = 'zheton-shell-v2';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(SHELL).then((cache) => cache.addAll(['/', '/manifest.webmanifest'])),
+    caches.open(SHELL).then((cache) => cache.addAll(['./', './manifest.webmanifest'])),
   );
   self.skipWaiting();
 });
@@ -52,7 +52,7 @@ self.addEventListener('fetch', (event) => {
         if (cached) return cached;
         // A navigation with nothing cached still gets the shell rather than a browser error.
         if (request.mode === 'navigate') {
-          const shell = await caches.match('/');
+          const shell = await caches.match('./');
           if (shell) return shell;
         }
         return new Response('آفلاین', { status: 503, headers: { 'content-type': 'text/plain; charset=utf-8' } });
@@ -77,5 +77,5 @@ self.addEventListener('push', (event) => {
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  event.waitUntil(self.clients.openWindow('/'));
+  event.waitUntil(self.clients.openWindow('./'));
 });

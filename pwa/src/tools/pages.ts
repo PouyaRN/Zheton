@@ -20,7 +20,7 @@ import {
 } from './calc';
 import { cpiIndex, cpiYears, isEstimatedYear } from './cpi';
 import { COIN_PRESETS, coinPreset } from './coins';
-import { TOOLS, TOOLS_INDEX_META, toolById } from './meta';
+import { TOOLS, TOOLS_INDEX_META, siteBasePrefix, toolById } from './meta';
 import type { ToolMeta } from './meta';
 import { cachedRates, fetchRates, GOLD_18_RATE_KEY, rateToman, ratesUpdatedLabel } from './rates';
 import type { RateSnapshot } from './rates';
@@ -44,10 +44,11 @@ const YEAR_LABEL = (year: number): string =>
   `${faYear(year)}${isEstimatedYear(year) ? ' (تقریبی)' : ''}`;
 
 function pageShell(tool: ToolMeta, body: string): HTMLElement {
+  const base = siteBasePrefix();
   return el(`
     <div>
       <header class="hero tool-hero">
-        <a class="crumb" href="/tools/">← همهٔ ماشین‌حساب‌ها</a>
+        <a class="crumb" href="${base}/tools/">← همهٔ ماشین‌حساب‌ها</a>
         <h1>${escape(tool.heading)}</h1>
         <p class="hero-label">${escape(tool.lead)}</p>
       </header>
@@ -697,11 +698,12 @@ export function renderGhast(root: HTMLElement): void {
 // ───────────────────────── index / 404 ─────────────────────────
 
 export function renderToolsIndex(root: HTMLElement): void {
+  const base = siteBasePrefix();
   root.replaceChildren(
     el(`
       <div>
         <header class="hero tool-hero">
-          <a class="crumb" href="/">ژتون</a>
+          <a class="crumb" href="${base}/">ژتون</a>
           <h1>${escape(TOOLS_INDEX_META.heading)}</h1>
           <p class="hero-label">${escape(TOOLS_INDEX_META.lead)}</p>
         </header>
@@ -709,7 +711,7 @@ export function renderToolsIndex(root: HTMLElement): void {
           <div class="tools-grid">
             ${TOOLS.map(
               (tool) => `
-              <a class="tool-card" href="${tool.href}">
+              <a class="tool-card" href="${base}${tool.href}">
                 <span class="tool-card-body">
                   <span class="tool-card-title">${escape(tool.heading)}</span>
                   <span class="muted">${escape(tool.blurb)}</span>
@@ -729,16 +731,17 @@ export function renderToolsIndex(root: HTMLElement): void {
 }
 
 export function renderToolsNotFound(root: HTMLElement): void {
+  const base = siteBasePrefix();
   root.replaceChildren(
     el(`
       <div>
         <header class="hero tool-hero">
-          <a class="crumb" href="/">ژتون</a>
+          <a class="crumb" href="${base}/">ژتون</a>
           <h1>این صفحه پیدا نشد</h1>
           <p class="hero-label">نشانی اشتباه است یا این ماشین‌حساب هنوز ساخته نشده.</p>
         </header>
         <div class="page stack">
-          <a class="panel tools-entry" href="/tools/">
+          <a class="panel tools-entry" href="${base}/tools/">
             <span class="tools-entry-body">
               <strong>همهٔ ماشین‌حساب‌ها</strong>
               <span class="muted">هفت ابزار مالی</span>

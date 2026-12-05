@@ -120,8 +120,16 @@ export type ToolsRoute =
   | { kind: 'tool'; tool: ToolMeta }
   | { kind: 'not-found' };
 
+/** Returns '/Zheton' when hosted on GitHub Pages project subpath, or '' at origin root. */
+export function siteBasePrefix(
+  pathname: string = typeof window !== 'undefined' ? window.location.pathname : '/',
+): string {
+  return /^\/zheton(?=\/|$)/i.test(pathname) ? '/Zheton' : '';
+}
+
 export function toolsRoute(pathname: string): ToolsRoute | null {
   let path = pathname.split(/[?#]/, 1)[0] ?? '';
+  path = path.replace(/^\/zheton(?=\/|$)/i, '') || '/';
   if (path.length > 1) path = path.replace(/\/+$/, '');
   if (path !== '/tools' && !path.startsWith('/tools/')) return null;
   if (path === '/tools') return { kind: 'index' };

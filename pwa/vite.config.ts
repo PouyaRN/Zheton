@@ -21,6 +21,7 @@ const TOOL_PAGES = [
 ] as const;
 
 export default defineConfig({
+  base: './',
   plugins: [react()],
   server: {
     host: '0.0.0.0',

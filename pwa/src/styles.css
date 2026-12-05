@@ -6,7 +6,7 @@
  */
 @font-face {
   font-family: Modam;
-  src: url('/modam.woff2') format('woff2');
+  src: url('./assets/modam.woff2') format('woff2');
   font-weight: 200 900;
   font-stretch: 70% 100%;
   font-display: swap;
