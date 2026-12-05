@@ -54,6 +54,8 @@ export interface ParsedCoinGecko {
 
 export const PLAUSIBLE_USD_TOMAN = { min: 20_000, max: 2_000_000 } as const;
 
+export const VALID_COIN_ID_RE = /^[a-z0-9_]+$/;
+
 export const RESERVED_ASSET_IDS = new Set([
   'toman',
   'bank',

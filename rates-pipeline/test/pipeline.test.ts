@@ -127,12 +127,29 @@ describe('Rates Pipeline — Upstream Source Parsers', () => {
         image: 'https://coin-images.coingecko.com/coins/images/325/large/Tether.png',
         sparkline_in_7d: { price: [1, 1, 1, 1, 1, 1, 1] },
       },
+      {
+        id: 'binance-life-meme',
+        symbol: '币安人生',
+        name: 'Binance Life',
+        current_price: 0.12,
+        price_change_percentage_24h: 5.0,
+      },
+      {
+        id: 'bridged-usdc',
+        symbol: 'usdc.e',
+        name: 'Bridged USDC',
+        current_price: 1.0,
+        price_change_percentage_24h: 0.0,
+      },
     ];
     const parsed = parseCoinGeckoMarkets(raw);
     expect(parsed.usd.btc).toBe(87150);
     expect(parsed.sparklinesUsd.btc).toHaveLength(7);
     expect(parsed.coins[0].id).toBe('btc');
     expect(parsed.coins[0].name).toBe('بیت‌کوین');
+    expect(parsed.coins.map((c) => c.id)).toEqual(['btc', 'usdt']);
+    expect(parsed.usd['币安人生']).toBeUndefined();
+    expect(parsed.usd['usdc.e']).toBeUndefined();
   });
 
   it('parses Binance USDT tickers and Fawazahmed0 USD forex rates', () => {

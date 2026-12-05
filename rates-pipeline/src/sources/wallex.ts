@@ -1,4 +1,4 @@
-import { type ParsedTomanCrypto, RESERVED_ASSET_IDS, parseFiniteNumber, parsePositiveNumber } from '../types.ts';
+import { type ParsedTomanCrypto, RESERVED_ASSET_IDS, VALID_COIN_ID_RE, parseFiniteNumber, parsePositiveNumber } from '../types.ts';
 
 /**
  * Pure parser for Wallex `/v1/markets` response.
@@ -24,7 +24,7 @@ export function parseWallexMarkets(data: unknown): ParsedTomanCrypto {
     if (rawMarket == null || typeof rawMarket !== 'object') continue;
     const market = rawMarket as Record<string, unknown>;
     const baseAsset = String(market.baseAsset ?? marketKey.slice(0, -3)).toLowerCase();
-    if (!baseAsset || RESERVED_ASSET_IDS.has(baseAsset)) continue;
+    if (!baseAsset || !VALID_COIN_ID_RE.test(baseAsset) || RESERVED_ASSET_IDS.has(baseAsset)) continue;
 
     const stats = (market.stats ?? {}) as Record<string, unknown>;
     const lastPrice = parsePositiveNumber(stats.lastPrice ?? market.price);

@@ -2,6 +2,7 @@ import {
   type Coin,
   type ParsedCoinGecko,
   RESERVED_ASSET_IDS,
+  VALID_COIN_ID_RE,
   type WalletOption,
   parseFiniteNumber,
   parsePositiveNumber,
@@ -90,7 +91,7 @@ export function parseCoinGeckoMarkets(
     const id = String(rec.symbol ?? '').trim().toLowerCase();
     const geckoId = String(rec.id ?? '').trim();
     const price = parsePositiveNumber(rec.current_price);
-    if (!id || !geckoId || price == null || RESERVED_ASSET_IDS.has(id)) continue;
+    if (!id || !VALID_COIN_ID_RE.test(id) || !geckoId || price == null || RESERVED_ASSET_IDS.has(id)) continue;
     if (id in usd) continue;
 
     usd[id] = price;

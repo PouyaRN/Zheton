@@ -1,4 +1,4 @@
-import { RESERVED_ASSET_IDS, parsePositiveNumber } from '../types.ts';
+import { RESERVED_ASSET_IDS, VALID_COIN_ID_RE, parsePositiveNumber } from '../types.ts';
 
 export function parseBinanceVisionTickers(data: unknown): Record<string, number> {
   if (!Array.isArray(data)) throw new Error('Invalid Binance ticker payload');
@@ -9,7 +9,7 @@ export function parseBinanceVisionTickers(data: unknown): Record<string, number>
     const symbol = String(rec.symbol ?? '');
     if (!symbol.endsWith('USDT')) continue;
     const id = symbol.slice(0, -4).toLowerCase();
-    if (!id || RESERVED_ASSET_IDS.has(id)) continue;
+    if (!id || !VALID_COIN_ID_RE.test(id) || RESERVED_ASSET_IDS.has(id)) continue;
     const price = parsePositiveNumber(rec.price);
     if (price != null) usd[id] = price;
   }

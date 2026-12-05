@@ -1,10 +1,11 @@
-import type {
-  Coin,
-  ParsedCoinGecko,
-  ParsedFiatGold,
-  ParsedTomanCrypto,
-  RatesPayload,
-  ReleaseInfo,
+import {
+  type Coin,
+  type ParsedCoinGecko,
+  type ParsedFiatGold,
+  type ParsedTomanCrypto,
+  type RatesPayload,
+  type ReleaseInfo,
+  VALID_COIN_ID_RE,
 } from './types.ts';
 import {
   crossCheckUsdAgainstUsdt,
@@ -371,6 +372,7 @@ export function mergeRatesSources(inputs: MergeInputs): RatesPayload {
   const coinMap = new Map<string, Coin>();
   if (coingecko?.coins) {
     for (const c of coingecko.coins) {
+      if (!c.id || !VALID_COIN_ID_RE.test(c.id)) continue;
       const faFromWallex = wallex?.namesFa?.[c.id];
       coinMap.set(c.id, {
         ...c,
@@ -380,6 +382,7 @@ export function mergeRatesSources(inputs: MergeInputs): RatesPayload {
   }
   if (previous?.coins) {
     for (const c of previous.coins) {
+      if (!c.id || !VALID_COIN_ID_RE.test(c.id)) continue;
       if (!coinMap.has(c.id)) {
         coinMap.set(c.id, c);
       }
