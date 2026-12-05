@@ -399,8 +399,9 @@ export function mergeRatesSources(inputs: MergeInputs): RatesPayload {
     }
   }
 
-  const allFresh = Object.values(stale).every((v) => !v);
-  const updatedAt = allFresh || !previous?.updatedAt ? nowSec : previous.updatedAt;
+  const coreKeys = ['usd', 'gold18', 'coin_emami', 'usdt'] as const;
+  const coreFresh = coreKeys.every((k) => !stale[k]);
+  const updatedAt = coreFresh || !previous?.updatedAt ? nowSec : previous.updatedAt;
 
   return {
     schema: 1,
