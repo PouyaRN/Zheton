@@ -4,6 +4,20 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.3.1] - 2026-12-05
+
+### Fixed
+
+- Replaced placeholder text/dot symbols (`⌂`, `◔`, `•`, `◎`, `⌗`, `≡`, `▲`, `Au`) across Android Compose screens (`LitheShell.kt`, `ReportsUi.kt`, `UiIntelligence.kt`) with 12 bundled offline `VectorDrawable` icons (`ic_nav_*`, `ic_action_*`, `ic_ui_*`) and asset vector badges in Market Pulse.
+- Fixed live Emami Coin rate lookup (`coin_emami`) and ETF rate keys (`etf_ayar`, `etf_afra`) in Android `LitheShell.kt` Market Pulse.
+- Fixed GitHub Pages blank white screen on `https://pouyarn.github.io/Zheton/` by configuring relative `base: './'` in `pwa/vite.config.ts`, bundling `modam.woff2` relative to CSS, making `manifest.webmanifest` and `sw.js` (`zheton-shell-v2`) subpath-safe, and supporting `/Zheton/tools/*` in the calculators router.
+- Filtered non-ASCII and non-alphanumeric upstream coin IDs (`VALID_COIN_ID_RE`) in `rates-pipeline` to prevent CoinGecko meme coins from breaking scheduled rate updates, and advanced `updatedAt` whenever core fiat/gold/USDT rates are fresh.
+- Replaced CSP-blocked external Mascot image in PWA Analytics with an offline SVG icon and recaptured all 7 README screenshots at 2x resolution without cropping.
+
+### Security
+
+- Patched critical and high transitive npm vulnerabilities (`cross-spawn`, `ws`, `qs`, `uuid`) via workspace `overrides` in root `package.json`, eliminating all critical and production Dependabot alerts.
+
 ## [1.3.0] - 2026-11-18
 
 ### Added
