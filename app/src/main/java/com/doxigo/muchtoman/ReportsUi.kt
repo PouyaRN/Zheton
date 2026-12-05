@@ -29,6 +29,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.doxigo.muchtoman.ui.components.FilterChip
 import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -50,6 +51,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -567,7 +569,12 @@ private fun ExecutiveCashFlowCard(
                     .padding(horizontal = Space.m, vertical = Space.s),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("•", fontSize = 18.sp, fontWeight = FontWeight.Black, color = Hero.gold, modifier = Modifier.padding(end = Space.s))
+                Icon(
+                    painter = painterResource(R.drawable.ic_ui_sparkle),
+                    contentDescription = null,
+                    tint = Hero.gold,
+                    modifier = Modifier.padding(end = Space.s).size(18.dp),
+                )
                 Column(Modifier.weight(1f)) {
                     Text(
                         "سرعت خرج‌کرد روزانه",
@@ -644,7 +651,12 @@ private fun IdleCashSweepCard(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Text("•", fontSize = 18.sp, fontWeight = FontWeight.Black, color = Hero.gold)
+                    Icon(
+                        painter = painterResource(R.drawable.ic_ui_trend_up),
+                        contentDescription = null,
+                        tint = Hero.gold,
+                        modifier = Modifier.size(18.dp),
+                    )
                     Text(
                         "هشدار انتقال نقدینگی مازاد (Sweep)",
                         fontSize = 15.sp,
@@ -1044,7 +1056,12 @@ fun OpportunityCostSimulatorCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("•", fontSize = 18.sp, fontWeight = FontWeight.Black, color = Hero.gold, modifier = Modifier.padding(end = Space.s))
+                    Icon(
+                    painter = painterResource(R.drawable.ic_ui_sparkle),
+                    contentDescription = null,
+                    tint = Hero.gold,
+                    modifier = Modifier.padding(end = Space.s).size(18.dp),
+                )
                     Column {
                         Text(
                             "شبیه‌ساز معکوس هزینه فرصت",
@@ -1197,7 +1214,12 @@ private fun BankFeesCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("•", fontSize = 18.sp, fontWeight = FontWeight.Black, color = Hero.gold, modifier = Modifier.padding(end = Space.s))
+                    Icon(
+                    painter = painterResource(R.drawable.ic_ui_sparkle),
+                    contentDescription = null,
+                    tint = Hero.gold,
+                    modifier = Modifier.padding(end = Space.s).size(18.dp),
+                )
                     Column {
                         Text(
                             "کارمزدها و اصطکاک بانکی",
@@ -1754,7 +1776,12 @@ fun FinancialDecisionEngineCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("•", fontSize = 16.sp, fontWeight = FontWeight.Black, color = Hero.gold)
+                    Icon(
+                        painter = painterResource(R.drawable.ic_ui_sparkle),
+                        contentDescription = null,
+                        tint = Hero.gold,
+                        modifier = Modifier.size(16.dp),
+                    )
                     Spacer(Modifier.width(Space.s))
                     Text(
                         "دست‌فرمان خرج و تاب‌آوری",

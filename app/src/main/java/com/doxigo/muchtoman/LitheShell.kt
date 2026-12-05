@@ -1,12 +1,14 @@
 package com.doxigo.muchtoman
 
 import android.widget.Toast
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -90,6 +92,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -222,7 +225,7 @@ fun LitheShell(
         val eff = state.effective
         listOf(
             LitheMarketRow("gold18", "طلا ۱۸ عیار", "هر گرم طلای ۱۸ عیار", "gold", (eff["gold18"] ?: 6_540_000.0).roundToLong(), 1.8, 0xFFF59E0B),
-            LitheMarketRow("coin", "سکه امامی", "سکه تمام طرح جدید", "coin", (eff["coin"] ?: 74_800_000.0).roundToLong(), 2.4, 0xFFD97706),
+            LitheMarketRow("coin_emami", "سکه امامی", "سکه تمام طرح جدید", "coin", (eff["coin_emami"] ?: eff["coin"] ?: 74_800_000.0).roundToLong(), 2.4, 0xFFD97706),
             LitheMarketRow("coin_bahar", "سکه بهار آزادی", "طرح قدیم بانکی", "coin", (eff["coin_bahar"] ?: 71_200_000.0).roundToLong(), 1.9, 0xFFD97706),
             LitheMarketRow("coin_nim", "نیم‌سکه", "نیم‌سکه بهار آزادی", "coin", (eff["coin_nim"] ?: 42_600_000.0).roundToLong(), 1.5, 0xFFF59E0B),
             LitheMarketRow("coin_rob", "ربع‌سکه", "ربع‌سکه بانکی", "coin", (eff["coin_rob"] ?: 24_900_000.0).roundToLong(), -0.6, 0xFFF59E0B),
@@ -230,8 +233,8 @@ fun LitheShell(
             LitheMarketRow("usd", "دلار آزاد", "نرخ بازار فردوسی", "fx", (eff["usd"] ?: 89_100.0).roundToLong(), 0.7, 0xFF2563EB),
             LitheMarketRow("eur", "یورو", "نرخ بازار آزاد", "fx", (eff["eur"] ?: 96_800.0).roundToLong(), 0.4, 0xFF3B82F6),
             LitheMarketRow("btc", "بیت‌کوین (BTC)", "رمزارز جهانی به تومان", "crypto", (eff["btc"] ?: 7_850_000_000.0).roundToLong(), 3.2, 0xFFF97316),
-            LitheMarketRow("ayar", "صندوق طلای عیار", "ETF پشتوانه طلا", "fund", 18_450L, 2.1, 0xFFEAB308),
-            LitheMarketRow("afra", "صندوق درآمد ثابت افرا", "سود روزشمار ۳۰٪", "fund", 12_920L, 0.1, 0xFF10B981),
+            LitheMarketRow("etf_ayar", "صندوق طلای عیار", "ETF پشتوانه طلا", "fund", (eff["etf_ayar"] ?: 18_450.0).roundToLong(), 2.1, 0xFFEAB308),
+            LitheMarketRow("etf_afra", "صندوق درآمد ثابت افرا", "سود روزشمار ۳۰٪", "fund", (eff["etf_afra"] ?: 12_920.0).roundToLong(), 0.1, 0xFF10B981),
         )
     }
 
@@ -784,7 +787,7 @@ private fun LitheTopHeader(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.Star,
+                        painter = painterResource(R.drawable.ic_ui_sparkle),
                         contentDescription = null,
                         tint = Color(0xFF2563EB),
                         modifier = Modifier.size(16.dp),
@@ -967,7 +970,7 @@ private fun DashboardHeroBalanceCard(
             ) {
                 HeroActionButton(
                     label = "واریز",
-                    symbol = "↙",
+                    iconRes = R.drawable.ic_action_deposit,
                     filled = true,
                     onClick = onDeposit,
                     modifier = Modifier
@@ -976,7 +979,7 @@ private fun DashboardHeroBalanceCard(
                 )
                 HeroActionButton(
                     label = "ثبت تراکنش",
-                    symbol = "+",
+                    iconRes = R.drawable.ic_action_expense,
                     filled = false,
                     onClick = onExpense,
                     modifier = Modifier
@@ -985,7 +988,7 @@ private fun DashboardHeroBalanceCard(
                 )
                 HeroActionButton(
                     label = "انتقال",
-                    symbol = "⇄",
+                    iconRes = R.drawable.ic_action_transfer,
                     filled = false,
                     onClick = onTransfer,
                     modifier = Modifier
@@ -994,7 +997,7 @@ private fun DashboardHeroBalanceCard(
                 )
                 HeroActionButton(
                     label = "اسکن قبض",
-                    symbol = "⌗",
+                    iconRes = R.drawable.ic_action_scan,
                     filled = false,
                     onClick = onScanSms,
                     modifier = Modifier
@@ -1009,7 +1012,7 @@ private fun DashboardHeroBalanceCard(
 @Composable
 private fun HeroActionButton(
     label: String,
-    symbol: String,
+    @DrawableRes iconRes: Int,
     filled: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -1024,13 +1027,13 @@ private fun HeroActionButton(
         Column(
             modifier = Modifier.padding(vertical = 12.dp, horizontal = 4.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Text(
-                text = symbol,
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Black,
-                color = if (filled) t.onPrimaryAction else t.ink,
+            Icon(
+                painter = painterResource(iconRes),
+                contentDescription = label,
+                tint = if (filled) t.onPrimaryAction else t.ink,
+                modifier = Modifier.size(20.dp),
             )
             Text(
                 text = label,
@@ -1130,7 +1133,12 @@ private fun DashboardSplitBentoRow(
                             .background(Color(0xFFEA5C3C).copy(alpha = 0.12f)),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Text("•", fontSize = 16.sp, fontWeight = FontWeight.Black, color = Hero.gold)
+                        Icon(
+                            painter = painterResource(R.drawable.ic_nav_commitments),
+                            contentDescription = null,
+                            tint = Color(0xFFEA5C3C),
+                            modifier = Modifier.size(19.dp),
+                        )
                     }
                     Surface(
                         shape = RoundedCornerShape(999.dp),
@@ -1193,7 +1201,12 @@ private fun DashboardSmartInsightBanner(
                 modifier = Modifier.size(40.dp),
             ) {
                 Box(contentAlignment = Alignment.Center) {
-                    Text("•", color = Color.White, fontWeight = FontWeight.Black, fontSize = 16.sp)
+                    Icon(
+                        painter = painterResource(R.drawable.ic_ui_sparkle),
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(20.dp),
+                    )
                 }
             }
             Column(modifier = Modifier.weight(1f)) {
@@ -1297,18 +1310,24 @@ private fun DashboardMarketRibbon(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                             ) {
+                                val marketKind = when (item.category) {
+                                    "gold" -> Kind.GOLD
+                                    "coin" -> Kind.COIN
+                                    "fx" -> Kind.FIAT
+                                    "fund" -> Kind.STOCK
+                                    else -> Kind.CRYPTO
+                                }
                                 Box(
                                     modifier = Modifier
-                                        .size(24.dp)
+                                        .size(26.dp)
                                         .clip(CircleShape)
                                         .background(Color(item.badgeColorHex).copy(alpha = 0.16f)),
                                     contentAlignment = Alignment.Center,
                                 ) {
-                                    Text(
-                                        text = item.nameFa.take(1),
-                                        style = MaterialTheme.typography.labelSmall,
-                                        fontWeight = FontWeight.Black,
-                                        color = Color(item.badgeColorHex),
+                                    Image(
+                                        painter = painterResource(assetGlyphById(item.id, marketKind)),
+                                        contentDescription = item.nameFa,
+                                        modifier = Modifier.size(17.dp),
                                     )
                                 }
                                 Text(
@@ -1465,11 +1484,11 @@ private fun LitheTransactionRowItem(
                     .background(badgeColor.copy(alpha = 0.12f)),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(
-                    text = if (isIncome) "↙" else "↗",
-                    color = badgeColor,
-                    fontWeight = FontWeight.Black,
-                    fontSize = 16.sp,
+                Icon(
+                    painter = painterResource(if (isIncome) R.drawable.ic_ui_arrow_in else R.drawable.ic_ui_arrow_out),
+                    contentDescription = null,
+                    tint = badgeColor,
+                    modifier = Modifier.size(20.dp),
                 )
             }
             Column {
@@ -1783,7 +1802,12 @@ private fun AnalyticsBehavioralInsightCard(
                 modifier = Modifier.size(38.dp),
             ) {
                 Box(contentAlignment = Alignment.Center) {
-                    Text("•", fontSize = 16.sp, fontWeight = FontWeight.Black, color = Hero.gold)
+                    Icon(
+                        painter = painterResource(R.drawable.ic_ui_sparkle),
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(19.dp),
+                    )
                 }
             }
             Column(modifier = Modifier.weight(1f)) {
@@ -2456,7 +2480,12 @@ private fun CommitmentsStreamList(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
-                        Text("≡", fontSize = 24.sp, fontWeight = FontWeight.Black, color = Hero.gold)
+                        Icon(
+                            painter = painterResource(R.drawable.ic_nav_commitments),
+                            contentDescription = null,
+                            tint = Hero.gold,
+                            modifier = Modifier.size(32.dp),
+                        )
                         Text(
                             text = if (filter == "loans") "هیچ وام فعالی ثبت نشده است" else if (filter == "cheques") "هیچ چک صیادی ثبت نشده است" else "هیچ قسط، وام یا چکی ثبت نشده است",
                             style = MaterialTheme.typography.bodyMedium,
@@ -2902,7 +2931,12 @@ private fun GoalsMicroSavingsPod(
                             .background(Color(0xFF10B981).copy(alpha = 0.14f)),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Text("Au", fontSize = 13.sp, fontWeight = FontWeight.Black, color = Hero.gold)
+                        Icon(
+                            painter = painterResource(R.drawable.ic_nav_goals),
+                            contentDescription = null,
+                            tint = Color(0xFF10B981),
+                            modifier = Modifier.size(22.dp),
+                        )
                     }
                     Column {
                         Text(
@@ -3277,14 +3311,14 @@ private fun LitheFloatingDock(
             // Tab 1: خانه
             LitheDockTabItem(
                 tab = LitheTab.DASHBOARD,
-                symbol = "⌂",
+                iconRes = R.drawable.ic_nav_dashboard,
                 selected = activeTab == LitheTab.DASHBOARD,
                 onClick = { onSelectTab(LitheTab.DASHBOARD) },
             )
             // Tab 2: تحلیل
             LitheDockTabItem(
                 tab = LitheTab.ANALYTICS,
-                symbol = "◔",
+                iconRes = R.drawable.ic_nav_analytics,
                 selected = activeTab == LitheTab.ANALYTICS,
                 onClick = { onSelectTab(LitheTab.ANALYTICS) },
             )
@@ -3312,14 +3346,14 @@ private fun LitheFloatingDock(
             // Tab 3: اقساط
             LitheDockTabItem(
                 tab = LitheTab.COMMITMENTS,
-                symbol = "•",
+                iconRes = R.drawable.ic_nav_commitments,
                 selected = activeTab == LitheTab.COMMITMENTS,
                 onClick = { onSelectTab(LitheTab.COMMITMENTS) },
             )
             // Tab 4: اهداف
             LitheDockTabItem(
                 tab = LitheTab.GOALS,
-                symbol = "◎",
+                iconRes = R.drawable.ic_nav_goals,
                 selected = activeTab == LitheTab.GOALS,
                 onClick = { onSelectTab(LitheTab.GOALS) },
             )
@@ -3330,7 +3364,7 @@ private fun LitheFloatingDock(
 @Composable
 private fun LitheDockTabItem(
     tab: LitheTab,
-    symbol: String,
+    @DrawableRes iconRes: Int,
     selected: Boolean,
     onClick: () -> Unit,
 ) {
@@ -3340,15 +3374,16 @@ private fun LitheDockTabItem(
         modifier = Modifier
             .clip(RoundedCornerShape(999.dp))
             .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 6.dp)
+            .padding(horizontal = 12.dp, vertical = 6.dp)
             .testTag("dock_tab_${tab.id}"),
         horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(3.dp),
     ) {
-        Text(
-            text = symbol,
-            fontSize = 17.sp,
-            fontWeight = FontWeight.Black,
-            color = if (selected) activeColor else t.muted,
+        Icon(
+            painter = painterResource(iconRes),
+            contentDescription = tab.labelFa,
+            tint = if (selected) activeColor else t.muted,
+            modifier = Modifier.size(22.dp),
         )
         Text(
             text = tab.labelFa,
@@ -3497,9 +3532,34 @@ private fun LitheLiveMarketBottomSheet(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Column {
-                                Text(row.nameFa, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, color = t.ink)
-                                Text(row.subtitleFa, style = MaterialTheme.typography.labelSmall, color = t.muted)
+                            val rowKind = when (row.category) {
+                                "gold" -> Kind.GOLD
+                                "coin" -> Kind.COIN
+                                "fx" -> Kind.FIAT
+                                "fund" -> Kind.STOCK
+                                else -> Kind.CRYPTO
+                            }
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(34.dp)
+                                        .clip(CircleShape)
+                                        .background(Color(row.badgeColorHex).copy(alpha = 0.16f)),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    Image(
+                                        painter = painterResource(assetGlyphById(row.id, rowKind)),
+                                        contentDescription = row.nameFa,
+                                        modifier = Modifier.size(20.dp),
+                                    )
+                                }
+                                Column {
+                                    Text(row.nameFa, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, color = t.ink)
+                                    Text(row.subtitleFa, style = MaterialTheme.typography.labelSmall, color = t.muted)
+                                }
                             }
                             Column(horizontalAlignment = Alignment.End) {
                                 Text("${faNumber(row.priceToman)} تومان", style = figureStyle(t.ink, FontWeight.Black).copy(fontSize = 15.sp))

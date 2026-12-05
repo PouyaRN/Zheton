@@ -50,6 +50,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -94,7 +95,12 @@ internal fun CompactFinancialHealthBanner(
                         .background(Hero.gold.copy(alpha = 0.18f)),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text("▲", fontSize = 14.sp, fontWeight = FontWeight.Black, color = Hero.mint)
+                    Icon(
+                    painter = painterResource(R.drawable.ic_ui_trend_up),
+                    contentDescription = null,
+                    tint = Hero.mint,
+                    modifier = Modifier.size(16.dp),
+                )
                 }
                 Column {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -373,7 +379,12 @@ internal fun HomeFinancialExecutiveDeck(
                 .padding(horizontal = Space.m, vertical = Space.s),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text("▲", fontSize = 15.sp, fontWeight = FontWeight.Black, color = Hero.mint, modifier = Modifier.padding(end = Space.s))
+            Icon(
+                painter = painterResource(R.drawable.ic_ui_trend_up),
+                contentDescription = null,
+                tint = Hero.mint,
+                modifier = Modifier.padding(end = Space.s).size(16.dp),
+            )
             Column(Modifier.weight(1f)) {
                 Text(
                     advice.headlineFa,
@@ -966,7 +977,12 @@ internal fun WishlistSheet(
                     .padding(Space.m),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("•", fontSize = 20.sp, fontWeight = FontWeight.Black, color = Hero.mint, modifier = Modifier.padding(end = Space.s))
+                    Icon(
+                        painter = painterResource(R.drawable.ic_ui_sparkle),
+                        contentDescription = null,
+                        tint = Hero.mint,
+                        modifier = Modifier.padding(end = Space.s).size(18.dp),
+                    )
                     Column {
                         Text(
                             "صرفه‌جویی با منصرف شدن از خریدهای هیجانی:",
@@ -1225,7 +1241,12 @@ internal fun WealthDefenseAdvisorCard(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(Space.xs),
             ) {
-                Text("▲", fontSize = 14.sp, fontWeight = FontWeight.Black, color = Hero.mint)
+                Icon(
+                    painter = painterResource(R.drawable.ic_ui_trend_up),
+                    contentDescription = null,
+                    tint = Hero.mint,
+                    modifier = Modifier.size(16.dp),
+                )
                 Text(
                     "دستیار ضد تورم و خرید بهینه",
                     fontWeight = FontWeight.Bold,
@@ -1364,7 +1385,12 @@ internal fun WealthDefenseAdvisorCard(
                     .padding(Space.xs),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("•", fontSize = 12.sp, fontWeight = FontWeight.Black, color = Hero.gold, modifier = Modifier.padding(end = 4.dp))
+                Icon(
+                    painter = painterResource(R.drawable.ic_ui_sparkle),
+                    contentDescription = null,
+                    tint = Hero.gold,
+                    modifier = Modifier.padding(end = 4.dp).size(14.dp),
+                )
                 Text(
                     reContext,
                     fontSize = 10.sp,
