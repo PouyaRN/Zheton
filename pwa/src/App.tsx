@@ -1267,12 +1267,8 @@ export default function App() {
                     </h2>
                   </div>
                 </div>
-                <div className="w-12 h-12 rounded-full overflow-hidden shrink-0 bg-surface-container-low flex items-center justify-center">
-                  <img
-                    className="w-full h-full object-cover"
-                    alt="Mascot"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAb_71ZsS4ZUDedOygZkM_099G0-bwS4KVR3Vugrc5XJa1WK_oz5c3oH6Vd0ljdmF4auRvA6iqAWuFS2qSYCzl62KRMlAkZrOu7pKkW_j_2r0lCPHmERkPm7BaR-DaxguefdIXW_Dc8fZzcM8jwF5GGWxs6D4FblpYAS66YQFTFqs6FfPg-4-w1y_BodbiEvFATTQPiop_kBQCOCuokpGPDSoLg77veHSBtvbCrJ_9X"
-                  />
+                <div className="w-12 h-12 rounded-full shrink-0 bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                  <Icon name="savings" size={26} />
                 </div>
               </div>
               <p className="text-body-sm text-on-surface-variant leading-relaxed mb-4">
