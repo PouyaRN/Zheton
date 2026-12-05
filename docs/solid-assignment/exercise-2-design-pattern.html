@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تمرین دوم: شناسایی و استفاده از Design Pattern — پروژه «ژتون» (Zheton)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+        @page {
+            size: A4 portrait;
+            margin: 14mm 16mm 14mm 16mm;
+        }
+        body {
+            direction: rtl;
+            text-align: right;
+            font-family: 'IRANYekanX', 'IRANYekanXVF', 'Vazirmatn', Tahoma, sans-serif;
+            font-size: 8.6pt;
+            line-height: 1.55;
+            color: #222222;
+            background: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+        .page {
+            page-break-after: always;
+            position: relative;
+            height: 268mm;
+            max-height: 268mm;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .page:last-child {
+            page-break-after: avoid;
+        }
+        .page-content {
+            flex: 1;
+        }
+        .page-footer {
+            height: 14px;
+            font-size: 9.5pt;
+            font-weight: bold;
+            color: #333333;
+            font-family: 'IRANYekanX', Tahoma, sans-serif;
+            text-align: left;
+            direction: ltr;
+        }
+        .banner {
+            background-color: #1C3553;
+            color: #ffffff;
+            border-radius: 4px;
+            padding: 12px 18px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .banner h1 {
+            margin: 0 0 4px 0;
+            font-size: 13pt;
+            font-weight: bold;
+            color: #ffffff;
+        }
+        .banner h2 {
+            margin: 0 0 5px 0;
+            font-size: 9.3pt;
+            font-weight: normal;
+            color: #E2E8F0;
+        }
+        .banner .meta {
+            margin: 0;
+            font-size: 8pt;
+            color: #CBD5E1;
+        }
+        h1.section-title {
+            color: #1C3553;
+            font-size: 10.5pt;
+            font-weight: bold;
+            margin: 9px 0 5px 0;
+            border-bottom: 1.5pt solid #1C3553;
+            padding-bottom: 3px;
+        }
+        h2.subsection-title {
+            color: #1C3553;
+            font-size: 9pt;
+            font-weight: bold;
+            margin: 6px 0 3px 0;
+        }
+        p {
+            margin: 0 0 5px 0;
+            text-align: justify;
+            font-size: 8.3pt;
+        }
+        .en-font, [dir="ltr"] {
+            direction: ltr;
+            text-align: left;
+            display: inline-block;
+            font-family: Consolas, 'Segoe UI', Tahoma, sans-serif;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 5px 0 8px 0;
+            direction: rtl;
+        }
+        th {
+            background-color: #F8FAFC;
+            color: #1C3553;
+            font-weight: bold;
+            font-size: 8.3pt;
+            padding: 5px 7px;
+            border-top: 1.5pt solid #1C3553;
+            border-bottom: 1pt solid #1C3553;
+            text-align: right;
+        }
+        td {
+            padding: 4.5px 7px;
+            font-size: 7.8pt;
+            line-height: 1.42;
+            border-bottom: 0.5pt solid #E2E8F0;
+            vertical-align: top;
+            text-align: right;
+        }
+        tr:nth-child(even) td {
+            background-color: #FBFBFB;
+        }
+        td.key {
+            font-weight: bold;
+            color: #1C3553;
+        }
+        .code-token {
+            font-family: Consolas, monospace;
+            font-size: 7.4pt;
+            color: #0f2942;
+            background: #f1f5f9;
+            padding: 1px 3px;
+            border-radius: 2px;
+            direction: ltr;
+            unicode-bidi: isolate;
+            font-weight: 600;
+        }
+        .item-list {
+            margin: 0;
+            padding-right: 13px;
+        }
+        .item-list li {
+            margin-bottom: 2px;
+            font-size: 8pt;
+        }
+        .code-box {
+            background: #0F172A;
+            color: #F8FAFC;
+            border-radius: 3px;
+            padding: 6px 8px;
+            font-family: Consolas, monospace;
+            font-size: 6.7pt;
+            direction: ltr;
+            text-align: left;
+            line-height: 1.35;
+            white-space: pre-wrap;
+            word-break: break-word;
+            overflow: hidden;
+        }
+        .code-header {
+            font-size: 7.8pt;
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+        .text-bad { color: #dc2626; }
+        .text-good { color: #16a34a; }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin: 4px 0 7px 0;
+        }
+        .grid-2 > div {
+            min-width: 0;
+        }
+        .diagram-box {
+            border: 0.75pt solid #CBD5E1;
+            background-color: #F8FAFC;
+            border-radius: 4px;
+            padding: 6px;
+            margin: 5px 0 4px 0;
+            text-align: center;
+        }
+        .summary-box {
+            background-color: #F8FAFC;
+            border: 0.5pt solid #CBD5E1;
+            border-right: 3pt solid #1C3553;
+            border-radius: 3px;
+            padding: 6px 10px;
+            font-size: 8pt;
+            margin-top: 7px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body dir="rtl">
+
+    <!-- ==================== PAGE 1 ==================== -->
+    <div class="page">
+        <div class="page-content">
+            <div class="banner">
+                <h1>تمرین دوم: شناسایی و استفاده از الگوی طراحی (Design Pattern)</h1>
+                <h2>تحلیل چالش فیلترکردن تراکنش‌ها و بازآرایی با الگوی ترکیبی (Composite Pattern) در پروژه «ژتون» (Zheton)</h2>
+                <p class="meta">تهیه و تدوین: پویا رئیس‌نسب (Pouya RaisiNasab) &nbsp;|&nbsp; درس آزمایشگاه مهندسی نرم‌افزار &nbsp;|&nbsp; مخزن رسمی گیت‌هاب: <span class="en-font" dir="ltr">github.com/PouyaRN/Zheton</span></p>
+            </div>
+
+            <h1 class="section-title" style="margin-top: 4px;">۱. شناسایی مسئله و چالش طراحی در پروژه</h1>
+            <p>در ماژول جست‌وجو و فیلتر تراکنش‌های مالی پروژه ژتون (فایل <span class="code-token">Filter.kt</span> که در صفحات <span class="code-token">Timeline.kt</span> و <span class="code-token">LedgerScreen.kt</span> مصرف می‌شود)، شروط فیلتر به شکل یک لیست تخت از توکن‌ها (<span class="code-token">List&lt;FilterToken&gt;</span>) مدل‌سازی شده و توسط تابع مرکزی <span class="code-token">matchesFilter</span> ارزیابی می‌گردند. بررسی کد فعلی دو چالش طراحی مهم را آشکار می‌سازد:</p>
+
+            <div class="grid-2">
+                <div>
+                    <ul class="item-list" style="margin-top: 4px;">
+                        <li><strong>محدودیت ترکیب منطقی (فقط <span class="code-token">AND</span> تخت):</strong> تابع <span class="code-token">matchesFilter</span> صرفاً عبارت <span class="code-token">tokens.all { matchesToken(entry, it) }</span> را اجرا می‌کند؛ بنابراین بیان پرس‌وجوهای ترکیبی تودرتو مانند «<em>(بانک ملت <strong>یا</strong> بانک سامان) <strong>و</strong> مبلغ بالای ۵۰۰ هزار تومان</em>» یا نفی یک گروه (<span class="code-token">NOT</span>) غیرممکن است.</li>
+                        <li><strong>شاخه‌بندی تودرتو و شکننده در <span class="code-token">matchesToken</span>:</strong> درون یک <span class="code-token">when (t.field)</span> مرکزی، عملگرهای <span class="code-token">FilterOp</span> مجدداً چک می‌شوند و برای ترکیب‌های نامعتبر (مثل <span class="code-token">REGEX</span> روی دسته‌بندی یا <span class="code-token">GTE</span> روی جهت تراکنش) به صورت موردی <span class="code-token">false</span> برگردانده می‌شود. افزودن فیلد جدید نیازمند تغییر مستقیم همین تابع است.</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="code-header text-bad">بخشی از پیاده‌سازی فعلی در Filter.kt (وابسته به when مرکزی):</div>
+                    <div class="code-box">fun matchesFilter(entry: LedgerEntry, tokens: List&lt;FilterToken&gt;): Boolean =
+    tokens.all { matchesToken(entry, it) }
+
+fun matchesToken(entry: LedgerEntry, t: FilterToken): Boolean {
+    return when (t.field) {
+        FilterField.MERCHANT -&gt; stringToken(entry.txn.merchant, t)
+        FilterField.CATEGORY -&gt; if (t.op == FilterOp.REGEX) false else ...
+        FilterField.DIRECTION -&gt; when (t.op) {
+            FilterOp.GTE, FilterOp.LTE, FilterOp.REGEX -&gt; false
+            ...
+        }
+        FilterField.AMOUNT -&gt; numberToken(entry.txn.amountRial, t)
+        ...
+    }
+}</div>
+                </div>
+            </div>
+
+            <h1 class="section-title">۲. الگوی طراحی پیشنهادی (Design Pattern)</h1>
+            <p>برای رفع این چالش، از <strong>الگوی ترکیبی (<span class="en-font" dir="ltr">Composite Pattern</span>)</strong> از خانواده الگوهای ساختاری (<span class="en-font" dir="ltr">GoF Structural Patterns</span>) استفاده می‌کنیم. در طراحی دامنه‌محور (<span class="en-font" dir="ltr">DDD</span>)، کاربرد این الگو برای ساخت درخت قواعد فیلتر و جست‌وجو با نام <span class="en-font" dir="ltr">Specification Pattern</span> مبتنی بر <span class="en-font" dir="ltr">Composite</span> نیز شناخته می‌شود.</p>
+
+            <h1 class="section-title">۳. دلیل انتخاب الگوی ترکیبی (<span class="en-font" dir="ltr">Composite</span>)</h1>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 28%;">معیار تصمیم‌گیری</th>
+                        <th>دلیل تناسب الگوی Composite با مسئله فیلتر در ژتون</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="key">ساختار درختی ذاتی قوانین</td>
+                        <td>یک فیلتر می‌تواند یک <strong>شرط ساده</strong> (مانند مبلغ یا نام بانک) یا <strong>ترکیبی از چند شرط</strong> (<span class="code-token">AND</span>، <span class="code-token">OR</span>، <span class="code-token">NOT</span>) باشد. الگوی <span class="en-font" dir="ltr">Composite</span> این سلسله‌مراتب درختی را به طور طبیعی مدل‌سازی می‌کند.</td>
+                    </tr>
+                    <tr>
+                        <td class="key">رابط یکنواخت برای کلاینت</td>
+                        <td>صفحه‌های <span class="code-token">Timeline.kt</span> و <span class="code-token">LedgerScreen.kt</span> بدون نیاز به اطلاع از ساده یا مرکب‌بودن فیلتر، صرفاً متد واحد <span class="code-token">matches(entry)</span> را روی ریشه درخت فراخوانی می‌کنند.</td>
+                    </tr>
+                    <tr>
+                        <td class="key">جداسازی منطق هر فیلد</td>
+                        <td>منطق هر فیلد از ساختار <span class="code-token">when</span> مرکزی خارج شده و در کلاس برگ (<span class="en-font" dir="ltr">Leaf</span>) اختصاصی خود کپسوله می‌شود؛ در نتیجه هر کلاس فقط عملگرهای معتبر همان دامنه را می‌پذیرد.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h1 class="section-title">۴. نحوه استفاده — نمودار کلاس (<span class="en-font" dir="ltr">UML Class Diagram</span>)</h1>
+            <div class="diagram-box">
+                <svg viewBox="0 0 740 248" width="100%" height="232" xmlns="http://www.w3.org/2000/svg" style="font-family: Consolas, Tahoma, sans-serif; direction: ltr;">
+                    <defs>
+                        <marker id="realize" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+                            <path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="#1C3553" stroke-width="1.4"/>
+                        </marker>
+                        <marker id="aggregate" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="12" markerHeight="10" orient="auto">
+                            <path d="M 1 5 L 7 1 L 13 5 L 7 9 z" fill="#ffffff" stroke="#1C3553" stroke-width="1.3"/>
+                        </marker>
+                    </defs>
+
+                    <!-- Component Interface -->
+                    <rect x="245" y="8" width="250" height="54" rx="4" fill="#ffffff" stroke="#1C3553" stroke-width="1.5"/>
+                    <rect x="245" y="8" width="250" height="28" rx="4" fill="#1C3553"/>
+                    <text x="370" y="20" text-anchor="middle" fill="#CBD5E1" font-size="8.5">&lt;&lt;interface&gt;&gt;</text>
+                    <text x="370" y="32" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="bold">TransactionFilter</text>
+                    <text x="255" y="52" fill="#0f2942" font-size="9.5">+ matches(entry: LedgerEntry): Boolean</text>
+
+                    <!-- Leaves (Left) -->
+                    <rect x="8" y="110" width="156" height="54" rx="3" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+                    <rect x="8" y="110" width="156" height="20" rx="3" fill="#E2E8F0"/>
+                    <text x="86" y="124" text-anchor="middle" fill="#1C3553" font-size="9.5" font-weight="bold">MerchantFilter (Leaf)</text>
+                    <text x="15" y="142" fill="#334155" font-size="8">- needle: String, isRegex: Bool</text>
+                    <text x="15" y="156" fill="#0f2942" font-size="8">+ matches(entry): Boolean</text>
+
+                    <rect x="174" y="110" width="144" height="54" rx="3" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+                    <rect x="174" y="110" width="144" height="20" rx="3" fill="#E2E8F0"/>
+                    <text x="246" y="124" text-anchor="middle" fill="#1C3553" font-size="9.5" font-weight="bold">BankFilter (Leaf)</text>
+                    <text x="182" y="142" fill="#334155" font-size="8">- bankCode: String</text>
+                    <text x="182" y="156" fill="#0f2942" font-size="8">+ matches(entry): Boolean</text>
+
+                    <rect x="82" y="186" width="166" height="54" rx="3" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+                    <rect x="82" y="186" width="166" height="20" rx="3" fill="#E2E8F0"/>
+                    <text x="165" y="200" text-anchor="middle" fill="#1C3553" font-size="9.5" font-weight="bold">AmountRangeFilter (Leaf)</text>
+                    <text x="90" y="218" fill="#334155" font-size="8">- minRial: Long?, maxRial: Long?</text>
+                    <text x="90" y="232" fill="#0f2942" font-size="8">+ matches(entry): Boolean</text>
+
+                    <!-- Composites (Right) -->
+                    <rect x="358" y="110" width="174" height="54" rx="3" fill="#ffffff" stroke="#1C3553" stroke-width="1.3"/>
+                    <rect x="358" y="110" width="174" height="20" rx="3" fill="#DBEAFE"/>
+                    <text x="445" y="124" text-anchor="middle" fill="#1C3553" font-size="9.5" font-weight="bold">AndFilter (Composite)</text>
+                    <text x="366" y="142" fill="#334155" font-size="8">- children: List&lt;TransactionFilter&gt;</text>
+                    <text x="366" y="156" fill="#0f2942" font-size="8">+ matches(entry): Boolean</text>
+
+                    <rect x="546" y="110" width="174" height="54" rx="3" fill="#ffffff" stroke="#1C3553" stroke-width="1.3"/>
+                    <rect x="546" y="110" width="174" height="20" rx="3" fill="#DBEAFE"/>
+                    <text x="633" y="124" text-anchor="middle" fill="#1C3553" font-size="9.5" font-weight="bold">OrFilter (Composite)</text>
+                    <text x="554" y="142" fill="#334155" font-size="8">- children: List&lt;TransactionFilter&gt;</text>
+                    <text x="554" y="156" fill="#0f2942" font-size="8">+ matches(entry): Boolean</text>
+
+                    <rect x="454" y="186" width="174" height="54" rx="3" fill="#ffffff" stroke="#1C3553" stroke-width="1.3"/>
+                    <rect x="454" y="186" width="174" height="20" rx="3" fill="#DBEAFE"/>
+                    <text x="541" y="200" text-anchor="middle" fill="#1C3553" font-size="9.5" font-weight="bold">NotFilter (Composite)</text>
+                    <text x="462" y="218" fill="#334155" font-size="8">- inner: TransactionFilter</text>
+                    <text x="462" y="232" fill="#0f2942" font-size="8">+ matches(entry): Boolean</text>
+
+                    <!-- Orthogonal Realization lines (dashed, never crossing boxes) -->
+                    <path d="M 86 110 L 86 86 L 370 86 L 370 62" fill="none" stroke="#1C3553" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#realize)"/>
+                    <path d="M 246 110 L 246 86" fill="none" stroke="#1C3553" stroke-width="1.1" stroke-dasharray="4,3"/>
+                    <path d="M 165 186 L 165 174 L 338 174 L 338 86" fill="none" stroke="#1C3553" stroke-width="1.1" stroke-dasharray="4,3"/>
+                    <path d="M 445 110 L 445 86 L 370 86" fill="none" stroke="#1C3553" stroke-width="1.1" stroke-dasharray="4,3"/>
+                    <path d="M 633 110 L 633 86 L 445 86" fill="none" stroke="#1C3553" stroke-width="1.1" stroke-dasharray="4,3"/>
+                    <path d="M 541 186 L 541 174 L 538 174 L 538 86" fill="none" stroke="#1C3553" stroke-width="1.1" stroke-dasharray="4,3"/>
+
+                    <!-- Aggregation link from Composites to TransactionFilter -->
+                    <path d="M 720 137 L 732 137 L 732 35 L 495 35" fill="none" stroke="#1C3553" stroke-width="1.2" marker-start="url(#aggregate)"/>
+                    <text x="726" y="88" fill="#1C3553" font-size="8" text-anchor="end">0..*</text>
+                </svg>
+            </div>
+        </div>
+        <div class="page-footer">1</div>
+    </div>
+
+    <!-- ==================== PAGE 2 ==================== -->
+    <div class="page">
+        <div class="page-content">
+            <h1 class="section-title" style="margin-top: 0;">۴ (ادامه). پیاده‌سازی و شبه‌کد بازآرایی‌شده با الگوی Composite</h1>
+            <p>در ادامه، نحوه پیاده‌سازی رابط مشترک، کلاس‌های برگ (<span class="en-font" dir="ltr">Leaf</span>)، گره‌های ترکیبی (<span class="en-font" dir="ltr">Composite</span>) و نحوه ساخت یک پرس‌وجوی ترکیبی در <span class="code-token">Timeline.kt</span> نمایش داده شده است:</p>
+
+            <div class="grid-2">
+                <div>
+                    <div class="code-header text-good">۱. رابط مشترک و کلاس‌های برگ (Leaf):</div>
+                    <div class="code-box">// رابط مشترک (Component)
+interface TransactionFilter {
+    fun matches(entry: LedgerEntry): Boolean
+}
+
+// برگ ۱: فیلتر نام فروشگاه
+class MerchantFilter(
+    private val needle: String,
+    private val isRegex: Boolean = false
+) : TransactionFilter {
+    override fun matches(entry: LedgerEntry): Boolean {
+        val name = entry.txn.merchant.ifBlank { entry.txn.merchantNorm }
+        return if (isRegex) {
+            runCatching { Regex(needle).containsMatchIn(name) }
+                .getOrDefault(false)
+        } else {
+            name.contains(needle.trim(), ignoreCase = true)
+        }
+    }
+}
+
+// برگ ۲: فیلتر بانک
+class BankFilter(
+    private val bankCode: String
+) : TransactionFilter {
+    override fun matches(entry: LedgerEntry): Boolean =
+        entry.txn.bank == bankCode
+}
+
+// برگ ۳: فیلتر بازه مبلغ (ریال)
+class AmountRangeFilter(
+    private val minRial: Long? = null,
+    private val maxRial: Long? = null
+) : TransactionFilter {
+    override fun matches(entry: LedgerEntry): Boolean {
+        val amount = entry.txn.amountRial ?: return false
+        val okMin = minRial?.let { amount &gt;= it } ?: true
+        val okMax = maxRial?.let { amount &lt;= it } ?: true
+        return okMin &amp;&amp; okMax
+    }
+}</div>
+                </div>
+
+                <div>
+                    <div class="code-header text-good">۲. گره‌های ترکیبی (Composite) و نحوه مصرف:</div>
+                    <div class="code-box">// گره‌های ترکیبی (Composite)
+class AndFilter(
+    private val children: List&lt;TransactionFilter&gt;
+) : TransactionFilter {
+    override fun matches(entry: LedgerEntry): Boolean =
+        children.all { it.matches(entry) }
+}
+
+class OrFilter(
+    private val children: List&lt;TransactionFilter&gt;
+) : TransactionFilter {
+    override fun matches(entry: LedgerEntry): Boolean =
+        children.any { it.matches(entry) }
+}
+
+class NotFilter(
+    private val inner: TransactionFilter
+) : TransactionFilter {
+    override fun matches(entry: LedgerEntry): Boolean =
+        !inner.matches(entry)
+}
+
+// ۳. نحوه استفاده در Timeline / LedgerScreen
+// مثال: (بانک ملت یا سامان) و مبلغ &gt;= ۵۰۰ هزار تومان و بدون «کارمزد»
+val query: TransactionFilter = AndFilter(
+    listOf(
+        OrFilter(listOf(BankFilter("MELLAT"), BankFilter("SAMAN"))),
+        AmountRangeFilter(minRial = 5_000_000L),
+        NotFilter(MerchantFilter("کارمزد"))
+    )
+)
+
+val visibleEntries = allEntries.filter { query.matches(it) }</div>
+                </div>
+            </div>
+
+            <h1 class="section-title">۵. مزایای استفاده از الگو نسبت به طراحی بدون الگو</h1>
+            <p>مقایسه معماری بازآرایی‌شده با الگوی <span class="en-font" dir="ltr">Composite</span> در برابر پیاده‌سازی اولیه (<span class="code-token">List&lt;FilterToken&gt;</span> + <span class="code-token">when</span> مرکزی):</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 24%;">معیار ارزیابی</th>
+                        <th style="width: 38%;">طراحی اولیه (بدون الگو)</th>
+                        <th style="width: 38%;">طراحی با الگوی Composite</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="key">قدرت بیان شرط‌های منطقی</td>
+                        <td>محدود به یک لیست تخت با عملگر <span class="code-token">AND</span>؛ عدم امکان تعریف شرط‌های <span class="code-token">OR</span> گروهی و <span class="code-token">NOT</span> تودرتو.</td>
+                        <td>پشتیبانی از درخت دلخواه و نامحدود از ترکیب‌های <span class="code-token">AND</span>، <span class="code-token">OR</span> و <span class="code-token">NOT</span> بدون تغییر در کد مصرف‌کننده.</td>
+                    </tr>
+                    <tr>
+                        <td class="key">رعایت اصل باز/بسته (<span class="en-font" dir="ltr">OCP</span>)</td>
+                        <td>برای افزودن فیلد جدید (مثل یادداشت یا برچسب)، باید تابع مرکزی <span class="code-token">matchesToken</span> باز و ویرایش شود.</td>
+                        <td>افزودن فیلتر جدید تنها با تعریف یک کلاس جدید که <span class="code-token">TransactionFilter</span> را پیاده‌سازی کند انجام می‌شود.</td>
+                    </tr>
+                    <tr>
+                        <td class="key">امنیت نوع و جلوگیری از خطا</td>
+                        <td>ترکیب‌های نامعتبر (مثل <span class="code-token">REGEX</span> روی دسته‌بندی) در زمان اجرا به صورت پراکنده <span class="code-token">false</span> می‌شوند.</td>
+                        <td>هر کلاس برگ فقط پارامترها و عملگرهای معتبر دامنه خود را در سازنده دریافت می‌کند و حالت نامعتبر ساخته نمی‌شود.</td>
+                    </tr>
+                    <tr>
+                        <td class="key">تست‌پذیری (<span class="en-font" dir="ltr">Unit Testing</span>)</td>
+                        <td>نیاز به تست‌کردن تمام مسیرهای تودرتوی یک تابع مرکزی بزرگ در فایل <span class="code-token">Filter.kt</span>.</td>
+                        <td>هر فیلتر برگ و هر عملگر ترکیبی (<span class="code-token">AndFilter</span>، <span class="code-token">OrFilter</span>، <span class="code-token">NotFilter</span>) به صورت کاملاً ایزوله تست می‌شود.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="summary-box">
+                <strong>جمع‌بندی:</strong> به‌کارگیری الگوی <span class="en-font" dir="ltr">Composite</span> در بخش فیلترهای پروژه ژتون (<span class="code-token">Filter.kt</span>)، ضمن برطرف‌کردن محدودیت ترکیب منطقی <span class="code-token">AND</span> تخت و حذف شرط‌های تودرتوی <span class="code-token">when</span>، زیرساختی توسعه‌پذیر برای جست‌وجوهای پیشرفته مالی در <span class="code-token">Timeline</span> و <span class="code-token">LedgerScreen</span> فراهم می‌کند؛ به‌طوری‌که رابط کاربری همواره با یک قرارداد یکسان (<span class="code-token">TransactionFilter.matches</span>) کار کرده و منطق دامنه با کمترین وابستگی نگهداری می‌شود.
+            </div>
+        </div>
+        <div class="page-footer">2</div>
+    </div>
+
+</body>
+</html>
