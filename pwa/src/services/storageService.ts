@@ -7,8 +7,21 @@ import {
   Transaction,
 } from '../types';
 
+import {
+  clearIdbState,
+  readIdbState,
+  type StoredStateEnvelope,
+  writeIdbState,
+} from '../storage/idbStateStore';
+import {
+  clearOpfsState,
+  readOpfsState,
+  writeOpfsState,
+} from '../storage/opfsMirror';
+
 const STORAGE_KEY = 'zheton_state_v2';
 const LEGACY_STORAGE_KEY = 'chandtoman_state_v1';
+const STATE_META_KEY = 'zheton_state_meta_v2';
 
 export interface AppPersistedState {
   accounts: BankAccount[];
@@ -135,8 +148,27 @@ export function getDemoState(): AppPersistedState {
   };
 }
 
+function readLocalSavedAt(): number {
+  try {
+    if (typeof localStorage === 'undefined' || typeof localStorage.getItem !== 'function') {
+      return 0;
+    }
+    const raw = localStorage.getItem(STATE_META_KEY);
+    if (!raw) return 0;
+    const parsed = JSON.parse(raw) as { savedAt?: unknown };
+    return typeof parsed.savedAt === 'number' && Number.isFinite(parsed.savedAt)
+      ? parsed.savedAt
+      : 0;
+  } catch {
+    return 0;
+  }
+}
+
 export function loadPersistedState(): AppPersistedState {
   try {
+    if (typeof localStorage === 'undefined' || typeof localStorage.getItem !== 'function') {
+      return INITIAL_STATE;
+    }
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
@@ -163,19 +195,92 @@ export function loadPersistedState(): AppPersistedState {
 }
 
 export function savePersistedState(state: AppPersistedState): void {
+  const savedAt = Date.now();
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    if (typeof localStorage !== 'undefined' && typeof localStorage.setItem === 'function') {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      localStorage.setItem(STATE_META_KEY, JSON.stringify({ savedAt }));
+    }
   } catch {
     // Ignore storage quota errors
+  }
+
+  const envelope: StoredStateEnvelope = { savedAt, version: 1, state };
+  void writeIdbState(envelope);
+  void writeOpfsState(envelope);
+}
+
+/**
+ * Reconciles synchronous localStorage state against durable IndexedDB and OPFS snapshots.
+ * Returns a recovered state only when localStorage was evicted or holds an older timestamp;
+ * returns null when localStorage is already authoritative (including externally seeded tests).
+ */
+export async function hydrateDurableState(): Promise<AppPersistedState | null> {
+  try {
+    const hasLocalStorage =
+      typeof localStorage !== 'undefined' && typeof localStorage.getItem === 'function';
+    const rawLocal = hasLocalStorage ? localStorage.getItem(STORAGE_KEY) : null;
+    const localSavedAt = hasLocalStorage ? readLocalSavedAt() : 0;
+
+    const [idbEnv, opfsEnv] = await Promise.all([readIdbState(), readOpfsState()]);
+    const durable = [idbEnv, opfsEnv]
+      .filter((env): env is StoredStateEnvelope => env !== null)
+      .sort((a, b) => b.savedAt - a.savedAt)[0] ?? null;
+
+    if (!rawLocal) {
+      if (!durable) return null;
+      const recovered: AppPersistedState = { ...INITIAL_STATE, ...durable.state };
+      if (hasLocalStorage) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(recovered));
+          localStorage.setItem(STATE_META_KEY, JSON.stringify({ savedAt: durable.savedAt }));
+        } catch {
+          // Ignore quota error
+        }
+      }
+      return recovered;
+    }
+
+    if (durable && localSavedAt > 0 && durable.savedAt > localSavedAt) {
+      const recovered: AppPersistedState = { ...INITIAL_STATE, ...durable.state };
+      if (hasLocalStorage) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(recovered));
+          localStorage.setItem(STATE_META_KEY, JSON.stringify({ savedAt: durable.savedAt }));
+        } catch {
+          // Ignore quota error
+        }
+      }
+      return recovered;
+    }
+
+    // localStorage is present and either newer or seeded directly without meta; mirror forward.
+    const parsedLocal = JSON.parse(rawLocal) as Partial<AppPersistedState>;
+    const current: AppPersistedState = { ...INITIAL_STATE, ...parsedLocal };
+    const forwardEnvelope: StoredStateEnvelope = {
+      savedAt: localSavedAt > 0 ? localSavedAt : Date.now(),
+      version: 1,
+      state: current,
+    };
+    void writeIdbState(forwardEnvelope);
+    void writeOpfsState(forwardEnvelope);
+    return null;
+  } catch {
+    return null;
   }
 }
 
 export function resetPersistedState(): AppPersistedState {
   try {
-    localStorage.removeItem(STORAGE_KEY);
-    localStorage.removeItem(LEGACY_STORAGE_KEY);
+    if (typeof localStorage !== 'undefined' && typeof localStorage.removeItem === 'function') {
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(LEGACY_STORAGE_KEY);
+      localStorage.removeItem(STATE_META_KEY);
+    }
   } catch {
     // Ignore
   }
+  void clearIdbState();
+  void clearOpfsState();
   return INITIAL_STATE;
 }

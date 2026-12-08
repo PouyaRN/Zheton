@@ -10,11 +10,12 @@
  * is exactly why the Android app is the household's sensor and this is the companion.
  */
 
-const SHELL = 'zheton-shell-v2';
+const SHELL = 'zheton-shell-v3';
+const PRECACHE_ASSETS = ['./', './manifest.webmanifest', './icon.svg', './icon-192.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(SHELL).then((cache) => cache.addAll(['./', './manifest.webmanifest'])),
+    caches.open(SHELL).then((cache) => Promise.allSettled(PRECACHE_ASSETS.map((url) => cache.add(url)))),
   );
   self.skipWaiting();
 });
@@ -65,9 +66,10 @@ self.addEventListener('fetch', (event) => {
  * it wanted to, because everything it holds is ciphertext it has no key for.
  */
 self.addEventListener('push', (event) => {
+  if (!self.registration?.showNotification) return;
   event.waitUntil(
-    self.registration.showNotification('اندیس', {
-      body: 'بررسی هفتگی‌ات آماده است.',
+    self.registration.showNotification('ژتون', {
+      body: 'یادآور مالی و بررسی دوره‌ای شما آماده است.',
       tag: 'weekly-close',
       dir: 'rtl',
       lang: 'fa',

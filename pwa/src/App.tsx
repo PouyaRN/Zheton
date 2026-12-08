@@ -37,13 +37,17 @@ import {
 } from './services/marketService';
 import {
   getDemoState,
+  hydrateDurableState,
   loadPersistedState,
   savePersistedState,
 } from './services/storageService';
+import { requestPersistentStorage } from './storage/persistenceGuard';
+import { useVisualViewport } from './hooks/useVisualViewport';
 import { CalculatorsModal } from './components/CalculatorsModal';
 import { OnboardingModal } from './components/OnboardingModal';
 import { MarketDrawer } from './components/MarketDrawer';
 import { BackupModal } from './components/BackupModal';
+import { IosInstallBanner } from './components/IosInstallBanner';
 import { Icon } from './components/Icon';
 import { getCurrentCycleWindow } from './utils/cycleWindow';
 
@@ -138,6 +142,7 @@ export default function App() {
   const [quickAddTab, setQuickAddTab] = useState<'TXN' | 'SMS' | 'HOLDING' | 'CARD' | 'COMMITMENT' | 'GOAL'>('TXN');
   const [isTransferDrawerOpen, setIsTransferDrawerOpen] = useState(false);
   const [isMarketDrawerOpen, setIsMarketDrawerOpen] = useState(false);
+  const { keyboardInsetPx } = useVisualViewport();
   const [marketFilter, setMarketFilter] = useState<'ALL' | AssetKind>('ALL');
 
   // Form states inside QuickAddModal
@@ -180,6 +185,19 @@ export default function App() {
   useEffect(() => {
     savePersistedState(state);
   }, [state]);
+
+  useEffect(() => {
+    let active = true;
+    void requestPersistentStorage();
+    void hydrateDurableState().then((recovered) => {
+      if (active && recovered) {
+        setState(recovered);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     const isDark = state.themeMode === 'dark';
@@ -655,7 +673,7 @@ export default function App() {
       {/* =====================================================================
           MAIN SCROLLABLE CONTENT
          ===================================================================== */}
-      <main className="flex flex-col relative w-full pt-20 pb-32 px-4 max-w-md mx-auto min-h-screen">
+      <main className="flex flex-col relative w-full pt-20 pb-32 px-4 max-w-md mx-auto min-h-[100dvh]">
         <div
           data-testid="market-freshness-state"
           data-freshness={marketState.freshness}
@@ -707,6 +725,7 @@ export default function App() {
             )}
           </div>
         )}
+        <IosInstallBanner />
         {/* ===================================================================
             TAB 1: DASHBOARD (داشبورد مالی — _4/code.html)
            =================================================================== */}
@@ -2689,8 +2708,11 @@ export default function App() {
           UNIFIED QUICK ADD MODAL (Lithe Vitality Light Style)
          ===================================================================== */}
       {isQuickAddOpen && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-sm p-0 sm:p-4">
-          <div className="w-full max-w-md bg-[#f8f9fc] rounded-t-[32px] sm:rounded-[32px] overflow-hidden shadow-2xl border border-white">
+        <div
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-sm p-0 sm:p-4"
+          style={{ paddingBottom: keyboardInsetPx > 0 ? keyboardInsetPx : undefined }}
+        >
+          <div className="w-full max-w-md bg-[#f8f9fc] rounded-t-[32px] sm:rounded-[32px] max-h-[88dvh] overflow-y-auto pb-safe shadow-2xl border border-white">
             <div className="flex items-center justify-between px-5 py-4 bg-white border-b border-gray-100">
               <h3 className="text-[15px] font-extrabold text-primary">ثبت هوشمند در ژتون</h3>
               <button

@@ -18,9 +18,18 @@
 }
 
 @layer base {
+  html {
+    scroll-padding-top: calc(4.75rem + env(safe-area-inset-top, 0px));
+    scroll-padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
+    -webkit-tap-highlight-color: transparent;
+  }
+
   html,
-  body {
+  body,
+  #root {
     width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
     margin: 0;
     padding: 0;
     background-color: #f8f9fc;
@@ -41,12 +50,18 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  input:not([type='checkbox']):not([type='radio']),
+  select,
+  textarea {
+    font-size: max(16px, 1em);
+  }
+
   .pb-safe {
-    padding-bottom: env(safe-area-inset-bottom, 16px);
+    padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
   }
 
   .pt-safe {
-    padding-top: env(safe-area-inset-top, 16px);
+    padding-top: max(0.75rem, env(safe-area-inset-top, 0px));
   }
 }
 

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Icon } from './Icon';
+import { useVisualViewport } from '../hooks/useVisualViewport';
 import { AppPersistedState } from '../services/storageService';
 import {
   exportEncryptedBackup,
@@ -28,6 +29,7 @@ export const BackupModal: React.FC<BackupModalProps> = ({
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [isBusy, setIsBusy] = useState(false);
+  const { keyboardInsetPx } = useVisualViewport();
 
   if (!isOpen) return null;
 
@@ -93,9 +95,10 @@ export const BackupModal: React.FC<BackupModalProps> = ({
     <div
       data-testid="backup-modal"
       className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-4"
+      style={{ paddingBottom: keyboardInsetPx > 0 ? keyboardInsetPx : undefined }}
       dir="rtl"
     >
-      <div className="w-full max-w-md bg-[#f8f9fc] rounded-t-[32px] sm:rounded-[32px] overflow-hidden shadow-2xl border border-white flex flex-col">
+      <div className="w-full max-w-md bg-[#f8f9fc] rounded-t-[32px] sm:rounded-[32px] max-h-[88dvh] overflow-y-auto pb-safe shadow-2xl border border-white flex flex-col">
         <div className="flex items-center justify-between px-5 py-4 bg-white border-b border-gray-100">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-2xl bg-gray-900 text-white flex items-center justify-center">
@@ -170,7 +173,7 @@ export const BackupModal: React.FC<BackupModalProps> = ({
                   value={passphrase}
                   onChange={(e) => setPassphrase(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full bg-surface-container-low rounded-2xl px-4 py-2.5 text-sm font-bold text-on-surface"
+                  className="w-full bg-surface-container-low rounded-2xl px-4 py-2.5 text-base font-bold text-on-surface"
                 />
               </div>
               <button
@@ -206,7 +209,7 @@ export const BackupModal: React.FC<BackupModalProps> = ({
                   value={passphrase}
                   onChange={(e) => setPassphrase(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full bg-surface-container-low rounded-2xl px-4 py-2.5 text-sm font-bold text-on-surface"
+                  className="w-full bg-surface-container-low rounded-2xl px-4 py-2.5 text-base font-bold text-on-surface"
                 />
               </div>
               <button
