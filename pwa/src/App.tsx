@@ -650,22 +650,22 @@ export default function App() {
       {/* =====================================================================
           TOP APP BAR: Floating Lithe Pill Header
          ===================================================================== */}
-      <header className="fixed top-0 inset-x-0 z-40 bg-background/85 backdrop-blur-xl pt-safe px-4 pb-2 transition-all">
-        <div className="h-14 flex items-center justify-between gap-3 max-w-md mx-auto">
+      <header className="fixed top-0 inset-x-0 z-40 bg-background/85 backdrop-blur-xl pt-safe px-3 pb-2 transition-all">
+        <div className="h-14 flex items-center justify-between gap-1.5 max-w-md mx-auto">
           {activeTab === 'DASHBOARD' ? (
             /* Date Selector Pill (Gordol "Today" bar from _4/code.html) */
-            <div className="flex items-center gap-1.5 bg-white border border-gray-200/80 shadow-[0_4px_20px_-2px_rgba(31,35,43,0.04)] px-3.5 py-1.5 rounded-full">
+            <div className="flex items-center gap-0.5 bg-white border border-gray-200/80 shadow-[0_4px_20px_-2px_rgba(31,35,43,0.04)] px-2 py-1 rounded-full shrink-0">
               <button
                 aria-label="روز بعد"
                 onClick={() => setDayOffset((d) => d + 1)}
-                className="w-6 h-6 flex items-center justify-center rounded-full text-gray-500 hover:text-black hover:bg-gray-100 transition-colors"
+                className="w-5 h-5 flex items-center justify-center rounded-full text-gray-500 hover:text-black hover:bg-gray-100 transition-colors"
                 type="button"
               >
-                <Icon name="chevron_right" size={18} />
+                <Icon name="chevron_right" size={16} />
               </button>
               <button
                 onClick={() => setDayOffset(0)}
-                className="text-[13px] font-bold text-gray-900 px-1"
+                className="text-[11px] font-bold text-gray-900 px-0.5 whitespace-nowrap"
                 type="button"
               >
                 {displayedDateLabel}
@@ -673,17 +673,17 @@ export default function App() {
               <button
                 aria-label="روز قبل"
                 onClick={() => setDayOffset((d) => d - 1)}
-                className="w-6 h-6 flex items-center justify-center rounded-full text-gray-500 hover:text-black hover:bg-gray-100 transition-colors"
+                className="w-5 h-5 flex items-center justify-center rounded-full text-gray-500 hover:text-black hover:bg-gray-100 transition-colors"
                 type="button"
               >
-                <Icon name="chevron_left" size={18} />
+                <Icon name="chevron_left" size={16} />
               </button>
             </div>
           ) : (
             /* Page Title Capsule from _1, _2, _3 */
-            <div className="flex items-center gap-1.5 bg-surface-container-lowest shadow-[0_4px_20px_-2px_rgba(31,35,43,0.04)] px-3.5 py-1.5 rounded-full">
+            <div className="flex items-center gap-1.5 bg-surface-container-lowest shadow-[0_4px_20px_-2px_rgba(31,35,43,0.04)] px-3 py-1 rounded-full shrink-0">
               <span className="w-2 h-2 rounded-full bg-secondary-container animate-pulse" />
-              <h1 className="text-[13px] font-bold text-on-surface px-1 tracking-tight">
+              <h1 className="text-[12px] font-bold text-on-surface px-0.5 tracking-tight whitespace-nowrap">
                 {activeTab === 'ANALYTICS'
                   ? 'تحلیل مخارج'
                   : activeTab === 'COMMITMENTS'
@@ -694,18 +694,18 @@ export default function App() {
           )}
 
           {/* Action Controls Capsule */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 shrink-0">
             <button
               onClick={() => setIsCalcOpen(true)}
               aria-label="دستیار هوشمند گرداول"
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-surface-container-lowest hover:bg-surface-container-low border border-gray-200/60 rounded-full shadow-[0_4px_20px_-2px_rgba(31,35,43,0.04)] text-on-surface text-[12px] font-semibold transition-all active:scale-95"
+              className="flex items-center gap-1 px-2.5 py-1.5 bg-surface-container-lowest hover:bg-surface-container-low border border-gray-200/60 rounded-full shadow-[0_4px_20px_-2px_rgba(31,35,43,0.04)] text-on-surface text-[11px] font-semibold transition-all active:scale-95 whitespace-nowrap"
               type="button"
             >
               {activeTab === 'DASHBOARD' && (
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               )}
-              <span>{activeTab === 'DASHBOARD' ? 'دستیار هوشمند' : 'هوشمند'}</span>
-              <Icon name="auto_awesome" size={16} className="text-secondary-container" />
+              <span>هوشمند</span>
+              <Icon name="auto_awesome" size={14} className="text-secondary-container" />
             </button>
 
             <button
@@ -713,10 +713,10 @@ export default function App() {
               data-testid="theme-toggle-button"
               aria-label="تغییر پوسته"
               title="تغییر پوسته"
-              className="w-9 h-9 rounded-full bg-surface-container-lowest border border-gray-200/60 flex items-center justify-center text-on-surface shadow-[0_4px_20px_-2px_rgba(31,35,43,0.04)] active:scale-95 transition-all"
+              className="w-8 h-8 rounded-full bg-surface-container-lowest border border-gray-200/60 flex items-center justify-center text-on-surface shadow-[0_4px_20px_-2px_rgba(31,35,43,0.04)] active:scale-95 transition-all"
               type="button"
             >
-              <Icon name={state.themeMode === 'dark' ? 'light_mode' : 'dark_mode'} size={18} />
+              <Icon name={state.themeMode === 'dark' ? 'light_mode' : 'dark_mode'} size={16} />
             </button>
 
             <button
@@ -724,10 +724,10 @@ export default function App() {
               data-testid="security-export-button"
               aria-label="امنیت و خروجی گزارش"
               title="امنیت و خروجی گزارش"
-              className="w-9 h-9 rounded-full bg-surface-container-lowest border border-gray-200/60 flex items-center justify-center text-on-surface shadow-[0_4px_20px_-2px_rgba(31,35,43,0.04)] active:scale-95 transition-all"
+              className="w-8 h-8 rounded-full bg-surface-container-lowest border border-gray-200/60 flex items-center justify-center text-on-surface shadow-[0_4px_20px_-2px_rgba(31,35,43,0.04)] active:scale-95 transition-all"
               type="button"
             >
-              <Icon name="lock" size={18} />
+              <Icon name="lock" size={16} />
             </button>
 
             <button
@@ -738,12 +738,12 @@ export default function App() {
               data-testid="family-sync-button"
               aria-label="همگام‌سازی خانواده و آیفون"
               title="همگام‌سازی خانواده و آیفون"
-              className="relative w-9 h-9 rounded-full bg-surface-container-lowest border border-gray-200/60 flex items-center justify-center text-on-surface shadow-[0_4px_20px_-2px_rgba(31,35,43,0.04)] active:scale-95 transition-all"
+              className="relative w-8 h-8 rounded-full bg-surface-container-lowest border border-gray-200/60 flex items-center justify-center text-on-surface shadow-[0_4px_20px_-2px_rgba(31,35,43,0.04)] active:scale-95 transition-all"
               type="button"
             >
-              <Icon name="sync" size={18} />
+              <Icon name="sync" size={16} />
               {familySession && (
-                <span className="absolute top-1.5 left-1.5 w-2 h-2 bg-emerald-500 rounded-full ring-2 ring-surface-container-lowest" />
+                <span className="absolute top-1 left-1 w-2 h-2 bg-emerald-500 rounded-full ring-2 ring-surface-container-lowest" />
               )}
             </button>
 
@@ -752,10 +752,10 @@ export default function App() {
               data-testid="backup-modal-button"
               aria-label="پشتیبان‌گیری رمزنگاری‌شده"
               title="پشتیبان‌گیری رمزنگاری‌شده"
-              className="w-9 h-9 rounded-full bg-surface-container-lowest border border-gray-200/60 flex items-center justify-center text-on-surface shadow-[0_4px_20px_-2px_rgba(31,35,43,0.04)] active:scale-95 transition-all"
+              className="w-8 h-8 rounded-full bg-surface-container-lowest border border-gray-200/60 flex items-center justify-center text-on-surface shadow-[0_4px_20px_-2px_rgba(31,35,43,0.04)] active:scale-95 transition-all"
               type="button"
             >
-              <Icon name="shield_lock" size={18} />
+              <Icon name="shield_lock" size={16} />
             </button>
 
             <button
@@ -778,12 +778,12 @@ export default function App() {
                 }
               }}
               aria-label="اعلان‌ها"
-              className="relative w-9 h-9 rounded-full bg-surface-container-lowest border border-gray-200/60 flex items-center justify-center text-on-surface shadow-[0_4px_20px_-2px_rgba(31,35,43,0.04)] active:scale-95 transition-all"
+              className="relative w-8 h-8 rounded-full bg-surface-container-lowest border border-gray-200/60 flex items-center justify-center text-on-surface shadow-[0_4px_20px_-2px_rgba(31,35,43,0.04)] active:scale-95 transition-all"
               type="button"
             >
-              <Icon name="notifications" size={20} />
+              <Icon name="notifications" size={18} />
               {hasUrgentReminders && (
-                <span className="absolute top-1.5 left-1.5 w-2 h-2 bg-on-tertiary-container rounded-full ring-2 ring-surface-container-lowest" />
+                <span className="absolute top-1 left-1 w-2 h-2 bg-on-tertiary-container rounded-full ring-2 ring-surface-container-lowest" />
               )}
             </button>
           </div>
