@@ -451,7 +451,8 @@ export const FamilySyncModal: React.FC<FamilySyncModalProps> = ({
       style={{ paddingBottom: keyboardInsetPx > 0 ? keyboardInsetPx : undefined }}
       className="m-auto w-full max-w-md rounded-t-[32px] sm:rounded-[32px] bg-[#f8f9fc] p-0 shadow-2xl border border-white max-h-[88dvh] overflow-y-auto text-on-surface"
     >
-      <div className="flex flex-col pb-safe">
+      {isOpen && (
+        <div className="flex flex-col pb-safe">
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 bg-white border-b border-gray-100 sticky top-0 z-10">
           <div className="flex items-center gap-2.5">
@@ -946,7 +947,8 @@ export const FamilySyncModal: React.FC<FamilySyncModalProps> = ({
             </div>
           )}
         </div>
-      </div>
+        </div>
+      )}
     </dialog>
   );
 };

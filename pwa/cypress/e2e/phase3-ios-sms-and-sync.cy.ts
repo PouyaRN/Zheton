@@ -47,7 +47,8 @@ describe('Phase 3: iOS SMS Shortcut Bridge, Family Sync Dialog & Vault UI', () =
     cy.get('[aria-label="بستن همگام‌سازی و فضای ابری"]').click();
     cy.get('[data-testid="family-sync-modal"]').should('not.have.attr', 'open');
 
-    // Visiting a pairing URL fragment strips the hash secret and prompts Join confirmation
+    // Force a full fresh navigation (not same-document hash navigation) so mount useEffect parses fragment
+    cy.visit('about:blank');
     const keyB64Url = 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'; // 32 zero bytes
     const hid = '0123456789abcdef0123456789abcdef';
     cy.visit(
