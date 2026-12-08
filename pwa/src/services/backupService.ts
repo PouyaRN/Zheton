@@ -1,3 +1,4 @@
+import { localDay } from '../domain/reminderPlanner';
 import {
   BankAccount,
   BudgetCap,
@@ -59,10 +60,17 @@ export interface AndroidBackupBankAccount {
   bank: string;
   mask: string;
   balance: number; // Toman on Android
+  sender?: string;
   updatedAt: number;
   nickname?: string;
   fullPan?: string;
   sheba?: string;
+  expiry?: string;
+  theme?: string;
+}
+
+export interface AndroidBackupHolding extends Holding {
+  order?: number;
 }
 
 export interface AndroidBackupHoldingLot {
@@ -70,8 +78,9 @@ export interface AndroidBackupHoldingLot {
   side: string;
   amount: number;
   unitPriceToman: number;
-  totalToman: number;
-  occurredAt: number;
+  atMs: number;
+  occurredAt?: number;
+  totalToman?: number;
   note?: string;
 }
 
@@ -91,50 +100,74 @@ export interface AndroidBackupCommitment {
   note?: string;
   settled?: boolean;
   isSettled?: boolean;
+  createdAt?: number;
 }
 
 export interface AndroidBackupLedger {
-  holdings?: Holding[];
+  holdings?: AndroidBackupHolding[];
   commitments?: AndroidBackupCommitment[];
   bankAccounts?: AndroidBackupBankAccount[];
   holdingLots?: Record<string, AndroidBackupHoldingLot[]> | null;
-  priceAlerts?: unknown[];
+  priceAlerts?: unknown[] | null;
+}
+
+export interface AndroidBackupMeta {
+  k: string;
+  v: string;
 }
 
 export interface AndroidBackupManualTxn {
   id: string;
+  at?: number;
+  day?: number;
   timestamp?: number;
   occurredAt?: number;
   amountRial: number;
-  categoryId?: string;
+  accountId?: string | null;
+  categoryId?: string | null;
   categoryFa?: string;
   merchant?: string;
   note?: string;
-  accountId?: string;
-  necessity?: string;
+  createdAt?: number;
+  updatedAt?: number;
   deleted?: boolean;
+  necessity?: string;
 }
 
 export interface AndroidBackupGoal {
   id?: string;
-  kind?: string;
+  nameFa?: string;
   title?: string;
   targetRial?: number;
-  categoryId?: string;
+  kind?: string;
+  categoryId?: string | null;
+  scopeMerchantNorm?: string | null;
+  period?: string;
+  startsOn?: number;
+  endsOn?: number | null;
+  createdAt?: number;
+  updatedAt?: number;
   deleted?: boolean;
 }
 
 export interface AndroidBackupCategory {
   id: string;
+  parentId?: string | null;
+  nameFa?: string;
   fa?: string;
   name?: string;
+  kind?: string;
+  sort?: number;
+  builtin?: boolean;
+  archived?: boolean;
+  updatedAt?: number;
 }
 
 export interface AndroidBackupTables {
   categories?: AndroidBackupCategory[];
   manualTxns?: AndroidBackupManualTxn[];
   goals?: AndroidBackupGoal[];
-  meta?: Record<string, string>;
+  meta?: AndroidBackupMeta[] | Record<string, string>;
 }
 
 export interface AndroidBackupPayload {
@@ -245,8 +278,8 @@ export function mapAndroidBackupToPwaState(payload: AndroidBackupPayload): AppPe
         side: lot.side?.toUpperCase() === 'SELL' ? 'SELL' : 'BUY',
         amount: lot.amount,
         unitPriceToman: lot.unitPriceToman,
-        totalToman: lot.totalToman,
-        occurredAt: lot.occurredAt,
+        totalToman: lot.totalToman ?? lot.amount * lot.unitPriceToman,
+        occurredAt: lot.atMs ?? lot.occurredAt ?? payload.createdAt ?? 0,
         note: lot.note,
       }));
     }
@@ -254,7 +287,7 @@ export function mapAndroidBackupToPwaState(payload: AndroidBackupPayload): AppPe
 
   const categoryNameById = new Map<string, string>();
   for (const cat of payload.tables.categories ?? []) {
-    const label = cat.fa || cat.name;
+    const label = cat.nameFa || cat.fa || cat.name;
     if (cat.id && label) categoryNameById.set(cat.id, label);
   }
 
@@ -273,21 +306,22 @@ export function mapAndroidBackupToPwaState(payload: AndroidBackupPayload): AppPe
       rawNecessity === 'WANT' || rawNecessity === 'SAVINGS' ? rawNecessity : 'NEED';
     transactions.push({
       id: txn.id,
-      timestamp: txn.timestamp ?? txn.occurredAt ?? payload.createdAt ?? Date.now(),
+      timestamp: txn.at ?? txn.timestamp ?? txn.occurredAt ?? payload.createdAt ?? Date.now(),
       amountToman: Math.round(Math.abs(signedRial) / 10),
       direction: signedRial < 0 ? 'DEBIT' : 'CREDIT',
       categoryFa,
       merchant: txn.merchant || txn.note || 'تراکنش دستی',
       note: txn.note,
-      accountId: txn.accountId,
+      accountId: txn.accountId ?? undefined,
       necessity,
     });
   }
 
   const budgetCaps: BudgetCap[] = [];
   for (const goal of payload.tables.goals ?? []) {
-    if (goal.deleted || (goal.kind && goal.kind.toUpperCase() !== 'CAP')) continue;
+    if (goal.deleted || (goal.kind && goal.kind.toLowerCase() !== 'cap')) continue;
     const categoryFa =
+      goal.nameFa ||
       (goal.categoryId ? categoryNameById.get(goal.categoryId) : undefined) ||
       goal.categoryId ||
       goal.title ||
@@ -328,62 +362,107 @@ export function mapPwaStateToAndroidBackup(
       bank: acc.bankKey || 'OTHER',
       mask,
       balance: Math.round(acc.balanceToman),
+      sender: '',
       updatedAt: acc.updatedAt,
-      nickname: acc.nickname,
-      fullPan: acc.pan,
+      nickname: acc.nickname ?? '',
+      fullPan: acc.pan ?? '',
       sheba: acc.sheba ?? '',
+      expiry: '',
+      theme: acc.theme || 'default',
     };
   });
 
+  const holdings: AndroidBackupHolding[] = state.holdings.map((h) => ({
+    ...h,
+    label: h.label ?? '',
+    excluded: Boolean(h.excluded),
+    archived: Boolean(h.archived),
+    order: 0,
+  }));
+
   const holdingLots: Record<string, AndroidBackupHoldingLot[]> = {};
   for (const [holdingId, lots] of Object.entries(state.holdingLots ?? {})) {
-    holdingLots[holdingId] = lots.map((lot) => ({
+    const validLots = lots.filter(
+      (lot) =>
+        Number.isFinite(lot.amount) &&
+        lot.amount > 0 &&
+        Number.isFinite(lot.unitPriceToman) &&
+        lot.unitPriceToman > 0,
+    );
+    if (validLots.length === 0) continue;
+    holdingLots[holdingId] = validLots.map((lot) => ({
       id: lot.id,
       side: lot.side,
       amount: lot.amount,
       unitPriceToman: lot.unitPriceToman,
-      totalToman: lot.totalToman,
-      occurredAt: lot.occurredAt,
-      note: lot.note,
+      atMs: Math.max(0, Math.min(lot.occurredAt, nowMs)),
     }));
   }
 
   const commitments: AndroidBackupCommitment[] = state.commitments.map((c) => ({
     id: c.id,
     title: c.title,
-    provider: c.provider,
+    provider: c.provider || 'سایر',
     kind: c.kind,
     totalAmountRial: Math.round(c.totalAmountToman * 10),
     remainingAmountRial: Math.round(c.remainingAmountToman * 10),
     installmentCount: c.installmentCount,
     paidInstallmentCount: c.paidInstallmentCount,
     nextDueTimestamp: c.nextDueTimestamp,
-    note: c.note,
-    settled: Boolean(c.isSettled),
+    note: c.note ?? '',
+    isSettled: Boolean(c.isSettled),
+    createdAt: nowMs,
+  }));
+
+  const uniqueCategories = new Set<string>();
+  for (const txn of state.transactions) {
+    const cat = txn.categoryFa?.trim();
+    if (cat) uniqueCategories.add(cat);
+  }
+  for (const cap of state.budgetCaps) {
+    const cat = cap.categoryFa?.trim();
+    if (cat) uniqueCategories.add(cat);
+  }
+  const categories: AndroidBackupCategory[] = Array.from(uniqueCategories).map((catFa, idx) => ({
+    id: catFa.slice(0, 300),
+    parentId: null,
+    nameFa: catFa,
+    kind: 'expense',
+    sort: idx,
+    builtin: false,
+    archived: false,
+    updatedAt: nowMs,
   }));
 
   const manualTxns: AndroidBackupManualTxn[] = state.transactions.map((txn) => {
     const magnitudeRial = Math.round(Math.abs(txn.amountToman) * 10);
     return {
       id: txn.id,
-      timestamp: txn.timestamp,
+      at: txn.timestamp,
+      day: localDay(txn.timestamp),
       amountRial: txn.direction === 'DEBIT' ? -magnitudeRial : magnitudeRial,
-      categoryId: txn.categoryFa,
-      categoryFa: txn.categoryFa,
-      merchant: txn.merchant,
-      note: txn.note,
-      accountId: txn.accountId,
-      necessity: txn.necessity,
+      accountId: txn.accountId ?? null,
+      categoryId: txn.categoryFa || null,
+      merchant: txn.merchant ?? '',
+      note: txn.note ?? '',
+      createdAt: txn.timestamp,
+      updatedAt: txn.timestamp,
       deleted: false,
     };
   });
 
   const goals: AndroidBackupGoal[] = state.budgetCaps.map((cap, idx) => ({
     id: `pwa_cap_${idx}`,
-    kind: 'CAP',
-    title: cap.categoryFa,
+    nameFa: cap.categoryFa,
     targetRial: Math.round(cap.monthlyLimitToman * 10),
+    kind: 'cap',
     categoryId: cap.categoryFa,
+    scopeMerchantNorm: null,
+    period: 'jmonth',
+    startsOn: nowMs,
+    endsOn: null,
+    createdAt: nowMs,
+    updatedAt: nowMs,
     deleted: false,
   }));
 
@@ -398,17 +477,17 @@ export function mapPwaStateToAndroidBackup(
       monthlyBudgetToman: state.cycleConfig.targetMonthlyBudgetToman,
     },
     ledger: {
-      holdings: state.holdings,
+      holdings,
       commitments,
       bankAccounts,
       holdingLots,
       priceAlerts: [],
     },
     tables: {
-      categories: [],
+      categories,
       manualTxns,
       goals,
-      meta: {},
+      meta: [],
     },
     dailyRates: state.dailyRates ?? {},
   };

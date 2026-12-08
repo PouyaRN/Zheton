@@ -2,12 +2,12 @@ import { describe, expect, it } from 'vitest';
 import {
   AndroidBackupPayload,
   ANDROID_BACKUP_MAGIC,
-  CIPHER_OFFSET,
   DEFAULT_KDF_ITERATIONS,
   detectBackupFormat,
   exportEncryptedBackup,
   importEncryptedBackup,
   mapAndroidBackupToPwaState,
+  mapPwaStateToAndroidBackup,
 } from '../src/services/backupService';
 import { INITIAL_STATE, AppPersistedState } from '../src/services/storageService';
 
@@ -135,9 +135,34 @@ describe('Portable Encrypted Backup Service (.zheton)', () => {
     expect(restored.holdingLots?.h1).toHaveLength(1);
     expect(restored.dailyRates?.GOLD18?.[20400]).toBe(4_500_000);
 
-    // Tampered MTBK header must also fail AAD verification
+    // Direct Android BackupCodec.kt wire-format assertions
+    const wireNowMs = 1_760_000_500_000;
+    const exported = mapPwaStateToAndroidBackup(richState, wireNowMs);
+    expect(Array.isArray(exported.tables.meta)).toBe(true);
+    expect((exported.tables.meta as unknown[]).length).toBe(0);
+    expect(exported.ledger.holdingLots?.h1?.[0]?.atMs).toBe(1_760_000_000_000);
+    expect(exported.ledger.holdingLots?.h1?.[0]?.occurredAt).toBeUndefined();
+    expect(exported.ledger.commitments?.[0]?.isSettled).toBe(false);
+    expect(exported.ledger.commitments?.[0]?.note).toBe('');
+    expect(exported.ledger.commitments?.[0]?.createdAt).toBe(wireNowMs);
+    expect(exported.tables.manualTxns?.[0]?.at).toBe(1_760_000_100_000);
+    expect(exported.tables.manualTxns?.[0]?.day).toBeTypeOf('number');
+    expect(exported.tables.manualTxns?.[0]?.amountRial).toBe(-3_500_000);
+    expect(exported.tables.manualTxns?.[0]?.createdAt).toBe(1_760_000_100_000);
+    expect(exported.tables.manualTxns?.[0]?.updatedAt).toBe(1_760_000_100_000);
+    expect(exported.tables.goals?.[0]?.nameFa).toBe('خوراک');
+    expect(exported.tables.goals?.[0]?.kind).toBe('cap');
+    expect(exported.tables.goals?.[0]?.period).toBe('jmonth');
+    expect(exported.tables.goals?.[0]?.startsOn).toBe(wireNowMs);
+    expect(exported.tables.goals?.[0]?.createdAt).toBe(wireNowMs);
+    expect(exported.tables.goals?.[0]?.updatedAt).toBe(wireNowMs);
+    expect(exported.tables.categories).toEqual(
+      expect.arrayContaining([expect.objectContaining({ nameFa: 'خوراک', kind: 'expense' })]),
+    );
+
+    // Tampered MTBK AAD header must also fail authentication
     const tamperedMtbk = new Uint8Array(mtbkBytes);
-    tamperedMtbk[CIPHER_OFFSET - 1] ^= 0xff;
+    tamperedMtbk[9] ^= 0xff;
     await expect(importEncryptedBackup(tamperedMtbk, 'AndroidPass!1405')).rejects.toThrow();
   });
 
@@ -151,12 +176,32 @@ describe('Portable Encrypted Backup Service (.zheton)', () => {
         bankAccounts: [{ bank: 'MELLAT', mask: '9876', balance: 4_200_000, updatedAt: 1_750_000_000_000 }],
       },
       tables: {
-        categories: [{ id: 'cat-food', fa: 'رستوران' }],
+        categories: [{ id: 'cat-food', nameFa: 'رستوران', kind: 'expense' }],
         manualTxns: [
-          { id: 'm1', timestamp: 1_750_000_000_000, amountRial: -1_500_000, categoryId: 'cat-food', note: 'شام' },
+          {
+            id: 'm1',
+            at: 1_750_000_000_000,
+            day: 20_254,
+            amountRial: -1_500_000,
+            categoryId: 'cat-food',
+            note: 'شام',
+          },
         ],
-        goals: [{ id: 'g1', kind: 'CAP', categoryId: 'cat-food', targetRial: 30_000_000 }],
-        meta: { sync_token: 'SECRET_SHOULD_NOT_LEAK', sync_key: 'TOP_SECRET' },
+        goals: [
+          {
+            id: 'g1',
+            nameFa: 'رستوران',
+            kind: 'cap',
+            categoryId: 'cat-food',
+            targetRial: 30_000_000,
+            period: 'jmonth',
+            startsOn: 1_750_000_000_000,
+          },
+        ],
+        meta: [
+          { k: 'sync_token', v: 'SECRET_SHOULD_NOT_LEAK' },
+          { k: 'sync_key', v: 'TOP_SECRET' },
+        ],
       },
     };
 
