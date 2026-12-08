@@ -46,7 +46,12 @@ import { useVisualViewport } from './hooks/useVisualViewport';
 import { CalculatorsModal } from './components/CalculatorsModal';
 import { OnboardingModal } from './components/OnboardingModal';
 import { MarketDrawer } from './components/MarketDrawer';
+import type { Pairing } from './crypto';
 import { BackupModal } from './components/BackupModal';
+import {
+  FamilySyncModal,
+  FamilySyncTab,
+} from './components/FamilySyncModal';
 import { IosInstallBanner } from './components/IosInstallBanner';
 import { Icon } from './components/Icon';
 import { getCurrentCycleWindow } from './utils/cycleWindow';
@@ -55,6 +60,17 @@ import {
   localDay,
   planReminders,
 } from './domain/reminderPlanner';
+import {
+  consumeSmsFromWindow,
+  readSmsFromClipboard,
+} from './platform/smsBridge';
+import {
+  loadFamilySession,
+  LoadedFamilySession,
+  mergeSyncedTransactions,
+  parsePairingInput,
+  publishPwaTransaction,
+} from './security/syncClient';
 
 type TabKey = 'DASHBOARD' | 'ANALYTICS' | 'COMMITMENTS' | 'GOALS';
 
@@ -156,6 +172,10 @@ export default function App() {
   // Modals
   const [isCalcOpen, setIsCalcOpen] = useState(false);
   const [isBackupOpen, setIsBackupOpen] = useState(false);
+  const [isFamilySyncOpen, setIsFamilySyncOpen] = useState(false);
+  const [familySyncInitialTab, setFamilySyncInitialTab] = useState<FamilySyncTab>('FAMILY');
+  const [familySession, setFamilySession] = useState<LoadedFamilySession | null>(null);
+  const [pendingPairing, setPendingPairing] = useState<Pairing | null>(null);
   const [isQuickAddOpen, setIsQuickAddOpen] = useState(false);
   const [quickAddTab, setQuickAddTab] = useState<'TXN' | 'SMS' | 'HOLDING' | 'CARD' | 'COMMITMENT' | 'GOAL'>('TXN');
   const [isTransferDrawerOpen, setIsTransferDrawerOpen] = useState(false);
@@ -212,6 +232,35 @@ export default function App() {
         setState(recovered);
       }
     });
+
+    const incomingSms = consumeSmsFromWindow();
+    if (incomingSms) {
+      setSmsRaw(incomingSms.rawSms);
+      setQuickAddTab('SMS');
+      setIsQuickAddOpen(true);
+      showToast('پیامک دریافتی آماده بررسی و ثبت است');
+    }
+
+    if (typeof window !== 'undefined' && window.location.hash) {
+      const pairing = parsePairingInput(window.location.hash, window.location.origin);
+      if (pairing) {
+        try {
+          window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+        } catch {
+          // Safe fallback if replaceState is restricted.
+        }
+        setPendingPairing(pairing);
+        setFamilySyncInitialTab('FAMILY');
+        setIsFamilySyncOpen(true);
+      }
+    }
+
+    void loadFamilySession()
+      .then((loaded) => {
+        if (active) setFamilySession(loaded);
+      })
+      .catch(() => {});
+
     return () => {
       active = false;
     };
@@ -384,6 +433,9 @@ export default function App() {
     setTxNote('');
     setIsQuickAddOpen(false);
     showToast('تراکنش با موفقیت ثبت شد');
+    if (familySession) {
+      void publishPwaTransaction(familySession, newTx).catch(() => {});
+    }
   };
 
   const handleParseAndSaveSms = () => {
@@ -427,6 +479,9 @@ export default function App() {
 
     setIsQuickAddOpen(false);
     showToast(`پیامک ${parsed.bankNameFa} استخراج و ثبت شد`);
+    if (familySession) {
+      void publishPwaTransaction(familySession, newTx).catch(() => {});
+    }
   };
 
   const handleAddHolding = (e: React.FormEvent) => {
@@ -659,6 +714,23 @@ export default function App() {
               type="button"
             >
               <Icon name={state.themeMode === 'dark' ? 'light_mode' : 'dark_mode'} size={18} />
+            </button>
+
+            <button
+              onClick={() => {
+                setFamilySyncInitialTab('FAMILY');
+                setIsFamilySyncOpen(true);
+              }}
+              data-testid="family-sync-button"
+              aria-label="همگام‌سازی خانواده و آیفون"
+              title="همگام‌سازی خانواده و آیفون"
+              className="relative w-9 h-9 rounded-full bg-surface-container-lowest border border-gray-200/60 flex items-center justify-center text-on-surface shadow-[0_4px_20px_-2px_rgba(31,35,43,0.04)] active:scale-95 transition-all"
+              type="button"
+            >
+              <Icon name="sync" size={18} />
+              {familySession && (
+                <span className="absolute top-1.5 left-1.5 w-2 h-2 bg-emerald-500 rounded-full ring-2 ring-surface-container-lowest" />
+              )}
             </button>
 
             <button
@@ -2891,6 +2963,38 @@ export default function App() {
 
               {quickAddTab === 'SMS' && (
                 <div className="bg-white rounded-[24px] p-4 shadow-xs space-y-3 text-xs">
+                  <div className="flex items-center justify-between gap-2">
+                    <button
+                      type="button"
+                      data-testid="sms-smart-paste-button"
+                      onClick={async () => {
+                        const clip = await readSmsFromClipboard();
+                        if (clip.ok) {
+                          setSmsRaw(clip.text);
+                          showToast('متن پیامک از کلیپ‌بورد خوانده شد');
+                        } else {
+                          showToast('کلیپ‌بورد خالی است یا دسترسی تایید نشد');
+                        }
+                      }}
+                      className="flex-1 py-2 px-3 rounded-xl bg-emerald-50 text-emerald-700 font-extrabold flex items-center justify-center gap-1.5 border border-emerald-200"
+                    >
+                      <Icon name="content_copy" size={14} />
+                      <span>چسباندن هوشمند از کلیپ‌بورد</span>
+                    </button>
+                    <button
+                      type="button"
+                      data-testid="sms-open-shortcuts-button"
+                      onClick={() => {
+                        setIsQuickAddOpen(false);
+                        setFamilySyncInitialTab('IOS_SMS');
+                        setIsFamilySyncOpen(true);
+                      }}
+                      className="py-2 px-3 rounded-xl bg-surface-container-low text-on-surface font-bold flex items-center gap-1 shrink-0"
+                    >
+                      <Icon name="sms" size={14} />
+                      <span>اتوماسیون آیفون</span>
+                    </button>
+                  </div>
                   <p className="text-on-surface-variant">
                     متن پیامک بانک را وارد کنید یا یکی از نمونه‌های آماده را انتخاب نمایید:
                   </p>
@@ -3267,6 +3371,36 @@ export default function App() {
         onRestoreState={(next) => {
           setState(next);
           savePersistedState(next);
+        }}
+        onNotify={showToast}
+      />
+
+      <FamilySyncModal
+        isOpen={isFamilySyncOpen}
+        initialTab={familySyncInitialTab}
+        state={state}
+        session={familySession}
+        pendingPairing={pendingPairing}
+        onClose={() => setIsFamilySyncOpen(false)}
+        onSessionChange={setFamilySession}
+        onClearPendingPairing={() => setPendingPairing(null)}
+        onMergedSyncedTransactions={(synced, sent, received) => {
+          setState((prev) => {
+            const { merged } = mergeSyncedTransactions(prev.transactions, synced);
+            const next = { ...prev, transactions: merged };
+            savePersistedState(next);
+            return next;
+          });
+          showToast(`همگام‌سازی انجام شد (${toFaDigits(sent)} ارسال، ${toFaDigits(received)} دریافت)`);
+        }}
+        onRestoreState={(next) => {
+          setState(next);
+          savePersistedState(next);
+        }}
+        onOpenSmsText={(smsText) => {
+          setSmsRaw(smsText);
+          setQuickAddTab('SMS');
+          setIsQuickAddOpen(true);
         }}
         onNotify={showToast}
       />

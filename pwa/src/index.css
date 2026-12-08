@@ -149,3 +149,14 @@ html.dark textarea {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(9, 13, 21, 0.55);
+  backdrop-filter: blur(4px);
+}
