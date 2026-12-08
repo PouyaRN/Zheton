@@ -3,6 +3,7 @@ import { Icon } from './Icon';
 import { useVisualViewport } from '../hooks/useVisualViewport';
 import { AppPersistedState } from '../services/storageService';
 import {
+  BackupFormat,
   exportEncryptedBackup,
   importEncryptedBackup,
   MIN_PASSPHRASE_LENGTH,
@@ -25,6 +26,7 @@ export const BackupModal: React.FC<BackupModalProps> = ({
   onNotify,
 }) => {
   const [mode, setMode] = useState<'EXPORT' | 'IMPORT'>('EXPORT');
+  const [exportFormat, setExportFormat] = useState<BackupFormat>('zheton');
   const [passphrase, setPassphrase] = useState('');
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -44,16 +46,17 @@ export const BackupModal: React.FC<BackupModalProps> = ({
     setErrorMsg(null);
     setIsBusy(true);
     try {
-      const sealed = await exportEncryptedBackup(state, passphrase);
+      const sealed = await exportEncryptedBackup(state, passphrase, { format: exportFormat });
       const buffer = new ArrayBuffer(sealed.byteLength);
       new Uint8Array(buffer).set(sealed);
       const blob = new Blob([buffer], { type: 'application/octet-stream' });
       const url = URL.createObjectURL(blob);
       const d = new Date();
       const stamp = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+      const ext = exportFormat === 'mtbackup' ? 'mtbackup' : 'zheton';
       const a = document.createElement('a');
       a.href = url;
-      a.download = `zheton-backup-${stamp}.zheton`;
+      a.download = `zheton-backup-${stamp}.${ext}`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -164,6 +167,37 @@ export const BackupModal: React.FC<BackupModalProps> = ({
                 یک رمز عبور حداقل {toFaDigits(MIN_PASSPHRASE_LENGTH)} کاراکتری برای رمزنگاری داده‌های حساب‌ها، تراکنش‌ها و اهداف تعیین کنید. این رمز هیچ‌جا ذخیره نمی‌شود.
               </p>
               <div>
+                <span className="block text-[11px] font-bold text-on-surface-variant mb-1.5">
+                  قالب فایل خروجی
+                </span>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    data-testid="backup-format-zheton"
+                    onClick={() => setExportFormat('zheton')}
+                    className={`py-2 px-3 rounded-xl text-[11px] font-bold border transition ${
+                      exportFormat === 'zheton'
+                        ? 'bg-gray-900 text-white border-gray-900'
+                        : 'bg-surface-container-low text-on-surface border-transparent'
+                    }`}
+                  >
+                    وب (.zheton)
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="backup-format-mtbackup"
+                    onClick={() => setExportFormat('mtbackup')}
+                    className={`py-2 px-3 rounded-xl text-[11px] font-bold border transition ${
+                      exportFormat === 'mtbackup'
+                        ? 'bg-gray-900 text-white border-gray-900'
+                        : 'bg-surface-container-low text-on-surface border-transparent'
+                    }`}
+                  >
+                    اندروید (.mtbackup)
+                  </button>
+                </div>
+              </div>
+              <div>
                 <label className="block text-[11px] font-bold text-on-surface-variant mb-1">
                   رمز عبور پشتیبان (حداقل {toFaDigits(MIN_PASSPHRASE_LENGTH)} کاراکتر)
                 </label>
@@ -189,12 +223,12 @@ export const BackupModal: React.FC<BackupModalProps> = ({
             <form onSubmit={handleImport} className="bg-white rounded-[24px] p-4 space-y-3 border border-gray-100">
               <div>
                 <label className="block text-[11px] font-bold text-on-surface-variant mb-1">
-                  انتخاب فایل پشتیبان (`.zheton`)
+                  انتخاب فایل پشتیبان (`.zheton` یا `.mtbackup`)
                 </label>
                 <input
                   data-testid="backup-file-input"
                   type="file"
-                  accept=".zheton,application/octet-stream"
+                  accept=".zheton,.mtbackup,application/octet-stream"
                   onChange={(e) => setSelectedFile(e.target.files?.[0] ?? null)}
                   className="w-full text-[12px] text-on-surface-variant file:ml-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-surface-container-low file:font-bold"
                 />

@@ -105,3 +105,84 @@ export interface FinancialCycleConfig {
   anchorDay: number; // 1 to 31 (e.g. 25th for salary payday)
   targetMonthlyBudgetToman: number;
 }
+
+export type LotSide = 'BUY' | 'SELL';
+
+export interface HoldingLot {
+  id: string;
+  side: LotSide;
+  amount: number;
+  unitPriceToman: number;
+  totalToman: number;
+  occurredAt: number;
+  note?: string;
+}
+
+export interface HoldingLotSummary {
+  currentQty: number;
+  averageCostToman: number;
+  totalCostToman: number;
+  realizedPnlToman: number;
+  costKnown: boolean;
+  lotCount: number;
+}
+
+export interface HoldingPosition {
+  qty: number;
+  marketValueToman: number;
+  costBasisToman: number;
+  unrealizedPnlToman: number;
+  unrealizedPnlPct: number;
+  realizedPnlToman: number;
+  totalPnlToman: number;
+  costKnown: boolean;
+  uncoveredAmount: number;
+}
+
+export type RatePeriod = 'WEEK' | 'MONTH' | 'MONTH_3' | 'YEAR' | 'YEAR_5';
+
+export interface DailyClosePoint {
+  day: number;
+  closeToman: number;
+}
+
+export type ReminderKind = 'INSTALLMENT' | 'CHECK' | 'GOAL';
+
+export interface QuietHours {
+  enabled: boolean;
+  startMinuteOfDay: number;
+  endMinuteOfDay: number;
+}
+
+export interface ReminderSettings {
+  enabled: boolean;
+  leadDays: number;
+  notifyMinuteOfDay: number;
+  dailyDigestEnabled: boolean;
+  quietHours: QuietHours;
+}
+
+export interface ReminderItem {
+  kind: ReminderKind;
+  id: string;
+  title: string;
+  amountToman: number;
+  dueAt: number;
+}
+
+export interface ReminderFire {
+  key: string;
+  kind: ReminderKind;
+  itemId: string;
+  title: string;
+  amountToman: number;
+  dueAt: number;
+  fireAt: number;
+  overdue: boolean;
+}
+
+export interface ReminderPlan {
+  oneShots: ReminderFire[];
+  dailySummaryAt: number | null;
+  dueSoonCount: number;
+}

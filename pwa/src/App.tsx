@@ -50,6 +50,11 @@ import { BackupModal } from './components/BackupModal';
 import { IosInstallBanner } from './components/IosInstallBanner';
 import { Icon } from './components/Icon';
 import { getCurrentCycleWindow } from './utils/cycleWindow';
+import {
+  commitmentsToReminderItems,
+  localDay,
+  planReminders,
+} from './domain/reminderPlanner';
 
 type TabKey = 'DASHBOARD' | 'ANALYTICS' | 'COMMITMENTS' | 'GOALS';
 
@@ -99,6 +104,19 @@ export default function App() {
         .sort((a, b) => a.nextDueTimestamp - b.nextDueTimestamp)[0] ?? null
     );
   }, [state.commitments]);
+
+  const reminderPlan = useMemo(
+    () =>
+      planReminders(
+        commitmentsToReminderItems(state.commitments),
+        state.reminderSettings,
+        Date.now(),
+        state.firedReminderKeys ?? [],
+      ),
+    [state.commitments, state.reminderSettings, state.firedReminderKeys]
+  );
+  const hasUrgentReminders =
+    reminderPlan.dueSoonCount > 0 || reminderPlan.oneShots.some((o) => o.overdue);
 
   const totalCommitmentsToman = useMemo(
     () => state.commitments.reduce((sum, c) => sum + c.totalAmountToman, 0),
@@ -657,14 +675,30 @@ export default function App() {
             <button
               onClick={() => {
                 setActiveTab('COMMITMENTS');
-                showToast('سررسید وام ازدواج ۴ روز دیگر است');
+                const nextFire = reminderPlan.oneShots[0];
+                if (nextFire) {
+                  const daysLeft = localDay(nextFire.dueAt) - localDay(Date.now());
+                  if (daysLeft < 0) {
+                    showToast(`سررسید «${nextFire.title}» ${toFaDigits(Math.abs(daysLeft))} روز گذشته است`);
+                  } else if (daysLeft === 0) {
+                    showToast(`سررسید «${nextFire.title}» امروز است`);
+                  } else {
+                    showToast(`سررسید «${nextFire.title}» ${toFaDigits(daysLeft)} روز دیگر است`);
+                  }
+                } else if (reminderPlan.dueSoonCount > 0) {
+                  showToast(`${toFaDigits(reminderPlan.dueSoonCount)} تعهد پیش‌رو در ۷ روز آینده دارید`);
+                } else {
+                  showToast('یادآور معوق یا نزدیک سررسیدی ثبت نشده است');
+                }
               }}
               aria-label="اعلان‌ها"
               className="relative w-9 h-9 rounded-full bg-surface-container-lowest border border-gray-200/60 flex items-center justify-center text-on-surface shadow-[0_4px_20px_-2px_rgba(31,35,43,0.04)] active:scale-95 transition-all"
               type="button"
             >
               <Icon name="notifications" size={20} />
-              <span className="absolute top-1.5 left-1.5 w-2 h-2 bg-on-tertiary-container rounded-full ring-2 ring-surface-container-lowest" />
+              {hasUrgentReminders && (
+                <span className="absolute top-1.5 left-1.5 w-2 h-2 bg-on-tertiary-container rounded-full ring-2 ring-surface-container-lowest" />
+              )}
             </button>
           </div>
         </div>

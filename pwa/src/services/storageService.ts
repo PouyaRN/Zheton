@@ -4,6 +4,8 @@ import {
   Commitment,
   FinancialCycleConfig,
   Holding,
+  HoldingLot,
+  ReminderSettings,
   Transaction,
 } from '../types';
 
@@ -33,6 +35,10 @@ export interface AppPersistedState {
   privacyMode: boolean;
   hasSeenOnboarding: boolean;
   themeMode?: 'light' | 'dark';
+  holdingLots?: Record<string, HoldingLot[]>;
+  reminderSettings?: ReminderSettings;
+  firedReminderKeys?: string[];
+  dailyRates?: Record<string, Record<number, number>>;
 }
 
 export const INITIAL_STATE: AppPersistedState = {
@@ -48,6 +54,9 @@ export const INITIAL_STATE: AppPersistedState = {
   transactions: [],
   commitments: [],
   budgetCaps: [],
+  holdingLots: {},
+  firedReminderKeys: [],
+  dailyRates: {},
 };
 
 const now = Date.now();
