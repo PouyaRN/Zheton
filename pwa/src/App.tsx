@@ -52,6 +52,8 @@ import {
   FamilySyncModal,
   FamilySyncTab,
 } from './components/FamilySyncModal';
+import { PrintReport } from './components/PrintReport';
+import { SecurityExportModal } from './components/SecurityExportModal';
 import { IosInstallBanner } from './components/IosInstallBanner';
 import { Icon } from './components/Icon';
 import { getCurrentCycleWindow } from './utils/cycleWindow';
@@ -172,6 +174,7 @@ export default function App() {
   // Modals
   const [isCalcOpen, setIsCalcOpen] = useState(false);
   const [isBackupOpen, setIsBackupOpen] = useState(false);
+  const [isSecurityExportOpen, setIsSecurityExportOpen] = useState(false);
   const [isFamilySyncOpen, setIsFamilySyncOpen] = useState(false);
   const [familySyncInitialTab, setFamilySyncInitialTab] = useState<FamilySyncTab>('FAMILY');
   const [familySession, setFamilySession] = useState<LoadedFamilySession | null>(null);
@@ -714,6 +717,17 @@ export default function App() {
               type="button"
             >
               <Icon name={state.themeMode === 'dark' ? 'light_mode' : 'dark_mode'} size={18} />
+            </button>
+
+            <button
+              onClick={() => setIsSecurityExportOpen(true)}
+              data-testid="security-export-button"
+              aria-label="امنیت و خروجی گزارش"
+              title="امنیت و خروجی گزارش"
+              className="w-9 h-9 rounded-full bg-surface-container-lowest border border-gray-200/60 flex items-center justify-center text-on-surface shadow-[0_4px_20px_-2px_rgba(31,35,43,0.04)] active:scale-95 transition-all"
+              type="button"
+            >
+              <Icon name="lock" size={18} />
             </button>
 
             <button
@@ -3404,6 +3418,15 @@ export default function App() {
         }}
         onNotify={showToast}
       />
+
+      <SecurityExportModal
+        isOpen={isSecurityExportOpen}
+        onClose={() => setIsSecurityExportOpen(false)}
+        state={state}
+        onRequestPrint={() => window.print()}
+        onNotify={showToast}
+      />
+      {isSecurityExportOpen && <PrintReport state={state} nowMs={Date.now()} />}
     </div>
   );
 }

@@ -160,3 +160,16 @@ dialog::backdrop {
   background: rgba(9, 13, 21, 0.55);
   backdrop-filter: blur(4px);
 }
+
+.print-report { display: none; }
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body > #root, dialog, dialog::backdrop { display: none !important; }
+  html, body, html.dark, html.dark body { background: #fff !important; color: #000 !important; }
+  .print-report { display: block !important; direction: rtl; font-family: 'Modam', 'Vazirmatn', Tahoma, sans-serif; font-size: 11pt; color: #000; }
+  .print-report table { width: 100%; border-collapse: collapse; margin-block: 8pt; }
+  .print-report th, .print-report td { border: 0.5pt solid #999; padding: 3pt 5pt; text-align: right; }
+  .print-report thead { display: table-header-group; }
+  .print-report tr, .print-report section { break-inside: avoid; }
+  .print-report .num { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+}
