@@ -36,10 +36,10 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
   onNotificationClick,
 }) => {
   return (
-    <header className="fixed top-0 inset-x-0 z-40 bg-background/85 backdrop-blur-xl pt-safe px-2.5 pb-2 transition-all">
+    <header className="fixed top-0 inset-x-0 z-40 bg-background/85 backdrop-blur-xl pt-safe px-2 sm:px-3 pb-2 transition-all">
       <div className="h-14 flex items-center justify-between gap-1.5 max-w-md mx-auto">
         {activeTab === 'DASHBOARD' ? (
-          <div className="flex items-center gap-0.5 bg-white border border-gray-200/80 shadow-[0_4px_20px_-2px_rgba(31,35,43,0.04)] px-1.5 py-1 rounded-full shrink-0 min-w-0">
+          <div className="flex items-center gap-0.5 bg-white border border-gray-200/80 shadow-[0_4px_20px_-2px_rgba(31,35,43,0.04)] px-1 py-0.5 rounded-full shrink-0 min-w-0">
             <button
               aria-label="روز بعد"
               onClick={onNextDay}
@@ -81,13 +81,13 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
           <button
             onClick={onOpenCalc}
             aria-label="دستیار هوشمند گرداول"
-            className="flex items-center gap-1 px-2 py-1 bg-surface-container-lowest hover:bg-surface-container-low border border-gray-200/60 rounded-full shadow-[0_4px_20px_-2px_rgba(31,35,43,0.04)] text-on-surface text-[11px] font-semibold transition-all active:scale-95 whitespace-nowrap"
+            className="flex items-center justify-center gap-1 w-7 h-7 sm:w-auto sm:h-8 sm:px-2.5 bg-surface-container-lowest hover:bg-surface-container-low border border-gray-200/60 rounded-full shadow-[0_4px_20px_-2px_rgba(31,35,43,0.04)] text-on-surface text-[11px] font-semibold transition-all active:scale-95 whitespace-nowrap"
             type="button"
           >
             {activeTab === 'DASHBOARD' && (
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
             )}
-            <span>هوشمند</span>
+            <span className="hidden sm:inline">هوشمند</span>
             <Icon name="auto_awesome" size={14} className="text-secondary-container" />
           </button>
 
@@ -96,7 +96,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
             data-testid="theme-toggle-button"
             aria-label="تغییر پوسته"
             title="تغییر پوسته"
-            className="w-[30px] h-[30px] sm:w-8 sm:h-8 rounded-full bg-surface-container-lowest border border-gray-200/60 flex items-center justify-center text-on-surface shadow-[0_4px_20px_-2px_rgba(31,35,43,0.04)] active:scale-95 transition-all"
+            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-surface-container-lowest border border-gray-200/60 flex items-center justify-center text-on-surface shadow-[0_4px_20px_-2px_rgba(31,35,43,0.04)] active:scale-95 transition-all"
             type="button"
           >
             <Icon name={themeMode === 'dark' ? 'light_mode' : 'dark_mode'} size={15} />
@@ -107,7 +107,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
             data-testid="security-export-button"
             aria-label="امنیت و خروجی گزارش"
             title="امنیت و خروجی گزارش"
-            className="w-[30px] h-[30px] sm:w-8 sm:h-8 rounded-full bg-surface-container-lowest border border-gray-200/60 flex items-center justify-center text-on-surface shadow-[0_4px_20px_-2px_rgba(31,35,43,0.04)] active:scale-95 transition-all"
+            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-surface-container-lowest border border-gray-200/60 flex items-center justify-center text-on-surface shadow-[0_4px_20px_-2px_rgba(31,35,43,0.04)] active:scale-95 transition-all"
             type="button"
           >
             <Icon name="lock" size={15} />
@@ -118,7 +118,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
             data-testid="family-sync-button"
             aria-label="همگام‌سازی خانواده و آیفون"
             title="همگام‌سازی خانواده و آیفون"
-            className="relative w-[30px] h-[30px] sm:w-8 sm:h-8 rounded-full bg-surface-container-lowest border border-gray-200/60 flex items-center justify-center text-on-surface shadow-[0_4px_20px_-2px_rgba(31,35,43,0.04)] active:scale-95 transition-all"
+            className="relative w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-surface-container-lowest border border-gray-200/60 flex items-center justify-center text-on-surface shadow-[0_4px_20px_-2px_rgba(31,35,43,0.04)] active:scale-95 transition-all"
             type="button"
           >
             <Icon name="sync" size={15} />
@@ -132,7 +132,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
             data-testid="backup-modal-button"
             aria-label="پشتیبان‌گیری رمزنگاری‌شده"
             title="پشتیبان‌گیری رمزنگاری‌شده"
-            className="w-[30px] h-[30px] sm:w-8 sm:h-8 rounded-full bg-surface-container-lowest border border-gray-200/60 flex items-center justify-center text-on-surface shadow-[0_4px_20px_-2px_rgba(31,35,43,0.04)] active:scale-95 transition-all"
+            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-surface-container-lowest border border-gray-200/60 flex items-center justify-center text-on-surface shadow-[0_4px_20px_-2px_rgba(31,35,43,0.04)] active:scale-95 transition-all"
             type="button"
           >
             <Icon name="shield_lock" size={15} />
@@ -141,7 +141,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
           <button
             onClick={onNotificationClick}
             aria-label="اعلان‌ها"
-            className="relative w-[30px] h-[30px] sm:w-8 sm:h-8 rounded-full bg-surface-container-lowest border border-gray-200/60 flex items-center justify-center text-on-surface shadow-[0_4px_20px_-2px_rgba(31,35,43,0.04)] active:scale-95 transition-all"
+            className="relative w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-surface-container-lowest border border-gray-200/60 flex items-center justify-center text-on-surface shadow-[0_4px_20px_-2px_rgba(31,35,43,0.04)] active:scale-95 transition-all"
             type="button"
           >
             <Icon name="notifications" size={16} />

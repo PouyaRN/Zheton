@@ -430,7 +430,7 @@ export default function App() {
   };
 
   return (
-    <div className="bg-background text-on-surface flex flex-col min-h-screen selection:bg-primary selection:text-on-primary antialiased">
+    <div className="bg-background text-on-surface flex flex-col min-h-screen overflow-x-clip selection:bg-primary selection:text-on-primary antialiased">
       {toastMessage && (
         <div className="fixed top-20 inset-x-0 z-50 flex justify-center px-4 pointer-events-none">
           <div className="bg-primary text-on-primary px-4 py-2.5 rounded-full shadow-[0_8px_24px_rgba(9,13,21,0.22)] flex items-center gap-2 text-[12px] font-bold animate-bounce">

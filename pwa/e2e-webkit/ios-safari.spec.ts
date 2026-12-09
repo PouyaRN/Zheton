@@ -14,7 +14,9 @@ const SEEDED_STATE = {
 
 async function seedOnboardedOnNextNavigation(page: Page) {
   await page.addInitScript((stateObj) => {
-    window.localStorage.setItem('zheton_state_v2', JSON.stringify(stateObj));
+    if (!window.localStorage.getItem('zheton_state_v2')) {
+      window.localStorage.setItem('zheton_state_v2', JSON.stringify(stateObj));
+    }
   }, SEEDED_STATE);
 }
 
