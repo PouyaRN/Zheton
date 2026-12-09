@@ -28,10 +28,10 @@ android {
         targetSdk = 36
         versionCode = providers.gradleProperty("zheton.versionCode").orNull?.toInt()
             ?: providers.gradleProperty("muchtoman.versionCode").orNull?.toInt()
-            ?: 2_000_001_301
+            ?: 2_000_001_400
         versionName = providers.gradleProperty("zheton.versionName").orNull
             ?: providers.gradleProperty("muchtoman.versionName").orNull
-            ?: "1.3.1"
+            ?: "1.4.0"
         buildConfigField("boolean", "LITE", "false")
     }
 

@@ -4,6 +4,29 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.4.0] - 2026-12-10
+
+### Added
+
+- Safari iOS PWA infrastructure (`IosInstallBanner.tsx`, `useVisualViewport.ts`, `persistenceGuard.ts`, `idbStateStore.ts`, `opfsMirror.ts`) with automatic IndexedDB + OPFS durable state hydration, 16px+ input zoom prevention, and `viewport-fit=cover` safe-area layout.
+- Full Android-to-Web domain parity (`holdingPnl.ts` FIFO cost-basis & unrealized P&L, `reminderPlanner.ts` due-date & quiet-hours scheduling) and dual-format AES-256-GCM backup interoperability reading/writing both Android `MTBK` (`.mtbackup`) and Web `ZHTN` (`.zheton`) encrypted containers (`backupService.ts`).
+- Apple Shortcuts `?sms=` bank SMS ingestion bridge (`smsBridge.ts`) with automatic URL scrubbing, native `<dialog>` E2EE Family Sync modal with offline SVG QR pairing (`#url=...` fragment), and 12-word recovery code Cloud Vault backup/restore (`FamilySyncModal.tsx`, `syncClient.ts`, `vaultClient.ts`).
+- Local PBKDF2-SHA256 PIN & WebAuthn (`Face ID` / `Touch ID`) app lock with exponential lockout and background privacy curtain (`appLock.ts`, `AppLockGate.tsx`, `LockScreen.tsx`), dedicated RTL A4 print stylesheet (`PrintReport.tsx`), pure-TS `CompressionStream('deflate-raw')` `.xlsx` & UTF-8 BOM `.csv` workbook exports (`xlsxWriter.ts`, `exportService.ts`), and RFC 5545 `.ics` commitment reminders (`calendarIcs.ts`).
+- Playwright WebKit (`iPhone 14` / `Safari iOS`) E2E matrix (`pwa/e2e-webkit/ios-safari.spec.ts`, `pwa-webkit` CI job) alongside 21 Vitest suites (118 tests) and 17 Cypress E2E specs.
+
+### Changed
+
+- Modularized `pwa/src/App.tsx` (from 3,432 lines to 622 lines) into cohesive feature modules under `pwa/src/features/` (`shared/`, `dashboard/`, `analytics/`, `commitments/`, `goals/`, `quickAdd/`), enforced by `appModularity.test.ts`.
+- Compacted mobile `AppHeader` controls to fit 390px iPhone viewports with zero horizontal overflow.
+
+### Fixed
+
+- Split `rates-live.yml` and `rates-daily.yml` into separate `build` and `deploy` jobs (`needs: build`) to eliminate GitHub Pages artifact metadata race conditions.
+
+### Security
+
+- Upgraded `cypress` to `16.5.1` to remove vulnerable transitive `extract-zip` development dependencies.
+
 ## [1.3.1] - 2026-12-05
 
 ### Fixed
