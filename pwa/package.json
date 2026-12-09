@@ -10,6 +10,7 @@
     "test": "vitest run",
     "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
     "e2e": "cypress run --browser electron",
+    "e2e:webkit": "playwright test",
     "check": "npm run typecheck && npm run test && vite build"
   },
   "dependencies": {
@@ -22,6 +23,7 @@
     "tailwind-merge": "^3.5.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@types/node": "^26.1.2",
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",
