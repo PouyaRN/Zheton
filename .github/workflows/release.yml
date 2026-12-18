@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release Tag (e.g. v1.2.0)'
+        description: 'Release Tag (e.g. v1.4.0)'
         required: true
-        default: 'v1.2.0'
+        default: 'v1.4.0'
 
 permissions:
   contents: write
@@ -56,10 +56,10 @@ jobs:
           keyPassword=$KEY_PASSWORD
           EOF
 
-      - name: Run unit tests and assemble release APK
+      - name: Run unit tests and build signed APK & AAB
         run: |
           chmod +x ./gradlew
-          ./gradlew testDebugUnitTest assembleRelease \
+          ./gradlew testDebugUnitTest assembleRelease bundleRelease \
             -Pzheton.versionName="${RELEASE_TAG#v}" \
             -Pmuchtoman.versionName="${RELEASE_TAG#v}"
 
@@ -84,12 +84,15 @@ jobs:
 
           mv app/build/outputs/apk/release/app-release.apk \
              "zheton-${RELEASE_TAG}.apk"
+          mv app/build/outputs/bundle/release/app-release.aab \
+             "zheton-${RELEASE_TAG}.aab"
+          jarsigner -verify "zheton-${RELEASE_TAG}.aab"
           if [ -s app/build/outputs/mapping/release/mapping.txt ]; then
             cp app/build/outputs/mapping/release/mapping.txt "zheton-${RELEASE_TAG}-mapping.txt"
           else
             echo "# Unobfuscated release build (isMinifyEnabled = false)" > "zheton-${RELEASE_TAG}-mapping.txt"
           fi
-          sha256sum "zheton-${RELEASE_TAG}.apk" > SHA256SUMS
+          sha256sum "zheton-${RELEASE_TAG}.apk" "zheton-${RELEASE_TAG}.aab" > SHA256SUMS
           {
             echo
             echo "### SHA-256 Checksum"
@@ -98,17 +101,20 @@ jobs:
             echo '```'
           } >> notes.md
 
-      - name: Attest APK build provenance
+      - name: Attest APK & AAB build provenance
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         continue-on-error: true
         with:
-          subject-path: zheton-${{ env.RELEASE_TAG }}.apk
+          subject-path: |
+            zheton-${{ env.RELEASE_TAG }}.apk
+            zheton-${{ env.RELEASE_TAG }}.aab
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-artifacts
           path: |
             zheton-${{ env.RELEASE_TAG }}.apk
+            zheton-${{ env.RELEASE_TAG }}.aab
             zheton-${{ env.RELEASE_TAG }}-mapping.txt
             SHA256SUMS
             notes.md
@@ -127,12 +133,14 @@ jobs:
       - run: |
           gh release create "$RELEASE_TAG" \
             "zheton-${RELEASE_TAG}.apk" \
+            "zheton-${RELEASE_TAG}.aab" \
             "zheton-${RELEASE_TAG}-mapping.txt" \
             "SHA256SUMS" \
             --notes-file notes.md --title "ژتون $RELEASE_TAG" \
             --repo "$GITHUB_REPOSITORY" || \
           gh release upload "$RELEASE_TAG" \
             "zheton-${RELEASE_TAG}.apk" \
+            "zheton-${RELEASE_TAG}.aab" \
             "zheton-${RELEASE_TAG}-mapping.txt" \
             "SHA256SUMS" \
             --clobber --repo "$GITHUB_REPOSITORY"

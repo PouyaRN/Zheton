@@ -9,6 +9,7 @@ captures/
 .externalNativeBuild
 .cxx
 *.apk
+*.aab
 debug_apk/
 worker/node_modules/
 worker/.wrangler/
